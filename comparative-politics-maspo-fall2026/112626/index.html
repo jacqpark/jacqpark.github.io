@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 10 · Comparative Politics · Jihye Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;600;700;800&family=Chakra+Petch:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 8-Bit Orbit deck. Same palette and fonts as assets/css/style.css. */
+:root {
+  --void: #0A0E27; --navy: #0F1B3D; --pink: #F0A6CA; --pink-hot: #E87CB2;
+  --cyan: #5EDCF4; --yellow: #F4D03F; --lav: #E2D5F2; --white: #F8F4FF;
+  --display: 'Tektur', 'Courier New', monospace;
+  --sans: 'Chakra Petch', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Space Mono', 'Courier New', monospace;
+  /* 1% of the largest 16:9 box that fits the window. Everything scales from it. */
+  --u: min(1vw, 1.7778vh);
+  --base: max(15px, calc(var(--u) * 1.35));
+}
+* { box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--void); }
+body { margin: 0; font: 400 var(--base)/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+p { margin: 0 0 .6em; }
+a { color: inherit; }
+
+/* ---------- Slides and themes ---------- */
+.slide {
+  position: relative; min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center; overflow: hidden;
+  padding: 4.2em 5em 3.6em; scroll-snap-align: start;
+  background-color: var(--bg); color: var(--fg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
+.inner { position: relative; z-index: 1; width: 100%; max-width: 62em; }
+.navy { --bg: var(--void); --fg: var(--lav); --strong: var(--white); --muted: rgba(226,213,242,.66);
+  --h: var(--cyan); --hs: var(--yellow); --card: rgba(15,27,61,.78); --line: rgba(94,220,244,.5);
+  --shadow: var(--pink); --grid: rgba(94,220,244,.05); --cell: calc(var(--u) * 2); }
+.lav { --bg: var(--lav); --fg: var(--navy); --strong: var(--navy); --muted: rgba(15,27,61,.64);
+  --h: var(--navy); --hs: var(--pink-hot); --card: rgba(255,255,255,.55); --line: var(--navy);
+  --shadow: var(--pink-hot); --grid: rgba(15,27,61,.07); --cell: calc(var(--u) * 1.1); }
+.pink { --bg: var(--pink); --fg: var(--navy); --strong: var(--navy); --muted: rgba(15,27,61,.7);
+  --h: var(--navy); --hs: var(--cyan); --card: rgba(255,255,255,.45); --line: var(--navy);
+  --shadow: var(--cyan); --grid: rgba(15,27,61,.08); --cell: calc(var(--u) * 1.1); }
+
+/* pixel stars, scanlines and vignette on navy slides */
+.navy::before, .navy::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.navy::before {
+  background:
+    linear-gradient(var(--cyan),var(--cyan)) 7% 12%/4px 4px,
+    linear-gradient(var(--yellow),var(--yellow)) 19% 30%/3px 3px,
+    linear-gradient(var(--pink),var(--pink)) 12% 78%/5px 5px,
+    linear-gradient(var(--cyan),var(--cyan)) 28% 88%/3px 3px,
+    linear-gradient(var(--yellow),var(--yellow)) 36% 9%/4px 4px,
+    linear-gradient(var(--pink),var(--pink)) 44% 64%/3px 3px,
+    linear-gradient(var(--cyan),var(--cyan)) 52% 94%/5px 5px,
+    linear-gradient(var(--yellow),var(--yellow)) 58% 17%/3px 3px,
+    linear-gradient(var(--pink),var(--pink)) 66% 41%/4px 4px,
+    linear-gradient(var(--cyan),var(--cyan)) 73% 7%/3px 3px,
+    linear-gradient(var(--yellow),var(--yellow)) 81% 71%/5px 5px,
+    linear-gradient(var(--pink),var(--pink)) 88% 24%/3px 3px,
+    linear-gradient(var(--cyan),var(--cyan)) 94% 56%/4px 4px,
+    linear-gradient(var(--yellow),var(--yellow)) 4% 50%/3px 3px,
+    linear-gradient(var(--cyan),var(--cyan)) 85% 92%/3px 3px,
+    linear-gradient(var(--pink),var(--pink)) 24% 55%/3px 3px;
+  background-repeat: no-repeat; opacity: .55;
+  animation: twinkle 3.2s steps(2) infinite;
+}
+.navy::after {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.14) 3px, transparent 4px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.5) 100%);
+}
+@keyframes twinkle { 50% { opacity: .3; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Type ---------- */
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.05; }
+h1 { font-size: 5.4em; font-weight: 800; text-transform: uppercase; letter-spacing: .02em;
+  color: var(--h); text-shadow: .045em .045em 0 var(--hs); }
+h2 { font-size: 2.6em; font-weight: 800; color: var(--h); text-shadow: .06em .06em 0 var(--hs); }
+h3 { font-size: 1.05em; font-weight: 700; color: var(--strong); margin-bottom: .45em; }
+.head { text-align: center; margin-bottom: 2em; }
+.center { text-align: center; }
+.tag { display: inline-block; font: 700 .68em var(--display); letter-spacing: .2em; text-transform: uppercase;
+  background: var(--navy); color: var(--yellow); padding: .5em 1.1em; margin-bottom: 1.3em; }
+.navy .tag { background: transparent; border: 2px solid var(--yellow); }
+.sub { font: .78em var(--mono); letter-spacing: .12em; color: var(--muted); margin-top: 1em; }
+.kicker { font: 700 .8em var(--mono); letter-spacing: .42em; text-transform: uppercase; color: var(--pink); margin-bottom: 1.6em; }
+.lead { font-size: 1.25em; color: var(--fg); margin: 1.4em auto 1.6em; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.small { font-size: .82em; }
+.chips { display: flex; flex-wrap: wrap; gap: .7em; justify-content: center; }
+.chips span { font: 700 .66em var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  border: 2px solid var(--yellow); color: var(--yellow); padding: .7em 1.2em; }
+.light-chips span { border-color: var(--navy); color: var(--navy); background: rgba(255,255,255,.4); }
+.chip { display: inline-block; font: 700 .62em var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  background: var(--navy); color: var(--cyan); padding: .25em .6em; margin-bottom: .7em; }
+.navy .chip { background: var(--cyan); color: var(--navy); }
+.flag { display: inline-block; font: 700 .58em var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  background: var(--navy); color: var(--white); border: 2px solid var(--yellow); padding: .15em .55em; margin-left: .5em; vertical-align: middle; }
+.flag.room { border-color: var(--pink-hot); }
+
+/* ---------- Blocks ---------- */
+.grid { display: grid; gap: 1.3em; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
+.card { background: var(--card); border: 2px solid var(--line); padding: 1.1em 1.25em;
+  box-shadow: .3em .3em 0 var(--shadow); font-size: .9em; }
+.card p:last-child { margin-bottom: 0; }
+.note { margin-top: 1.8em; font-size: .88em; text-align: center; color: var(--muted); }
+.note b { color: var(--strong); }
+ul.pix { list-style: none; padding: 0; margin: 0; }
+ul.pix li { position: relative; padding-left: 1.2em; margin-bottom: .35em; }
+ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width: .45em; height: .45em; background: var(--shadow); }
+
+/* bio */
+.bio { font-size: 1.5em; line-height: 1.6; margin: 1em 0 0; }
+.bio mark { background: linear-gradient(transparent 55%, var(--yellow) 0); color: var(--strong); font-weight: 700; padding: 0 .1em; }
+
+/* weeks overview */
+.weeks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .6em; }
+.weeks div { border: 2px solid var(--line); background: var(--card); padding: .55em .6em .7em; font-size: .72em; line-height: 1.25; min-height: 5.6em; }
+.weeks b { display: block; font: 700 .9em var(--mono); color: var(--yellow); margin-bottom: .35em; }
+.weeks .now { border-color: var(--yellow); box-shadow: .3em .3em 0 var(--pink); }
+.weeks .end { border-color: var(--pink); }
+.weeks i { display: block; margin-top: .4em; font: 700 .85em var(--mono); color: var(--pink); font-style: normal; }
+
+/* label/value rows */
+.rows { display: grid; grid-template-columns: max-content 1fr; border-top: 2px dashed rgba(15,27,61,.3); }
+.rows > * { padding: .7em 0; border-bottom: 2px dashed rgba(15,27,61,.3); margin: 0; }
+.rows dt { font: 700 .66em var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-right: 2.5em; align-self: center; }
+
+/* evaluation hp bar */
+.hp-top, .hp { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .2em; }
+.hp { padding: .3em; border: .16em solid var(--navy); background: rgba(255,255,255,.35); box-shadow: .35em .35em 0 var(--navy); }
+.hp i { display: block; height: 2.4em; }
+.hp-top { margin-bottom: .6em; font: 700 .7em var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.hp-top span { text-align: center; }
+.s8 { grid-column: span 8; } .s5 { grid-column: span 5; } .s2 { grid-column: span 2; }
+.c1 { background: var(--navy); } .c2 { background: var(--cyan); } .c3 { background: var(--white); } .c4 { background: var(--yellow); }
+table.tbl { width: 100%; border-collapse: collapse; margin-top: 2.2em; }
+.tbl th { font: 700 .62em var(--mono); letter-spacing: .14em; text-transform: uppercase; text-align: left; padding: 0 1em .6em 0; color: var(--muted); }
+.tbl td { padding: .6em 1em .6em 0; border-top: 2px dashed rgba(15,27,61,.3); }
+.tbl td:first-child { font-weight: 700; white-space: nowrap; }
+.tbl td:nth-child(2) { font: 700 1.1em var(--mono); }
+.sw { display: inline-block; width: .8em; height: .8em; margin-right: .6em; border: 2px solid var(--navy); vertical-align: -.05em; }
+
+/* timeline */
+.tl { list-style: none; position: relative; margin: 0; padding: 0 0 0 2em; }
+.tl::before { content: ""; position: absolute; left: .5em; top: .6em; bottom: .6em; border-left: .14em dashed var(--navy); }
+.tl li { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: .1em .7em; margin-bottom: .9em; }
+.tl li::before { content: ""; position: absolute; left: -1.9em; width: .7em; height: .7em; background: var(--cyan); border: .14em solid var(--navy); }
+.tl li.q::before { background: var(--yellow); }
+.tl li.x::before { background: var(--pink-hot); }
+.tl time { font: 700 .7em var(--mono); background: var(--navy); color: var(--cyan); padding: .3em .6em; min-width: 8.5em; letter-spacing: .08em; }
+.tl .flag { margin-left: 0; }
+
+/* complement list */
+.plist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8em 2.2em; }
+.plist li { display: flex; gap: .9em; align-items: baseline; padding-bottom: .7em; border-bottom: 2px dashed rgba(15,27,61,.3); }
+.plist time { flex: none; font: 700 .68em var(--mono); background: var(--navy); color: var(--pink); padding: .25em .55em; min-width: 5.2em; text-align: center; }
+
+/* method meters */
+.meter { display: inline-flex; gap: .2em; }
+.meter i { width: .75em; height: .75em; border: .12em solid var(--navy); }
+.meter i.on { background: var(--navy); }
+.methods .card { display: grid; grid-template-columns: 9em 1fr 5.5em; gap: 1.2em; align-items: center; box-shadow: none; padding: .8em 1.2em; }
+.methods .card + .card { margin-top: .7em; }
+.methods .card.hot { box-shadow: .3em .3em 0 var(--pink-hot); border-width: .16em; }
+.methods h3 { margin: 0; }
+.methods .n { font: .72em var(--mono); color: var(--muted); text-align: right; }
+/* case study card opens to Lijphart's six types */
+.methods details.card { display: block; }
+.methods summary { display: grid; grid-template-columns: 9em 1fr 5.5em; gap: 1.2em; align-items: center; cursor: pointer; list-style: none; }
+.methods summary::-webkit-details-marker { display: none; }
+.methods summary .flag::after { content: " ▾"; }
+.methods details[open] .flag::after { content: " ▴"; }
+.methods .meter { grid-column: -2; }
+.methods:has(details[open]) > div p, .methods:has(details[open]) + .note { display: none; }
+.types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; gap: .5em 1.4em; margin-top: .8em; padding-top: .9em; border-top: 2px dashed rgba(15,27,61,.3); line-height: 1.3; }
+.fix.types li { padding-bottom: 0; }
+.types b { display: block; }
+.types .hot b { display: table; background: linear-gradient(transparent 55%, var(--pink) 0); }
+.types-note { margin: .8em 0 0; font-size: .85em; color: var(--muted); }
+
+/* variables x cases matrix */
+.matrix-wrap { display: grid; grid-template-columns: auto 1fr; gap: .6em 1em; align-items: center; }
+.matrix { box-sizing: content-box; width: 28em; max-width: 100%; height: 8em; padding: 0 .35em .35em 0; background-origin: content-box;
+  border: .14em solid var(--navy); background-color: rgba(255,255,255,.35);
+  background-image: conic-gradient(from 90deg at .35em .35em, var(--navy) 90deg, transparent 0);
+  background-size: 2em 2em; }
+.axis { font: 700 .62em var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.fix { counter-reset: fix; list-style: none; padding: 0; margin: 0; }
+.fix li { counter-increment: fix; position: relative; padding: 0 0 .75em 2.4em; }
+.fix li::before { content: counter(fix, decimal-leading-zero); position: absolute; left: 0; top: .1em; font: 700 .7em var(--mono);
+  background: var(--navy); color: var(--yellow); padding: .15em .35em; }
+
+/* case pills */
+.pills { display: flex; flex-wrap: wrap; gap: .8em; justify-content: center; margin: 1.6em 0; }
+.pills span { border: 2px solid var(--cyan); padding: .55em 1em; font: 700 .72em var(--mono); color: var(--white); background: rgba(15,27,61,.8); box-shadow: .25em .25em 0 var(--pink); }
+
+/* Mill tables */
+.mill table { width: 100%; border-collapse: collapse; margin: .8em 0 .9em; font-size: .9em; }
+.mill th { font: 700 .66em var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .4em; }
+.mill td { border: 2px solid var(--navy); padding: .4em .6em; text-align: center; font: 700 .78em var(--mono); }
+.mill td:first-child { text-align: left; font-family: var(--sans); font-weight: 600; font-size: .85em; }
+.mill .y { background: var(--navy); color: var(--cyan); }
+.mill .s { background: rgba(255,255,255,.6); }
+.mill .d { background: var(--yellow); }
+
+/* depth vs breadth */
+.axisbar { display: flex; justify-content: space-between; align-items: center; gap: 1em; font: 700 .68em var(--mono);
+  letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.2em; }
+.axisbar i { flex: 1; border-top: .2em dashed var(--navy); }
+.gr { display: grid; grid-template-columns: auto 1fr; gap: .25em .7em; margin-top: .7em; font-size: .92em; }
+.gr dt { font: 700 .64em var(--mono); letter-spacing: .1em; text-transform: uppercase; align-self: center; padding: .15em .45em; background: var(--navy); color: var(--cyan); }
+.gr dt.r { color: var(--pink); }
+.gr dd { margin: 0; }
+
+/* big question */
+.bigq { font: 700 2em/1.25 var(--display); color: var(--navy); background: var(--white); border: .1em solid var(--navy);
+  box-shadow: .22em .22em 0 var(--navy); padding: .9em 1.1em; margin: 0 auto 1.4em; max-width: 24em; text-align: center; }
+
+/* ---------- Session 02 blocks ---------- */
+.quote { font: 700 1.45em/1.35 var(--display); color: var(--strong); border-left: .3em solid var(--hs); padding: .2em 0 .2em .9em; margin: 1.8em auto 0; max-width: 34em; }
+.steps { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6em; margin-bottom: 2em; }
+.steps span { font: 700 .72em var(--mono); background: var(--white); border: 2px solid var(--navy); padding: .55em .9em; box-shadow: .25em .25em 0 var(--pink-hot); }
+.steps i { font-style: normal; color: var(--pink-hot); font-size: .8em; }
+.flow { width: 100%; height: auto; font-family: var(--mono); }
+.calc { display: grid; grid-template-columns: 1fr auto; margin: .4em 0 .9em; }
+.calc dt, .calc dd { margin: 0; padding: .45em 0; border-bottom: 2px dashed rgba(15,27,61,.3); }
+.calc dd { font: 700 1.05em var(--mono); text-align: right; }
+.calc dt:nth-last-of-type(1), .calc dd:last-child { border-bottom: 0; }
+.calc.prof dd { font-size: .85em; padding-left: 1em; }
+.cmp { width: 100%; border-collapse: collapse; font-size: .9em; }
+.cmp th { font: 700 .66em var(--mono); letter-spacing: .12em; text-transform: uppercase; text-align: left; color: var(--muted); padding: 0 1em .6em 0; }
+.cmp td { padding: .6em 1em .6em 0; border-top: 2px dashed rgba(15,27,61,.3); vertical-align: top; }
+.cmp td:first-child { font-weight: 700; white-space: nowrap; }
+.stats { display: grid; gap: 1.1em; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.stat b { display: block; font: 800 2.1em/1 var(--display); color: var(--strong); text-shadow: .06em .06em 0 var(--hs); margin-bottom: .4em; white-space: nowrap; }
+.stat p { margin: 0; font-size: .88em; }
+.quad { display: grid; grid-template-columns: 8.5em 1fr 1fr; gap: .9em; }
+.quad .ax { align-self: center; text-align: center; font: 700 .62em var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+.quad .card p { margin: 0; }
+.latent { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7em; text-align: center; }
+.latent span { font: 700 .7em var(--mono); background: var(--white); border: 2px solid var(--navy); padding: .8em .5em; }
+.latent i { font-style: normal; color: var(--navy); }
+.latent b { grid-column: 1 / -1; font: 800 1.8em var(--display); color: var(--yellow); background: var(--navy); padding: .45em; box-shadow: .2em .2em 0 var(--cyan); }
+.bars { display: grid; grid-template-columns: max-content 1fr 2.6em; gap: .5em .9em; align-items: center; font-size: .82em; }
+.bars .t { position: relative; height: 1.2em; background: linear-gradient(var(--navy), var(--navy)) 50% 0 / 2px 100% no-repeat; }
+/* bar spans from zero to the value on a -1 to +1 axis */
+.bars .t i { position: absolute; top: .15em; bottom: .15em; left: calc(50% + min(var(--v), 0) * 50%); width: calc(max(var(--v), -1 * var(--v)) * 50%); background: var(--navy); }
+.bars .t i.neg { background: var(--pink-hot); }
+.bars > b { font: 700 .95em var(--mono); text-align: right; }
+.bars .ticks { display: flex; justify-content: space-between; font: .8em var(--mono); color: var(--muted); }
+.cty { display: flex; flex-wrap: wrap; gap: .6em; }
+.cty span { font: 700 .85em var(--mono); background: var(--navy); color: var(--cyan); padding: .35em .7em; }
+
+@media screen and (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quad { grid-template-columns: 1fr; }
+  .quad > span:first-child { display: none; }
+  .steps i { transform: rotate(90deg); }
+  .bars { font-size: .72em; }
+  .cmp td:first-child { white-space: normal; }
+}
+
+/* ---------- HUD ---------- */
+.hud { position: fixed; z-index: 10; top: 1.1em; left: 1.4em; right: 1.4em; display: flex; justify-content: space-between; align-items: center; gap: 1em; pointer-events: none; }
+.hud-right { display: flex; gap: .8em; }
+.hud svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; margin-right: .55em; }
+.hud a, .hud button { pointer-events: auto; cursor: pointer; line-height: inherit; font: 700 .62em var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  background: rgba(15,27,61,.9); color: var(--white); border: 2px solid var(--cyan); padding: .7em 1.1em;
+  transition: transform .15s steps(3), box-shadow .15s steps(3), background .15s steps(3); }
+.hud a:hover, .hud button:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--pink); }
+.hud .back::before { content: "◆ "; color: var(--yellow); animation: blink 1.6s steps(1) infinite; }
+.hud .pdf { border-color: var(--yellow); color: var(--yellow); box-shadow: 4px 4px 0 var(--pink); }
+.hud .pdf:hover { background: var(--yellow); color: var(--navy); box-shadow: 7px 7px 0 var(--pink); }
+.dots { position: fixed; z-index: 10; right: 1.3em; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .45em; }
+.dots a { width: .75em; height: .75em; border: 2px solid var(--cyan); background: rgba(15,27,61,.85); }
+.dots a[aria-current="true"] { background: var(--yellow); border-color: var(--navy); }
+.counter { position: fixed; z-index: 10; bottom: 1em; left: 50%; transform: translateX(-50%); font: 700 .72em var(--mono);
+  letter-spacing: .2em; background: rgba(15,27,61,.9); color: var(--cyan); padding: .6em 1.2em; }
+.keys { position: fixed; z-index: 10; bottom: 1.3em; right: 1.4em; font: .58em var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--cyan); background: rgba(15,27,61,.7); padding: .3em .6em; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; } }
+
+@media screen and (max-width: 760px) {
+  html { scroll-snap-type: y proximity; }
+  .slide { padding: 5em 1.1em 4em; }
+  h1 { font-size: 2.9em; } h2 { font-size: 1.9em; }
+  .grid, .plist, .matrix-wrap { grid-template-columns: 1fr; }
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bio { font-size: 1.2em; }
+  .methods .card { grid-template-columns: 1fr auto; }
+  .methods .card p { grid-column: 1 / -1; order: 3; }
+  .methods summary { grid-template-columns: 1fr auto; }
+  .types { grid-template-columns: 1fr; grid-auto-flow: row; }
+  .hp-top { font-size: .5em; }
+  .bigq { font-size: 1.4em; }
+  .dots, .keys { display: none; }
+  .hud a, .hud button { font-size: .56em; padding: .6em .8em; }
+  .hud .lbl { display: none; }
+  .hud .fs svg { margin: 0; }
+}
+
+/* ---------- PDF (scripts/deck-pdf.sh prints this page) ---------- */
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  :root { --u: 12.8px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; }
+  html { scroll-snap-type: none; }
+  .hud, .dots, .counter, .keys { display: none; }
+  .slide { width: 1280px; height: 720px; min-height: 0; break-after: page; }
+}
+/* ---------- Session 03 blocks ---------- */
+.cmp .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.cmp tr.hot td { background: rgba(255,255,255,.55); font-weight: 700; }
+/* group exercise. Profiles in one row, tasks listed beneath them. */
+.ex .card { font-size: .74em; padding: .85em 1em; }
+.ex .fix { margin-top: 2.6em; font-size: .88em; }
+.ex .fix li { padding-bottom: 1em; }
+/* ---------- Session 04 blocks ---------- */
+.steps span { color: var(--navy); }
+.navy .cmp th { color: var(--muted); }
+.navy .cmp td { border-top-color: rgba(94,220,244,.3); }
+.cmp td.c { text-align: center; }
+/* horizontal stacked bars, widths in percent */
+.stack { display: grid; grid-template-columns: 13em 1fr; gap: 1em 1.2em; align-items: center; }
+.stack > b { font: 700 .72em var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.stack .bar { display: flex; height: 3em; border: .14em solid var(--navy); box-shadow: .3em .3em 0 var(--navy); }
+.stack .bar i { flex: 0 0 var(--w); display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 .62em/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: var(--navy); }
+.stack .bar i + i { border-left: .2em solid var(--navy); }
+.stack .ag { background: var(--white); } .stack .co { background: var(--navy); color: var(--cyan) !important; }
+.stack .in { background: var(--lav); } .stack .er { background: var(--yellow); }
+/* exercise data table */
+.ex .cmp { font-size: .7em; }
+.ex .cmp td { padding: .45em .7em .45em 0; }
+.ex .cmp .num { font-size: 1.05em; text-align: center; padding-right: .3em; }
+.ex .rules { font: .66em/1.5 var(--mono); color: var(--cyan); border: 2px dashed var(--line); padding: .55em .9em; margin-top: 1em; }
+.ex .fix { margin-top: 1.2em; font-size: .8em; }
+.ex .fix li { padding-bottom: .55em; }
+@media screen and (max-width: 760px) {
+  .stack { grid-template-columns: 1fr; }
+  .ex .cmp { display: block; overflow-x: auto; }
+}
+/* ---------- Session 05 blocks ---------- */
+/* horizontal bars, --w is the share of the scale */
+.hbar { display: grid; grid-template-columns: max-content 1fr 4.2em; gap: .45em 1em; align-items: center; }
+.hbar > span { font: 700 .64em var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.hbar > .grp { grid-column: 1 / -1; color: var(--muted); margin-top: .7em; letter-spacing: .12em; }
+.hbar > .grp:first-child { margin-top: 0; }
+.hbar .t { height: 1.25em; border: .12em solid var(--line); background: var(--card); }
+.hbar .t i { display: block; height: 100%; width: var(--w); background: var(--h); }
+.hbar .t i.hot { background: var(--hs); }
+.hbar > b { font: 700 .82em var(--mono); text-align: right; white-space: nowrap; }
+.cap { font: 700 .62em var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 1em; }
+.quad .ax.top { align-self: end; padding-bottom: .2em; }
+.ex .file { font-size: .72em; margin: 0 0 .7em; }
+.ex .drafts { display: grid; gap: .8em; }
+.ex .drafts .card { font-size: .68em; padding: .7em .9em; box-shadow: .25em .25em 0 var(--shadow); }
+@media screen and (max-width: 760px) {
+  .hbar { grid-template-columns: 1fr 4em; }
+  .hbar > span { grid-column: 1 / -1; }
+}
+/* one stacked vote-share bar and a left-right line, Session 05 slide 9 */
+.vs { position: relative; display: flex; margin: 1.6em 0 2.4em; }
+.vs > div { flex: 0 0 var(--w); min-width: 0; }
+.vs i { display: block; height: 2.2em; background: var(--c); border: .12em solid var(--line); border-left: 0; }
+.vs > div:first-child i { border-left: .12em solid var(--line); }
+.vs i.oth { background: repeating-linear-gradient(45deg, var(--card) 0 .3em, transparent .3em .6em); }
+.vs span { display: block; margin-top: .45em; font: 700 .58em/1.35 var(--mono); text-align: center; white-space: nowrap; }
+.vs i { display: flex; align-items: center; justify-content: center; }
+.vs i b { font: 700 .62em var(--mono); color: var(--t, var(--navy)); }
+.vs::after { content: "50%"; position: absolute; left: 50%; top: -2.2em; height: 6.2em; border-left: .14em dashed var(--line);
+  padding-left: .3em; font: 700 .55em var(--mono); color: var(--fg); }
+.lr { position: relative; height: 3.6em; margin: 0 1em; }
+.lr::before { content: ""; position: absolute; left: 0; right: 0; top: .5em; height: .14em; background: var(--line); }
+.lr::after { content: ""; position: absolute; left: 50%; top: 0; height: 1.1em; border-left: .14em dotted var(--line); }
+.lr > span { position: absolute; left: var(--x); top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+  gap: .4em; font: 700 .64em var(--mono); white-space: nowrap; }
+.lr > span::before { content: ""; width: 1.7em; height: 1.7em; background: var(--c); border: .18em solid var(--line); }
+.lr-ends { display: flex; justify-content: space-between; font: 700 .58em var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* ---------- Session 06 blocks ---------- */
+.formula { font: 700 1.2em var(--mono); color: var(--navy); background: var(--white); border: .12em solid var(--navy);
+  box-shadow: .25em .25em 0 var(--hs); padding: .55em 1em; text-align: center; margin: 0 auto 1.4em; max-width: 24em; }
+.seats { display: flex; align-items: center; gap: .3em; margin-top: .55em; }
+.seats > b { font: 700 .6em var(--mono); letter-spacing: .1em; text-transform: uppercase; min-width: 11em; }
+.seats i { width: 2.6em; height: 2.6em; display: grid; place-items: center; border: .12em solid var(--navy);
+  font: 700 .58em var(--mono); font-style: normal; background: var(--white); color: var(--navy); }
+.seats i.a { background: var(--navy); color: var(--cyan); }
+.seats i.b { background: var(--yellow); }
+.seats i.c { background: var(--pink-hot); color: var(--white); }
+.cmp tr.sum td { border-top: .14em solid var(--navy); font-weight: 700; }
+.hbar.wide { grid-template-columns: 17em 1fr 4.2em; }
+/* slide 16. Arithmetic card with the threshold bars, two cards stacked beside it */
+.why { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.why .col { display: grid; gap: 1.3em; grid-template-rows: 1fr 1fr; }
+.why-slide .head { margin-bottom: 1.3em; }
+.why-slide .note { margin-top: 1.2em; }
+.why .cap { margin: .2em 0 .5em; }
+@media screen and (max-width: 760px) { .seats > b { min-width: 0; flex-basis: 100%; } .seats { flex-wrap: wrap; } .hbar.wide { grid-template-columns: 1fr 4em; } .why { grid-template-columns: 1fr; } }
+/* ---------- Complement 01 blocks ---------- */
+/* exercise slides with no option cards get larger type */
+.ex.roomy .file { font-size: .86em; }
+.ex.roomy .cmp { font-size: .86em; }
+.ex.roomy .card { font-size: .84em; }
+.ex.roomy .rules { font-size: .76em; }
+.ex.roomy .fix { font-size: .95em; margin-top: 1.4em; }
+/* ---------- Session 07 blocks ---------- */
+.models .card { font-size: .78em; }
+.models h3 { margin-bottom: .1em; }
+.models .flow { margin: .4em 0 .6em; }
+.cmp.dense { font-size: .68em; }
+.cmp.dense td { padding: .38em .9em .38em 0; }
+.cmp.dense th { padding-bottom: .4em; }
+.stackc { display: grid; gap: 1em; }
+.stackc .card { font-size: .8em; }
+.stackc .cty { margin: .2em 0 .6em; }
+.stackc .cty span { font-size: .78em; }
+.ex .cmp.five { font-size: .66em; }
+/* ---------- Session 08 blocks ---------- */
+.pred td.c, .pred th.c { text-align: center; }
+.pred td:first-child { white-space: normal; }
+.pred .meter i { width: .9em; height: .9em; }
+.ex .cmp th.num { padding: 0 .9em .6em; }
+/* slide 7. Formula beside the ln(n + 1) staircase */
+.logs { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 2.2em; align-items: center; margin-top: 1.5em; }
+.logs .formula { margin: 0 0 .9em; font-size: 1.05em; }
+.logs .small { color: var(--muted); margin: 0; }
+/* slide 23. Count columns and the reference strip */
+.ex .cmp.five td:first-child { white-space: normal; width: 16em; }
+.ex .cmp td.pct { font-weight: 700; font-size: 1.35em; color: var(--white); }
+.ex .cmp th.fa { width: 2.6em; font-size: 1.1em; color: var(--yellow); padding: 0 .4em .4em; }
+.ex .cmp td.cnt { font-weight: 700; font-size: 1.75em; color: var(--yellow); background: rgba(244,208,63,.12); padding: .2em .4em; }
+.ex .calc-ref { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1em; align-items: end; margin-top: .9em; }
+.ex .calc-ref .formula { margin: 0; font-size: .95em; padding: .5em .9em; }
+.ex .calc-ref .formula small { display: block; margin-bottom: .3em; font-size: .55em; letter-spacing: .12em; text-transform: uppercase; color: rgba(15,27,61,.65); }
+.ex .calc-ref .cap { margin: 0 0 .4em; }
+.ex .refs { display: grid; grid-template-columns: repeat(4, auto); gap: .45em; margin: 0; }
+.ex .refs div { border: 2px dashed var(--line); padding: .35em .5em; }
+.ex .refs dt { font: 700 .58em var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin-bottom: .2em; }
+.ex .refs dd { margin: 0; font: 700 .7em/1.45 var(--mono); color: var(--white); white-space: nowrap; }
+@media screen and (max-width: 760px) { .logs, .ex .calc-ref { grid-template-columns: 1fr; } .ex .refs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ex .refs dd { white-space: normal; } }
+/* ---------- Session 09 blocks ---------- */
+.pay td.best { background: var(--yellow); color: var(--navy); font-weight: 700; }
+.navy .pay td.best { color: var(--navy); }
+.f sub { font-size: .7em; }
+/* slide 12. Skew as a dot on a 0.8 to 1.4 track, tick at 1 */
+.sk { position: relative; height: 1em; min-width: 9em; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 2px no-repeat; }
+.sk::after { content: "1"; position: absolute; left: 33.33%; top: -.35em; height: 1.7em; border-left: 2px dashed var(--line); padding-left: .2em; font: 700 .6em var(--mono); color: var(--muted); }
+.sk i { position: absolute; top: 50%; left: calc((var(--v) - .8) / .6 * 100%); width: .8em; height: .8em; transform: translate(-50%, -50%); background: var(--navy); }
+.cmp tr.hot .sk i { background: var(--pink-hot); }
+.navy .cmp tr.hot td { background: rgba(94,220,244,.16); color: var(--white); }
+.navy .sk i { background: var(--cyan); }
+.ladder { width: 100%; height: auto; font-family: var(--mono); }
+.ex.roomy .fix { font-size: .88em; margin-top: 1em; }
+.ex.roomy .fix li { padding-bottom: .45em; }
+/* ---------- Session 10 blocks ---------- */
+.iv { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2.2em; align-items: center; }
+.hbar.mid { grid-template-columns: 15em 1fr 4.6em; }
+.ex .cmp.six { font-size: .8em; }
+@media screen and (max-width: 760px) { .iv { grid-template-columns: 1fr; } .hbar.mid { grid-template-columns: 1fr 4em; } }
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <a class="back" href="../">Course module</a>
+  <div class="hud-right">
+    <button class="fs" type="button" aria-label="Toggle fullscreen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg><span class="lbl">Fullscreen</span></button>
+    <a class="pdf" href="slides.pdf" download="comparative-politics-112626.pdf">⬇ Download PDF</a>
+  </div>
+</header>
+<nav class="dots" aria-label="Slides"></nav>
+<div class="counter" aria-live="polite"><span id="cur">01</span> / <span id="tot">01</span></div>
+<div class="keys" aria-hidden="true">Use keys ↑ ↓ · F fullscreen</div>
+
+<main>
+
+<!-- 01 · title -->
+<section class="slide navy">
+  <div class="inner center">
+    <p class="kicker">T407016 // Autumn 2026 // Université de Genève</p>
+    <h1>Comparative<br>Politics</h1>
+    <p class="lead">Session 10. Institutions and development.</p>
+    <div class="chips"><span>Thu 26 Nov 2026</span><span>Uni Mail M2160</span><span>Dr. Jihye Park</span></div>
+  </div>
+</section>
+
+<!-- 02 · cheat sheet reminder -->
+<section class="slide pink">
+  <div class="inner" style="max-width:58em">
+    <div class="head">
+      <span class="tag">Final exam · Thursday 17 December</span>
+      <h2>One handwritten sheet</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:2.4em;align-items:center">
+      <svg class="flow" viewBox="0 0 200 150" role="img" aria-label="One A4 sheet, front and back, both covered in handwriting.">
+        <g stroke="#0F1B3D" stroke-width="2.5" fill="#F8F4FF"><rect x="8" y="10" width="82" height="116"/><rect x="110" y="10" width="82" height="116"/></g>
+        <g stroke="#0F1B3D" stroke-width="1.6" stroke-linecap="round" opacity=".55">
+          <path d="M18 28 h60 M18 40 h52 M18 52 h62 M18 64 h44 M18 76 h58 M18 88 h50 M18 100 h60 M18 112 h38"/>
+          <path d="M120 28 h56 M120 40 h62 M120 52 h48 M120 64 h60 M120 76 h52 M120 88 h62 M120 100 h42 M120 112 h56"/>
+        </g>
+        <g font-size="11" font-weight="700" fill="#0F1B3D" text-anchor="middle"><text x="49" y="144">FRONT</text><text x="151" y="144">BACK</text></g>
+      </svg>
+      <div class="grid" style="--cols:1;gap:1em">
+        <div class="card"><span class="chip">Size</span><p>One A4 sheet. You may write on both sides.</p></div>
+        <div class="card"><span class="chip">Handwritten</span><p>Every word on it is in your own handwriting. Typed, printed or photocopied pages are not allowed.</p></div>
+        <div class="card"><span class="chip">Content</span><p>Your choice entirely, as long as it covers only the course readings.</p></div>
+      </div>
+    </div>
+    <p class="note">Tuesday's exam review goes through the format. <b>Start your sheet now and add today's readings tonight.</b></p>
+  </div>
+</section>
+
+<!-- 03 · recap -->
+<section class="slide lav">
+  <div class="inner" style="max-width:52em">
+    <div class="head">
+      <span class="tag">Previously</span>
+      <h2>Last week, this week</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="chip">Complement 02</span>
+        <ul class="pix">
+          <li>What a regression does</li>
+          <li>Standard errors, tests and intervals</li>
+          <li>Interactions and fixed effects</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="chip">Session 10</span>
+        <ul class="pix">
+          <li>Acemoglu, Johnson and Robinson on colonial origins</li>
+          <li>Glaeser and colleagues on what comes first</li>
+          <li>One group exercise</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Last week taught how to read a regression table. <b>Today two tables ask why some countries are rich at all.</b></p>
+  </div>
+</section>
+
+<!-- 04 · opener -->
+<section class="slide pink">
+  <div class="inner center">
+    <span class="tag">Opener · any volunteers?</span>
+    <p class="sub" style="margin:0 0 1em">One country until the Korean War, two dictatorships until 1980</p>
+    <p class="bigq">Why is South Korea rich and North Korea poor?</p>
+    <div class="grid" style="--cols:3;text-align:left">
+      <div class="card"><span class="chip">01</span><p>What differed between the two regimes before 1980?</p></div>
+      <div class="card"><span class="chip">02</span><p>Did South Korea's democracy come before its growth or after it?</p></div>
+      <div class="card"><span class="chip">03</span><p>Would you call the difference institutions or choices?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · three suspects -->
+<section class="slide navy">
+  <div class="inner" style="max-width:58em">
+    <div class="head">
+      <span class="tag">The question · Why are some countries rich?</span>
+      <h2>Three suspects</h2>
+    </div>
+    <div class="grid" style="--cols:3">
+      <div class="card"><span class="chip">Institutions</span><h3>North, AJR</h3><p>Secure property and checks on government lead people to invest in physical and human capital and to use it well.</p></div>
+      <div class="card"><span class="chip">Geography</span><h3>Montesquieu, Sachs</h3><p>Climate and disease hold back the tropics directly, whatever the rules.</p></div>
+      <div class="card"><span class="chip">Human capital</span><h3>Lipset, Glaeser et al.</h3><p>Educated citizens settle conflicts by voting and bargaining, and better institutions follow.</p></div>
+    </div>
+    <p class="note">AJR pp. 1369, 1373. Glaeser et al. p. 272. <b>Both readings accept that institutions and income go together. They fight over which way the arrow runs.</b></p>
+  </div>
+</section>
+
+<!-- 06 · ols -->
+<section class="slide lav">
+  <div class="inner" style="max-width:58em">
+    <div class="head" style="margin-bottom:1.4em">
+      <span class="tag">Acemoglu, Johnson and Robinson 2001 · Table 2</span>
+      <h2>A strong correlation</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6em">
+      <div class="card"><span class="chip">OLS, 64 former colonies</span>
+        <div class="stats" style="--cols:2;margin:.6em 0 .9em">
+          <div class="stat"><b>0.52</b><p>Log points of income per point of protection against expropriation, on a 0 to 10 scale</p></div>
+          <div class="stat"><b>&gt;50%</b><p>Share of income differences tied to the index, worldwide</p></div>
+        </div>
+        <p class="small">Nigeria scores 5.6 and Chile 7.8. The estimate predicts a twofold income gap. The real gap is elevenfold.</p>
+      </div>
+      <div class="card"><span class="chip">Why it is not yet causal · p. 1379</span>
+        <ul class="pix">
+          <li><b>Reverse causality.</b> Rich economies can afford, or prefer, better institutions.</li>
+          <li><b>Omitted variables.</b> Many causes of income also shape institutions.</li>
+          <li><b>Coders' bias.</b> Analysts scoring after the fact may see better institutions in richer places.</li>
+          <li><b>Measurement error.</b> One index captures the whole "cluster of institutions" poorly.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">The first three push the estimate up and the last pulls it toward zero. <b>An instrument can deal with all four at once.</b></p>
+  </div>
+</section>
+
+<!-- 07 · the argument -->
+<section class="slide navy">
+  <div class="inner" style="max-width:60em">
+    <div class="head" style="margin-bottom:1.4em">
+      <span class="tag">AJR · The argument</span>
+      <h2>Settle or extract</h2>
+    </div>
+    <div class="steps"><span>Settler mortality</span><i>▶</i><span>Settlements</span><i>▶</i><span>Early institutions</span><i>▶</i><span>Current institutions</span><i>▶</i><span>Income today</span></div>
+    <div class="grid" style="--cols:3">
+      <div class="card"><span class="chip">Neo-Europes</span><p>Where Europeans could live, settlers copied home institutions, with private property and checks on government. Australia, New Zealand, Canada and the United States.</p></div>
+      <div class="card"><span class="chip">Extractive states</span><p>Where they could not, colonizers built states to move resources to the metropole. The Belgian Congo is the extreme case.</p></div>
+      <div class="card"><span class="chip">Persistence</span><p>Independence changed who collected the rents. The control structures stayed in place.</p></div>
+    </div>
+    <p class="note">AJR pp. 1370, 1376. <b>Where the colony was matters more than who colonized it.</b></p>
+  </div>
+</section>
+
+<!-- 08 · history -->
+<section class="slide lav">
+  <div class="inner" style="max-width:58em">
+    <div class="head">
+      <span class="tag">AJR · Section I</span>
+      <h2>Where Europeans could live</h2>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="chip">Mortality steered settlement · p. 1374</span>
+        <ul class="pix">
+          <li>Sierra Leone Company, 1792 to 1793. 72 percent of European settlers died in the first year.</li>
+          <li>Mungo Park's expedition, 1805. 87 percent died on the overland trip to the Niger.</li>
+          <li>The Pilgrims chose North America over Guyana because Guyana was deadlier.</li>
+          <li>In 1795 Britain ruled out the Gambia River for its convicts and sent them to Australia.</li>
+        </ul>
+      </div>
+      <div class="card"><span class="chip">Elsewhere, extraction · p. 1375</span>
+        <ul class="pix">
+          <li>Congo. Taxes on Africans approached 60 percent of income in the 1920s and 1930s.</li>
+          <li>Dahomey. The French took half of GDP from 1905 to 1914.</li>
+          <li>Northern Rhodesia, 1930 to 1940. Britain kept £2.4 million in Copperbelt taxes and granted £136,000 for development.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Extraction outlived independence. Guatemala kept forced labor until 1945 and Mobutu brought it back in Zaire. <b>Most scholars trace Mobutu's rule to Belgian colonial practice (note 10).</b></p>
+  </div>
+</section>
+
+<!-- 09 · iv concept -->
+<section class="slide lav">
+  <div class="inner" style="max-width:60em">
+    <div class="head" style="margin-bottom:1.4em">
+      <span class="tag">Concept · Instrumental variables</span>
+      <h2>Borrowing a clean push</h2>
+    </div>
+    <div class="iv">
+      <svg class="flow" viewBox="0 0 420 215" role="img" aria-label="Settler mortality points to institutions, which point to income today. Everything else points to both institutions and income with dashed arrows. A crossed-out curved arrow from settler mortality straight to income is labeled no direct path.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0F1B3D"/></marker>
+          <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E87CB2"/></marker></defs>
+        <g stroke="#0F1B3D" stroke-width="2.5" fill="#F8F4FF"><rect x="6" y="88" width="112" height="46"/><rect x="158" y="88" width="104" height="46" fill="#F4D03F"/><rect x="302" y="88" width="112" height="46"/><rect x="200" y="8" width="160" height="38" stroke-dasharray="6 4"/></g>
+        <g font-size="10.5" font-weight="700" fill="#0F1B3D" text-anchor="middle">
+          <text x="62" y="108">SETTLER</text><text x="62" y="122">MORTALITY</text>
+          <text x="210" y="115">INSTITUTIONS</text>
+          <text x="358" y="108">INCOME</text><text x="358" y="122">TODAY</text>
+          <text x="280" y="31">EVERYTHING ELSE</text>
+        </g>
+        <g stroke="#0F1B3D" stroke-width="2.5" fill="none" marker-end="url(#ah)"><path d="M118 111 H154"/><path d="M262 111 H298"/></g>
+        <g stroke="#0F1B3D" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"><path d="M240 46 L222 84"/><path d="M322 46 L342 84"/></g>
+        <path d="M62 134 Q62 196 210 196 Q358 196 358 138" stroke="#E87CB2" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#ahp)"/>
+        <g stroke="#E87CB2" stroke-width="4"><path d="M200 186 L220 206 M220 186 L200 206"/></g>
+        <g font-size="9" font-weight="700" fill="#0F1B3D" text-anchor="middle"><text x="136" y="82">01</text><text x="280" y="82">02</text><text x="210" y="180">NO DIRECT PATH</text></g>
+      </svg>
+      <ol class="fix">
+        <li>Find something that moved institutions for reasons unrelated to income today. That is the instrument.</li>
+        <li>First stage. Predict institutions from the instrument alone. A strong link is testable.</li>
+        <li>Second stage. Regress income on the predicted institutions. Reverse causality and omitted variables sit in the part the instrument leaves out.</li>
+        <li>The exclusion restriction. The instrument reaches income only through institutions. No test can prove it, so authors argue it from history.</li>
+      </ol>
+    </div>
+    <p class="note">Doing both stages at once is called two-stage least squares, or 2SLS. <b>The estimate is only as good as the exclusion restriction.</b></p>
+  </div>
+</section>
+
+<!-- 10 · strangers' disease -->
+<section class="slide navy">
+  <div class="inner" style="max-width:58em">
+    <div class="head" style="margin-bottom:1.3em">
+      <span class="tag">AJR · Section III</span>
+      <h2>A strangers' disease</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2em;align-items:center">
+      <div>
+        <p class="cap">Annual deaths per 1,000 soldiers, from Curtin (p. 1372)</p>
+        <div class="hbar mid">
+          <span>Local troops, Bengal</span><div class="t"><i style="--w:6.5%"></i></div><b>11</b>
+          <span>Local troops, Madras</span><div class="t"><i style="--w:7.6%"></i></div><b>13</b>
+          <span>British troops at home</span><div class="t"><i style="--w:8.8%"></i></div><b>15</b>
+          <span>British troops, Bengal and Madras</span><div class="t"><i class="hot" style="--w:100%"></i></div><b>70-170</b>
+        </div>
+      </div>
+      <ul class="pix">
+        <li>Malaria and yellow fever caused 80 percent of European deaths in the tropics.</li>
+        <li>Adults who grew up with them had immunity, so the diseases killed newcomers.</li>
+        <li>Settler mortality comes from military records after 1815, with bishops filling in Latin America.</li>
+      </ul>
+    </div>
+    <p class="quote" style="font-size:1.05em;max-width:44em">Yellow fever in West Africa "was a strangers' disease, attacking those who grew up elsewhere."</p>
+    <p class="note" style="margin-top:1em">Curtin, quoted on p. 1381. <b>If the diseases spared locals, they should hurt income today only through what the settlers built.</b></p>
+  </div>
+</section>
+
+<!-- 11 · first stage -->
+<section class="slide lav">
+  <div class="inner" style="max-width:58em">
+    <div class="head" style="margin-bottom:1.3em">
+      <span class="tag">AJR · Table 3 and Figure 3</span>
+      <h2>Each link holds</h2>
+    </div>
+    <p class="cap">Share of variation explained (R²), one predictor at a time</p>
+    <div class="hbar mid">
+      <span>Mortality → settlements in 1900</span><div class="t"><i style="--w:31%"></i></div><b>31%</b>
+      <span>Settlements → constraints in 1900</span><div class="t"><i style="--w:46%"></i></div><b>46%</b>
+      <span>Constraints in 1900 → protection today</span><div class="t"><i style="--w:20%"></i></div><b>20%</b>
+      <span>Settlements in 1900 → protection today</span><div class="t"><i style="--w:30%"></i></div><b>30%</b>
+      <span>Mortality → protection today</span><div class="t"><i class="hot" style="--w:27%"></i></div><b>27%</b>
+    </div>
+    <p class="quote" style="font-size:1.05em;max-width:46em">Mortality rates "faced by the settlers more than 100 years ago explains over 25 percent of the variation in current institutions."</p>
+    <p class="note" style="margin-top:1em">The last row is the first stage. Figure 3 draws it as an almost straight line. <b>The deadlier the colony for Europeans, the weaker property rights are today.</b></p>
+  </div>
+</section>
+
+<!-- 12 · 2sls -->
+<section class="slide navy">
+  <div class="inner" style="max-width:58em">
+    <div class="head" style="margin-bottom:1.4em">
+      <span class="tag">AJR · Table 4</span>
+      <h2>Bigger than the correlation</h2>
+    </div>
+    <div class="stats" style="--cols:3">
+      <div class="stat"><b>0.94</b><p>2SLS estimate, log points of income per point of protection</p></div>
+      <div class="stat"><b>0.52</b><p>The OLS estimate from Table 2, for comparison</p></div>
+      <div class="stat"><b>7-fold</b><p>Income gap implied between Nigeria and Chile. The real gap is 11-fold.</p></div>
+    </div>
+    <div class="grid" style="--cols:3;margin-top:1.6em">
+      <div class="card"><span class="chip">Why bigger</span><p>Measurement error shrinks OLS toward zero, and AJR judge it larger than the biases pushing it up.</p></div>
+      <div class="card"><span class="chip">Geography drops out</span><p>With institutions instrumented, latitude takes the wrong sign and the Africa dummy loses its effect.</p></div>
+      <div class="card"><span class="chip">Other samples</span><p>1.28 without the Neo-Europes. 0.58 without Africa. 0.98 with output per worker.</p></div>
+    </div>
+    <p class="note">AJR pp. 1385-1387. The 7-fold figure is an upper bound, since part of the Nigeria-Chile gap in the index is noise. <b>Africa is poorer, they conclude, because of worse institutions.</b></p>
+  </div>
+</section>
+
+<!-- 13 · robustness -->
+<section class="slide pink">
+  <div class="inner" style="max-width:58em">
+    <div class="head" style="margin-bottom:1.3em">
+      <span class="tag">AJR · Tables 5 to 8</span>
+      <h2>What it survives</h2>
+    </div>
+    <div class="chips light-chips"><span>Colonizer</span><span>Legal origin</span><span>Religion</span><span>Temperature</span><span>Humidity</span><span>Soil</span><span>Natural resources</span><span>Landlocked</span><span>European descent</span><span>Ethnic fragmentation</span><span>Malaria today</span><span>Life expectancy</span><span>Infant mortality</span></div>
+    <div class="grid" style="--cols:3;margin-top:1.6em">
+      <div class="card"><span class="chip">British colonies only</span><p>1.07 across 25 colonies. Britain did better elsewhere "in large part because Britain colonized places where settlements were possible."</p></div>
+      <div class="card"><span class="chip">Yellow fever</span><p>A dummy for epidemics before 1900 replaces mortality as the instrument. The disease is mostly gone today. The estimate is 0.91.</p></div>
+      <div class="card"><span class="chip">A direct path?</span><p>Add log mortality next to institutions instrumented another way. Its coefficient is −0.07, close to zero.</p></div>
+    </div>
+    <p class="note">Controls that poverty itself shapes, like malaria today, pull the estimate down. <b>With malaria it falls to 0.69, and malaria shows no effect of its own.</b></p>
+  </div>
+</section>
+
+<!-- 14 · two views -->
+<section class="slide navy">
+  <div class="inner" style="max-width:60em">
+    <div class="head" style="margin-bottom:1.3em">
+      <span class="tag">Glaeser, La Porta, Lopez-de-Silanes and Shleifer 2004 · Two views</span>
+      <h2>Which comes first?</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr)">
+      <div class="card"><span class="chip">Institutions first</span><p>Constrain government, property becomes secure, investment follows. Montesquieu, Smith, North and AJR. "Close to an intellectual consensus."</p></div>
+      <div class="card"><span class="chip">Development first</span><p>Build human and physical capital, even under a dictator, and better institutions follow. Lipset, and growth in South Korea, Taiwan and China under one-party rule.</p></div>
+      <div class="card"><span class="chip">Figure 1 · the Koreas</span>
+        <table class="cmp" style="font-size:.95em">
+          <tr><th></th><th class="num">North</th><th class="num">South</th></tr>
+          <tr><td>Constraints, 1950-1980</td><td class="num">1.71</td><td class="num">2.16</td></tr>
+          <tr><td>Income, 1980</td><td class="num">$768</td><td class="num">$1,589</td></tr>
+        </table>
+        <p class="small muted" style="margin-top:.6em">Executive constraints run from 1 to 7.</p>
+      </div>
+    </div>
+    <p class="quote" style="font-size:1.05em;max-width:46em">"It would be wrong to attribute South Korea's growth to these institutions rather than the choices made by its dictators."</p>
+    <p class="note" style="margin-top:1em">Glaeser et al. pp. 272-273. <b>South Korea's democracy came after 1980, after the growth.</b></p>
+  </div>
+</section>
+
+<!-- 15 · measurement -->
+<section class="slide lav">
+  <div class="inner" style="max-width:60em">
+    <div class="head" style="margin-bottom:1.3em">
+      <span class="tag">Glaeser et al. · Section 2</span>
+      <h2>Measuring choices</h2>
+    </div>
+    <p class="sub center" style="margin:-.6em 0 1.4em">North defines institutions as constraints on government, and constraints must last</p>
+    <div class="grid" style="--cols:3">
+      <div class="card"><span class="chip">Expropriation risk</span><h3>AJR's own measure</h3><p>The USSR and Singapore ranked among the ten safest in 1984. Iran went from 1 to 9 between 1982 and 1997, Libya and Syria from 1.5 to 9.</p></div>
+      <div class="card"><span class="chip">Government effectiveness</span><h3>Survey-based index</h3><p>Singapore, run by one party that chose to respect private property, scores highest in the world.</p></div>
+      <div class="card"><span class="chip">Executive constraints</span><h3>Polity IV</h3><p>Haiti scores 1 under the dictatorship, 6 when Aristide is elected in 1990, 1 after he is ousted, 7 on his return and 3 by 2000.</p></div>
+    </div>
+    <p class="note">A dictator who chooses to respect property scores as high as a government that is forced to. <b>These indices record outcomes, so they rise as countries get richer.</b></p>
+  </div>
+</section>
+
+<!-- 16 · shallower than schooling -->
+<section class="slide navy">
+  <div class="inner" style="max-width:60em">
+    <div class="head" style="margin-bottom:1.3em">
+      <span class="tag">Glaeser et al. · Tables 1 to 3</span>
+      <h2>Shallower than schooling</h2>
+    </div>
+    <div class="grid" style="gap:2.4em">
+      <div class="hbar">
+        <span class="grp">How much 1960 predicts 2000 (R²)</span>
+        <span>Years of schooling</span><div class="t"><i style="--w:73%"></i></div><b>0.73</b>
+        <span>Democracy</span><div class="t"><i class="hot" style="--w:10%"></i></div><b>0.10</b>
+        <span>Executive constraints</span><div class="t"><i class="hot" style="--w:9%"></i></div><b>0.09</b>
+        <span class="grp">Swing within a country, 1960-2000</span>
+        <span>Years of schooling</span><div class="t"><i style="--w:51.7%"></i></div><b>10.3%</b>
+        <span>Executive constraints</span><div class="t"><i class="hot" style="--w:92.7%"></i></div><b>18.5%</b>
+      </div>
+      <div class="hbar">
+        <span class="grp">Correlation with income in 2000</span>
+        <span>Expropriation risk</span><div class="t"><i class="hot" style="--w:79%"></i></div><b>0.79</b>
+        <span>Executive constraints</span><div class="t"><i class="hot" style="--w:71%"></i></div><b>0.71</b>
+        <span>Judicial independence</span><div class="t"><i style="--w:3%"></i></div><b>0.03</b>
+        <span>Constitutional review</span><div class="t"><i style="--w:6%"></i></div><b>−0.06</b>
+        <span class="grp" style="text-transform:none;letter-spacing:.04em">The last two are written rules from constitutions</span>
+      </div>
+    </div>
+    <p class="note">The swing is the average within-country standard deviation on a 0 to 1 scale. <b>If depth means staying put, schooling is deeper than institutions.</b></p>
+  </div>
+</section>
+
+<!-- 17 · growth regressions -->
+<section class="slide lav">
+  <div class="inner" style="max-width:56em">
+    <div class="head">
+      <span class="tag">Glaeser et al. · Tables 4 to 6</span>
+      <h2>What predicts growth?</h2>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="chip">Averaged over the period · Table 4</span><p>Executive constraints and expropriation risk averaged over 1960 to 2000 go with growth over the same years. Judicial independence, constitutional review and the electoral system show no link.</p></div>
+      <div class="card"><span class="chip">Measured at the start · Tables 5 and 6</span><p>Initial executive constraints predict growth in no decade except the 1980s. Initial schooling predicts it in every decade, and the pattern reaches back to 1870 for the few countries with data.</p></div>
+    </div>
+    <p class="note">An average over the period can rise because the country grew. <b>A starting value cannot be caused by the growth that came after it.</b></p>
+  </div>
+</section>
+
+<!-- 18 · dictators -->
+<section class="slide pink">
+  <div class="inner" style="max-width:58em">
+    <div class="head" style="margin-bottom:1.4em">
+      <span class="tag">Glaeser et al. · Tables 7 to 9</span>
+      <h2>Poor countries, run by dictators</h2>
+    </div>
+    <div class="stats" style="--cols:4">
+      <div class="stat"><b>0 of 42</b><p>Stable democracies among the least-schooled countries of 1960</p></div>
+      <div class="stat"><b>28 of 42</b><p>Of the same countries, autocracies on average from 1960 to 2000</p></div>
+      <div class="stat"><b>50%</b><p>Their years under autocrats who ended up ruling more than ten years</p></div>
+      <div class="stat"><b>2×</b><p>Growth of the best-schooled countries against the least schooled</p></div>
+    </div>
+    <div class="grid" style="margin-top:1.6em">
+      <div class="card"><p>Nearly all poor countries in 1960 were dictatorships. Some escaped poverty and others stayed poor, and growth varied more across autocracies than across democracies.</p></div>
+      <div class="card"><p>The only dictatorships with mid-level schooling were Paraguay, Singapore and Taiwan. The only stable democracies with mid-level schooling were Italy and Costa Rica.</p></div>
+    </div>
+    <p class="note">Glaeser et al. pp. 285-287. <b>They read the difference as the dictators' choices at work.</b></p>
+  </div>
+</section>
+
+<!-- 19 · what did the settlers bring -->
+<section class="slide navy">
+  <div class="inner" style="max-width:60em">
+    <div class="head" style="margin-bottom:1.2em">
+      <span class="tag">Glaeser et al. · Section 5</span>
+      <h2>What did the settlers bring?</h2>
+    </div>
+    <div class="iv">
+      <svg class="flow" viewBox="0 0 520 200" role="img" aria-label="Settler mortality leads to settlers arriving, and settlers lead to both institutions, labeled AJR, and human capital, labeled Glaeser and colleagues. Both point to income.">
+        <defs><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5EDCF4"/></marker></defs>
+        <g stroke="#5EDCF4" stroke-width="2.5" fill="rgba(15,27,61,.85)"><rect x="6" y="78" width="100" height="44"/><rect x="138" y="78" width="100" height="44"/><rect x="282" y="16" width="124" height="42"/><rect x="430" y="78" width="84" height="44"/></g>
+        <rect x="282" y="142" width="124" height="42" stroke="#F4D03F" stroke-width="3" fill="rgba(15,27,61,.85)"/>
+        <g font-size="10.5" font-weight="700" fill="#F8F4FF" text-anchor="middle">
+          <text x="56" y="97">SETTLER</text><text x="56" y="111">MORTALITY</text>
+          <text x="188" y="97">SETTLERS</text><text x="188" y="111">ARRIVE</text>
+          <text x="344" y="42">INSTITUTIONS</text>
+          <text x="344" y="168">HUMAN CAPITAL</text>
+          <text x="472" y="104">INCOME</text>
+        </g>
+        <g stroke="#5EDCF4" stroke-width="2.5" fill="none" marker-end="url(#ac)"><path d="M106 100 H134"/><path d="M238 92 L278 46"/><path d="M238 108 L278 154"/><path d="M406 40 L440 76"/><path d="M406 160 L440 124"/></g>
+        <g font-size="9" font-weight="700" text-anchor="middle"><text x="344" y="8" fill="#F0A6CA">AJR</text><text x="344" y="198" fill="#F4D03F">GLAESER ET AL.</text></g>
+      </svg>
+      <ul class="pix">
+        <li>Log settler mortality correlates at −0.73 with schooling in 2000, against −0.54 with executive constraints and −0.51 with expropriation risk.</li>
+        <li>It also tracks malaria risk today at 0.67. With all available countries, malaria risk predicts institutions alongside it (Table 10).</li>
+        <li>Instrument schooling and constraints together and schooling predicts income in 2000. Constraints show no effect (Table 11).</li>
+      </ul>
+    </div>
+    <p class="quote" style="font-size:1.05em;max-width:44em">"The instrumental variable approach does not tell us what causes growth."</p>
+    <p class="note" style="margin-top:1em">Glaeser et al. pp. 289-296. <b>If settlement raised income through schooling too, the exclusion restriction fails.</b></p>
+  </div>
+</section>
+
+<!-- 20 · timing -->
+<section class="slide lav">
+  <div class="inner" style="max-width:56em">
+    <div class="head" style="margin-bottom:1.4em">
+      <span class="tag">Glaeser et al. · Table 12</span>
+      <h2>Schooling first, then institutions</h2>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="chip">Does politics raise schooling?</span><h3>No</h3><p>Initial executive constraints, democracy or autocracy predict no change in schooling over the next five years. Initial income does.</p></div>
+      <div class="card"><span class="chip">Does schooling improve politics?</span><h3>Yes</h3><p>Initial schooling predicts rising executive constraints and democracy and falling autocracy over the next five years. Initial income does not.</p></div>
+    </div>
+    <p class="quote" style="font-size:1.05em;max-width:44em">"There was nothing pre-destined about Deng, one of the best dictators for growth, succeeding Mao, one of the worst."</p>
+    <p class="note" style="margin-top:1em">Country fixed effects, as in Complement 02, so each estimate uses change within countries. <b>Glaeser and colleagues side with Lipset (pp. 296-298).</b></p>
+  </div>
+</section>
+
+<!-- 21 · compare -->
+<section class="slide navy">
+  <div class="inner" style="max-width:62em">
+    <div class="head" style="margin-bottom:1.3em">
+      <span class="tag">Two answers compared</span>
+      <h2>Same correlation, opposite arrows</h2>
+    </div>
+    <table class="cmp">
+      <tr><th></th><th>Acemoglu, Johnson and Robinson</th><th>Glaeser and colleagues</th></tr>
+      <tr><td>Institutions are</td><td>A cluster, proxied by expropriation risk</td><td>Durable constraints, like written rules</td></tr>
+      <tr><td>Design</td><td>Settler mortality as an instrument</td><td>Starting values and timing</td></tr>
+      <tr><td>Settlers carried</td><td>Their institutions</td><td>Themselves, and their human capital</td></tr>
+      <tr><td>South Korea</td><td>Gains from better institutions in the 1960s</td><td>Growth under dictators, democracy after</td></tr>
+      <tr><td>For poor countries</td><td>Improve institutions</td><td>Build schooling, choose good policies</td></tr>
+    </table>
+    <p class="note" style="margin-top:1.4em">AJR call institutions a black box (p. 1395). Glaeser and colleagues still grant that institutions matter and ask for measures of actual rules (p. 298). <b>Can both be right?</b></p>
+  </div>
+</section>
+
+<!-- 22 · group exercise -->
+<section class="slide navy">
+  <div class="inner ex roomy" style="max-width:70em">
+    <div class="head" style="margin-bottom:1em">
+      <span class="tag" style="margin-bottom:1.6em">Group exercise · Elections now or later?</span>
+      <p class="sub" style="margin:0 0 .7em">A development bank asks your group to explain four former colonies</p>
+      <p class="bigq" style="font-size:1em;max-width:none;margin-bottom:0">Why did these four grow so differently, and should the poorest hold elections now?</p>
+    </div>
+    <table class="cmp six">
+      <tr><th>Country</th><th style="text-align:center">Settler mortality</th><th style="text-align:center">Protection</th><th style="text-align:center">Schooling 1960</th><th style="text-align:center">Constraints 1960 → 2000</th><th style="text-align:center">Growth 1960-2000</th><th>Also in the file</th></tr>
+      <tr><td>A</td><td class="num">15</td><td class="num">9.4</td><td class="num">7.5</td><td class="num">7 → 7</td><td class="num">2.1%</td><td>Settlers won an elected assembly in the 1850s</td></tr>
+      <tr><td>B</td><td class="num">70</td><td class="num">8.6</td><td class="num">4.2</td><td class="num">1 → 6</td><td class="num">5.8%</td><td>One-party rule built schools until elections in 1988</td></tr>
+      <tr><td>C</td><td class="num">280</td><td class="num">4.6</td><td class="num">1.4</td><td class="num">3 → 2</td><td class="num">0.4%</td><td>Colonial taxes took half of farm income</td></tr>
+      <tr><td>D</td><td class="num">520</td><td class="num">8.1</td><td class="num">1.9</td><td class="num">1 → 1</td><td class="num">3.6%</td><td>Ruled since 1975 by a general who has never seized a firm</td></tr>
+    </table>
+    <p class="rules">Settler mortality · deaths per 1,000 European soldiers a year, early 1800s. Protection · 0 to 10 against expropriation, higher is safer, 1985-1995 average. Schooling · average years. Constraints · executive constraints, 1 to 7. Comparing magnitudes is enough.</p>
+    <ol class="fix">
+      <li>Explain with Acemoglu, Johnson and Robinson. Rank the four on settler mortality and on protection. Where does the chain to income hold, and which country breaks it?</li>
+      <li>Explain with Glaeser and colleagues. Which protection scores would they distrust, and why? In B, did schooling or constraints come first?</li>
+      <li>C's transitional government must choose. Option 1 holds free elections next year under a constitution with a strong parliament. Option 2 postpones elections for ten years while an appointed cabinet guarantees property and expands schooling. Which option does each reading back? Choose as a group and name the biggest risk.</li>
+    </ol>
+    <p class="note" style="margin-top:0">The countries and figures are invented.</p>
+  </div>
+</section>
+
+<!-- 23 · next up -->
+<section class="slide pink">
+  <div class="inner" style="max-width:52em">
+    <div class="head">
+      <span class="tag">Next up</span>
+      <h2>Before Thursday 3 December</h2>
+      <p class="sub">Week 12. Globalization, compensation and domestic politics.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="chip">Read</span><p>Rodrik, Dani. 1998. "Why Do More Open Economies Have Bigger Governments?" <i>Journal of Political Economy</i> 106(5), 997-1032.</p></div>
+      <div class="card"><span class="chip">Read</span><p>Park, Jihye. 2026. "Aid, lending, and TRIPS." <i>The Review of International Organizations</i>, Online First.</p></div>
+    </div>
+    <ol class="tl" style="margin-top:2em">
+      <li><time>Tue 1 Dec</time><b>Complement on exam review</b><span class="flag room">M2170</span></li>
+      <li class="q"><time>Thu 3 Dec</time><b>Quiz 5 opens the class. It covers Week 11.</b></li>
+      <li class="x"><time>Thu 17 Dec</time><b>Final exam, in class. Bring your handwritten sheet.</b></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 24 · end -->
+<section class="slide navy">
+  <div class="inner center grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:3em;align-items:center">
+    <div>
+      <p class="kicker">Progress saved</p>
+      <h1 style="font-size:4.4em">Questions?</h1>
+      <p class="lead">Office hours Thursdays 14:30 to 16:00 in M4328</p>
+      <div class="chips"><span>Jihye.Park@unige.ch</span><span>jihyepark.me/comparative-politics-maspo-fall2026</span></div>
+    </div>
+    <div>
+      <span class="tag">Before you leave</span>
+      <img src="peer-review-qr-final.png" alt="QR code for the group peer review form" style="display:block;width:100%;border:.2em solid var(--yellow);box-shadow:.35em .35em 0 var(--pink)">
+      <p class="note" style="margin-top:1.2em">Rate each group member's participation in today's exercise. <b>Required before you leave the room.</b></p>
+    </div>
+  </div>
+</section>
+
+</main>
+</main>
+
+
+
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const dots = document.querySelector('.dots');
+const cur = document.getElementById('cur');
+const pad = n => String(n).padStart(2, '0');
+document.getElementById('tot').textContent = pad(slides.length);
+
+slides.forEach((s, i) => {
+  s.id = 's' + (i + 1);
+  dots.insertAdjacentHTML('beforeend', `<a href="#s${i + 1}" aria-label="Slide ${i + 1}"></a>`);
+});
+
+let now = 0;
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  now = slides.indexOf(e.target);
+  cur.textContent = pad(now + 1);
+  dots.querySelectorAll('a').forEach((d, i) => d.setAttribute('aria-current', i === now));
+}), { rootMargin: '-50% 0px -50% 0px' }); // the slide crossing the middle line is current
+slides.forEach(s => io.observe(s));
+
+// Native Fullscreen API. Hidden where unsupported (iPhone Safari). Scroll snap re-snaps after the resize.
+const fs = document.querySelector('.fs');
+const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+if (document.fullscreenEnabled) {
+  fs.hidden = false;
+  fs.addEventListener('click', toggleFs);
+  document.addEventListener('fullscreenchange', () => {
+    fs.querySelector('.lbl').textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+  });
+}
+
+const go = i => slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ behavior: 'smooth' });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ((e.key === 'f' || e.key === 'F') && document.fullscreenEnabled) return toggleFs();
+  const step = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
+  if (step) { e.preventDefault(); go(now + step); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0); }
+  else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+});
+</script>
+</body>
+</html>
