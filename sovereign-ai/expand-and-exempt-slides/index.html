@@ -1903,6 +1903,14 @@ document.getElementById('tet').innerHTML =
     '....kgk...kgk......',
     '...kgggk.kgggk.....',
     '....kkk...kkk......'];
+  const NV = [...CHIP.slice(0, 5), // the Nvidia chip in black-rimmed glasses, eyes in the lenses and a smile below
+    '..kfffffcfffffkgk..',
+    '.kgfwwwfffwwwfkgk..',
+    '..kfwkwfcfwkwfggk..',
+    '.kgfffffcfffffkk...',
+    '..kccccccccccsk....',
+    '.kgcckccccckcsk....',
+    '..kccckkkkkccsk....', ...CHIP.slice(12)];
   const TOOL = [ // a chipmaking tool on treads, a process chamber for a mouth, holding up a wafer
     '.............kkkkk.',
     '............klllllk',
@@ -1930,7 +1938,7 @@ document.getElementById('tet').innerHTML =
   const K = { k: '#0A0E27', w: '#F8F4FF', g: '#9AA3C7', d: '#5A6288', v: '#0F1B3D', n: '#0F1B3D', y: '#F4D03F', c: '#5EDCF4', l: '#E2D5F2', p: '#E87CB2', r: '#E8475F', u: '#22389A' };
   const PAL = { us: { ...K, m: '#3D63DD', h: '#86A2FF', s: '#2A44A8', e: '#5EDCF4', a: '#E8475F', q: '#E8475F' },
     cn: { ...K, m: '#E8475F', h: '#FF97A6', s: '#A82C40', e: '#F4D03F', a: '#F4D03F', q: '#C9253D' },
-    chip: { ...K, h: '#BDF3FC', s: '#2B8FA8' }, tool: { ...K, h: '#F8C7DF', s: '#B8508A' }, fx: { ...K, s: '#C9A227' } };
+    chip: { ...K, h: '#BDF3FC', s: '#2B8FA8', f: '#F4D03F' }, tool: { ...K, h: '#F8C7DF', s: '#B8508A' }, fx: { ...K, s: '#C9A227' } };
   // A run of same-colored pixels in a row becomes one rect.
   const spr = (rows, pal, P, flip) => rows.map((row, j) => {
     let s = '';
@@ -1951,7 +1959,7 @@ document.getElementById('tet').innerHTML =
   let s = `<rect x="0" y="${G}" width="1200" height="4" fill="#5EDCF4"/>` +
     Array.from({ length: 30 }, (_, i) => `<rect x="${40 * i + 8}" y="${G + 12}" width="24" height="4" fill="#5EDCF4" opacity=".35"/>`).join('');
   s += rack(0, PAL.us) + rack(1116, PAL.cn) + mech('us', 84, 0) + mech('cn', 899, 1);
-  [['Nvidia', CHIP, 'chip'], ['Applied|Materials', TOOL, 'tool'], ['Lam|Research', TOOL, 'tool'], ['AMD', CHIP, 'chip']].forEach(([name, map, kind], k) => {
+  [['Nvidia', NV, 'chip'], ['Applied|Materials', TOOL, 'tool'], ['Lam|Research', TOOL, 'tool'], ['AMD', CHIP, 'chip']].forEach(([name, map, kind], k) => {
     const cx = 378 + 148 * k, h = PC * map.length;
     s += at(cx - 9.5 * PC, G - h, `<g class="hop" style="--k:${k}"><g class="flip">${spr(map, PAL[kind], PC, k % 2 === 0)}</g></g>`) +
       at(cx - 24, G - h - 62, `<g class="coin" style="--k:${k}">${spr(COIN, PAL.fx, 8)}</g>`) +
