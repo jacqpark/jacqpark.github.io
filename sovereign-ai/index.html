@@ -4,9 +4,10 @@ title: MNCs, States, and the Race for Sovereign AI
 subtitle: Research agenda // Working drafts
 permalink: /sovereign-ai/
 theme: lavender
-# Drafts live in this folder. Add pdf: <file> to a project once its draft is uploaded.
+# Drafts live in this folder. Add pdf: <file> to a project once its draft is uploaded,
+# and slides: <folder>/ once a talk deck is. A project with slides opens into Draft and Slides links.
 projects:
-  - { num: "01", name: "The Perimeter", title: "Expand and Exempt: Compensation and the Politics of US Chip Export Controls", pdf: expand-and-exempt.pdf }
+  - { num: "01", name: "The Perimeter", title: "Expand and Exempt: Compensation and the Politics of US Chip Export Controls", pdf: expand-and-exempt.pdf, slides: expand-and-exempt-slides/ }
   - { num: "02", name: "The Allies", title: "Whose National Interest?" }
   - { num: "03", name: "The Global South", title: "Two National Offers or Two Corporate Coalitions?" }
   - { num: "04", name: "The Microfoundations", title: "A Dual-Sample Conjoint on Alignment and Constraint" }
@@ -22,20 +23,25 @@ projects:
 </div>
 
 <h2>Working Drafts</h2>
-<p class="session-hint">Click a highlighted card to open the draft.</p>
+<p class="session-hint">Click a highlighted card to open the draft or slides.</p>
 
 <ol class="session-list">
 {% for p in page.projects %}
 <li class="session session-class">
-{% if p.pdf %}<a href="{{ p.pdf }}" target="_blank" rel="noopener">{% else %}<div>{% endif %}
+{% if p.slides %}<details><summary>{% elsif p.pdf %}<a href="{{ p.pdf }}" target="_blank" rel="noopener">{% else %}<div>{% endif %}
   <span class="session-date"><b>{{ p.num }}</b>Project</span>
   <span class="session-body">
     <span class="session-kind">{{ p.name }}</span>
     <span class="session-title">{{ p.title }}</span>
     {% unless p.pdf %}<span class="session-flag off">In preparation</span>{% endunless %}
   </span>
-  {% if p.pdf %}<span class="session-go">Draft &#9656;</span>{% endif %}
-{% if p.pdf %}</a>{% else %}</div>{% endif %}
+  {% if p.slides %}<span class="session-go">Open &#9662;</span>{% elsif p.pdf %}<span class="session-go">Draft &#9656;</span>{% endif %}
+{% if p.slides %}</summary>
+  <span class="session-opts">
+    <a href="{{ p.pdf }}" target="_blank" rel="noopener">Draft &#9656;</a>
+    <a href="{{ p.slides }}" target="_blank" rel="noopener">Slides &#9656;</a>
+  </span>
+</details>{% elsif p.pdf %}</a>{% else %}</div>{% endif %}
 </li>
 {% endfor %}
 </ol>

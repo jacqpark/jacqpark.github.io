@@ -1002,7 +1002,8 @@ pre {
 .session { margin-bottom: 0.6rem; }
 
 .session > a,
-.session > div {
+.session > div,
+.session summary {
   display: flex;
   align-items: center;
   gap: 1.1rem;
@@ -1014,13 +1015,15 @@ pre {
 
 .session > div { opacity: 0.7; }
 
-.session > a {
+.session > a,
+.session summary {
   border-color: var(--fg-strong);
   border-left: 5px solid var(--accent);
   transition: transform 0.15s steps(3), box-shadow 0.15s steps(3);
 }
 
-.session > a:hover {
+.session > a:hover,
+.session summary:hover {
   color: var(--card-fg);
   border-color: var(--fg-strong);
   border-left-color: var(--accent);
@@ -1098,6 +1101,26 @@ pre {
   letter-spacing: 0.14em;
   color: var(--accent);
 }
+
+/* Expandable card: summary is the card, Draft and Slides links drop below */
+.session summary { cursor: pointer; list-style: none; }
+.session summary::-webkit-details-marker { display: none; }
+.session details[open] .session-go { color: var(--fg-muted); }
+.session-opts { display: flex; gap: 0.6rem; padding: 0.6rem 0 0 calc(4.4rem + 2.1rem + 5px); }
+.session-opts a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--fg-strong);
+  background: var(--card-bg);
+  color: var(--card-fg);
+  transition: transform 0.15s steps(3), box-shadow 0.15s steps(3);
+}
+.session-opts a:hover { color: var(--card-fg); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+@media (max-width: 640px) { .session-opts { padding-left: 0; } }
 
 /* --- Attic / Gallery --- */
 .gallery-intro {
