@@ -1415,28 +1415,32 @@ img.roadmap-img {
   .home-bio { padding: 1.25rem 1rem; }
 }
 
-/* --- Astro Run easter egg (landing page, see assets/js/astro-run.js) --- */
-.astro-egg {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 201;              /* above the CRT scanlines and vignette */
+/* --- Little Prince easter egg above the footer rule (landing page, see assets/js/astro-run.js) --- */
+/* little-prince.png is 3 frames side by side, each cut at the moon's equator. Moon, dome and rose are
+   identical in all frames, so only the prince moves. */
+.prince-egg {
+  align-self: flex-end;         /* body is a flex column. The half moon rests on the footer's top rule */
+  margin: -109px 24px 0 0;      /* leaves a 138px gap between the content and the footer */
+  position: sticky;             /* rides the screen's bottom right corner until the page end */
+  bottom: 0;
+  z-index: 201;                 /* above the CRT scanlines and vignette */
+  width: 170px;
+  aspect-ratio: 364 / 323;
   padding: 0;
   border: 0;
-  background: none;
+  background: url(../img/little-prince.png) 0 0 / 300% 100% no-repeat;
+  animation: prince-wind 2.73s step-end infinite;
   cursor: pointer;
 }
-.astro-egg canvas {
-  display: block;
-  width: auto;
-  height: 90px;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 0 6px rgba(94, 220, 244, 0.35));
-  transition: transform 0.15s steps(3);
+.prince-egg:hover,
+.prince-egg:focus-visible { filter: drop-shadow(0 0 10px rgba(94, 220, 244, 0.45)); }
+/* Frame 1 holds 1.07s, frame 2 holds 0.53s, frame 3 holds 0.53s plus a 0.6s pause before the loop restarts. */
+@keyframes prince-wind {
+  0%          { background-position: 0 0; }
+  39%         { background-position: 50% 0; }
+  58.5%, 100% { background-position: 100% 0; }
 }
-.astro-egg.drift { top: 0; left: 0; bottom: auto; }  /* JS moves it with transform */
-.astro-egg:hover canvas,
-.astro-egg:focus-visible canvas { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .prince-egg { animation: none; } }
 
 .astro-game {
   position: fixed;
@@ -1465,13 +1469,12 @@ img.roadmap-img {
 }
 
 @media (max-width: 640px) {
-  .astro-egg { position: relative; left: auto; bottom: auto; display: block; margin: 0 auto 8px; }
-  .astro-egg canvas { height: 58px; }
+  .prince-egg { position: relative; align-self: center; margin: 0; width: 100px; }
 }
 
 /* --- Print --- */
 @media print {
-  .astro-egg, .astro-game { display: none; }
+  .prince-egg, .astro-game { display: none; }
   body { background: #fff; color: #000; font-size: 12pt; }
   body::before, body::after, .star-field { display: none; }
   .site-header, .site-footer, .nav-toggle, .cv-download { display: none; }
