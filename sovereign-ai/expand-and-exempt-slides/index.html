@@ -340,23 +340,27 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
 [data-n] { display: inline-block; }
 @media screen { .primed { visibility: hidden; } }
 
-/* ---------- Rule timeline with the CHIPS money (slide 4) ---------- */
-.rules { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .7em; align-items: end; }
-.rules > div { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.rules .bar { width: 62%; height: calc(var(--n) * .1em); min-height: .25em; background: var(--mid); border: .12em solid var(--navy); position: relative; }
-.rules .bar.back { background: var(--up); height: .55em; }
-.rules .bar.ghost { background: repeating-linear-gradient(45deg, var(--mid) 0 .3em, transparent .3em .6em); }
-.rules .amt { font: 700 .7em var(--mono); margin-bottom: .2em; }
-.rules .cash { font: 800 6.6em/.95 var(--display); color: var(--yellow); -webkit-text-stroke: .025em var(--navy); text-shadow: .05em .05em 0 #C9A227, .08em .08em 0 var(--navy); }
-.rules .bar b { position: absolute; top: -1.6em; left: 50%; transform: translateX(-50%); font: 700 .7em var(--mono); }
-.rules time { display: block; width: 100%; font: 700 .62em var(--mono); background: var(--navy); color: var(--cyan); padding: .35em 0; margin-top: .5em; letter-spacing: .06em; }
-.rules span { font-size: .66em; line-height: 1.25; margin-top: .5em; min-height: 4em; }
+/* ---------- The rules' staircase fitted into the toolmakers' reversed one (slide 4) ---------- */
+/* one slab per rule, lighter as they pile up */
+.stair .r { stroke: rgba(94,220,244,.6); stroke-width: 2; } .stair .f { fill: var(--mid); }
+.stair .gh { fill: rgba(255,255,255,.4); stroke: var(--navy); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.stair .edge { fill: none; stroke: var(--yellow); stroke-width: 7; }
+.stair .au { fill: var(--cyan); } .stair .ad { fill: var(--navy); }
+.stair .boom { fill: var(--yellow); stroke: var(--navy); stroke-width: 2.5; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.stair .dt { font-size: 15px; text-transform: uppercase; fill: var(--cyan); }
+.stair .ds { font: 600 17px var(--sans); fill: var(--white); }
+.stair .sh { font: 800 21px var(--display); fill: var(--navy); }
+.stair .big { font: 800 32px var(--display); fill: var(--navy); } .stair .big.y { font-size: 28px; fill: var(--yellow); text-anchor: end; }
+.stair .nt { font: 600 16px var(--sans); fill: var(--navy); } .stair .nt.w { fill: var(--white); text-anchor: end; }
+.stair .m { text-anchor: middle; }
 @media screen {
-  .rules .bar { transition: transform .8s var(--out); transform-origin: bottom; transition-delay: calc(var(--i) * .2s + .3s); }
-  .slide:not(.on) .rules .bar { transform: scaleY(0); }
-  .rules .cash { transition: transform .6s var(--pop) .3s; }
-  .slide:not(.on) .rules .cash { transform: scale(0) rotate(-25deg); }
+  .slide.on .stair .au { animation: s-up .9s ease-in-out infinite; }
+  .slide.on .stair .ad { animation: s-down .9s ease-in-out infinite; }
+  .slide.on .stair .boom { animation: s-boom .9s ease-in-out infinite; }
 }
+@keyframes s-up { 50% { transform: translateY(7px); } }
+@keyframes s-down { 50% { transform: translateY(-7px); } }
+@keyframes s-boom { 50% { transform: scale(.65); } }
 .legend { display: flex; gap: 1.6em; justify-content: center; flex-wrap: wrap; font: 700 .62em var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-top: 1.2em; }
 .legend i { display: inline-block; width: 1em; height: 1em; border: .12em solid var(--edge); vertical-align: -.15em; margin-right: .5em; background: var(--c, var(--mid)); }
 
@@ -682,7 +686,6 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
   .split, .flow3, .fr-q, .pipe, .versus { grid-template-columns: 1fr; }
   .pyr-wrap { grid-template-columns: 1fr; } .res-arrow { display: none; } .pyr3, .pyr-tabs { grid-column: 1; } .pyr-tabs { flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .flow3 .arrow, .pipe .arrow { transform: rotate(90deg); justify-self: center; }
-  .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dp { grid-template-columns: 1fr 5em; } .dp > .dtr { grid-column: 1 / -1; } .dp > .hdr { display: none; }
   .waffle { grid-template-columns: repeat(10, 1.6em); } .waffle i { height: 1.6em; font-size: .6em; }
   .tet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -817,39 +820,15 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
   </div>
 </section>
 
-<!-- 04 · widening, resistance and the CHIPS money -->
+<!-- 04 · the rules' staircase fitted into the toolmakers' reversed one, with arrows where they clash -->
 <section class="slide lav">
   <div class="inner">
-    <div class="head tight">
-      <span class="tag">Chip rules and CHIPS money · 2022 to 2025</span>
-      <h2>The controls kept widening while US toolmakers resisted</h2>
+    <div class="head tight" style="margin-bottom:.8em">
+      <span class="tag">Chip rules and US toolmakers · 2022 to 2025</span>
+      <h2 style="font-size:2em">The controls kept widening while US toolmakers resisted</h2>
     </div>
-    <div class="rules">
-      <div><b class="amt">$39B</b><div class="cash">$</div><time>Aug 2022</time><span>CHIPS Act gives Commerce, home of BIS, $39B to award</span></div>
-      <div><div class="bar" style="--n:49;--i:1"><b>49</b></div><time>Oct 2022</time><span>Chips, computers, tools and US persons in Chinese fabs</span></div>
-      <div><div class="bar" style="--n:64;--i:2"><b>64</b></div><time>Oct 2023</time><span>Thresholds redrawn, equipment rule split off</span></div>
-      <div><div class="bar" style="--n:15;--i:3"><b>15</b></div><time>Apr 2024</time><span>Corrections and clarifications</span></div>
-      <div><div class="bar" style="--n:13;--i:4"><b>13</b></div><time>Dec 2024</time><span>Foreign direct product rules, memory, new tools</span></div>
-      <div><div class="bar ghost" style="--n:67;--i:5"><b>67</b></div><time>Jan 2025</time><span>AI diffusion framework, set aside in May</span></div>
-      <div><div class="bar" style="--n:15;--i:6"><b>15</b></div><time>Jan 2025</time><span>Foundry due diligence</span></div>
-      <div><div class="bar" style="--n:29;--i:7"><b>29</b></div><time>Sep 2025</time><span>Affiliates of listed entities</span></div>
-    </div>
-    <div class="legend rv" style="--i:9;margin-top:.6em"><span><i></i>Each rule widened the controls</span><span class="muted">Bar height is the number of public comments</span></div>
-    <div class="split" style="--split:1fr 1fr;gap:2.4em;margin-top:1.3em;align-items:start">
-      <div>
-        <p class="cap">China's share of fiscal year 2024 revenue, bars scaled to 50 percent</p>
-        <div class="hbar">
-          <span>Applied Materials</span><div class="t"><i class="hot" style="--w:74%;--i:0"></i></div><b data-n="37" data-suf="%">37%</b>
-          <span>Lam Research</span><div class="t"><i class="hot" style="--w:84%;--i:1"></i></div><b data-n="42" data-suf="%">42%</b>
-          <span>KLA</span><div class="t"><i class="hot" style="--w:86%;--i:2"></i></div><b data-n="43" data-suf="%">43%</b>
-        </div>
-        <p class="src">Company 10-K filings. Controls on Chinese customers impose large losses on their US suppliers (Crosignani et al. 2026).</p>
-      </div>
-      <div class="stats" style="--cols:2">
-        <div class="card stat rv" style="--i:9"><b data-n="0">0</b><p>coalitions asked for wider control on any chip rule</p></div>
-        <div class="card stat rv" style="--i:10"><b data-n="5" data-suf=" of 6">5 of 6</b><p>chip-rule revisions widened scope anyway</p></div>
-      </div>
-    </div>
+    <div class="stair" id="ch-stair"></div>
+    <p class="src" style="margin:.7em 0 0;text-align:center">Company 10-K filings and public comments to BIS. Controls on Chinese customers impose large losses on their US suppliers (Crosignani et al. 2026).</p>
   </div>
 </section>
 
@@ -1054,7 +1033,7 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
       <div class="side">
         <p class="big rv" style="--i:4">+<span data-n="0.26" data-d="2">0.26</span></p>
         <p class="rv" style="--i:5">Firms outside the fabrication layer sit closer to wider control on the five-point scale. Deployers drive it. Designers sit near fabrication firms, on only 35 comments.</p>
-        <p class="rv" style="--i:6">The gap equals a third of a standard deviation. On BIS dockets, firms outside the layer push 27 percent less hard for narrowing, averaging −0.70 against −0.96 for fabrication firms.</p>
+        <p class="rv" style="--i:6">The gap equals a <b>third</b> of a standard deviation. On BIS dockets, firms outside the layer push <b>27 percent less</b> hard for narrowing, averaging −0.70 against −0.96 for fabrication firms.</p>
       </div>
     </div>
     <p class="src">OLS on comment-level scope scores, fabrication layer as reference. 1,212 comments in 943 clusters. Thick bars 90 percent, thin bars 95 percent intervals, standard errors clustered on comment clusters.</p>
@@ -1618,6 +1597,43 @@ coef('ch-xsm', [
 coef('ch-hz', [
   ['Filings, last quarter', 0.318, 0.302, 1], ['Filings, last year', 0.389, 0.259, 1], ['Filings, cumulative', 0.362, 0.299, 1], ['Spend, last year', 0.093, 0.063, 1]],
   { exp: 1, w: 560, left: 210, min: 0.5, max: 4, ref: 1, ticks: [0.5, 1, 2, 4], tf: mticks, fmt: mult, rh: 60 });
+
+// Slide 4. Each rule is a slab laid on the rules before it, running from its date to the right edge, under the toolmakers' reversed staircase.
+// A dark arrow is a firm among Applied, Lam and KLA that commented on that rule (positions.csv). All score below zero in finetuned_oof.csv.
+// Applied wrote twice on the October 2022 rule and shows once, at its first letter. The March 2025 letters were filed on two dockets, so they press on both rules.
+// The percentage is China's share of the firm's revenue in the fiscal year it wrote, from its Form 10-K.
+{
+  const CW = 168.5, BASE = 494, RISE = 64, X = k => 10 + k * CW, R = X(7), top = k => BASE - (k + 1) * RISE;
+  const SHADE = ['#0A0E27', '#121D48', '#1B2B66', '#253A84', '#3049A2'];
+  const at = (k, d = 0) => `transition-delay:${(.3 + k * .5 + d).toFixed(2)}s`;
+  const burst = (x, y) => `<path class="boom" d="M${Array.from({ length: 16 }, (_, i) => { const r = i % 2 ? 7 : 16, a = i * Math.PI / 8; return (x + r * Math.sin(a)).toFixed(1) + ' ' + (y - r * Math.cos(a)).toFixed(1); }).join('L')}Z"/>`;
+  const RULES = [['Oct 2022', 'Chips, computers, tools and US persons in Chinese fabs', [['Applied', 28]]],
+    ['Oct 2023', 'Thresholds redrawn, equipment rule split off', [['Applied', 37], ['Lam', 42], ['KLA', 43]]],
+    ['Apr 2024', 'Corrections and clarifications', [['KLA', 43]]],
+    ['Dec 2024', 'Foreign direct product rules, memory, new tools', [['Applied', 30], ['KLA', 33]]],
+    ['Jan 2025', 'Foundry due diligence', [['Applied', 30], ['KLA', 33]]]];
+  const GONE = [['Jan 2025', 'AI diffusion', 'set aside in May'], ['Sep 2025', 'Affiliates rule', 'suspended']]; // never became a layer that others build on
+  let slabs = `<rect class="f" x="${X(0)}" y="0" width="${R - X(0)}" height="${BASE}"/>`, words = '', edge = `M${X(0)} ${top(0)}`;
+  RULES.forEach(([date, txt, letters], k) => {
+    const y = top(k), x = X(k), c = x + CW / 2;
+    slabs += `<rect class="r gx" style="transform-origin:left;${at(k)};fill:${SHADE[k]}" x="${x}" y="${y}" width="${R - x}" height="${RISE}"/>`;
+    edge += `V${y}H${X(k + 1)}`;
+    words += `<g class="pp" style="${at(k, .3)}"><path class="au" d="M${c} ${y + 14}l28 22h-15v20h-26v-20h-15z"/><text class="dt" x="${c + 42}" y="${y + 28}">${k ? '+ ' : ''}${date}</text><text class="ds" x="${c + 42}" y="${y + 49}">${txt}</text></g>`;
+    letters.forEach(([firm, p], j) => {
+      const fx = c + (j - (letters.length - 1) / 2) * (letters.length === 3 ? 55 : 72);
+      words += `<g class="pp" style="${at(k, .5 + j * .1)}"><text class="nt m" x="${fx}" y="${y - 84}">${firm}</text><text class="sh m" x="${fx}" y="${y - 62}">${p}%</text><path class="ad" d="M${fx} ${y - 12}l-22 -20h12v-18h20v18h12z"/></g>`;
+    });
+    words += `<g class="pp" style="${at(k, .8)}">${burst(c, y)}</g>`;
+  });
+  edge += `H${R}`;
+  GONE.forEach(([date, a, b], j) => {
+    const k = 5 + j, y = top(5), c = X(k) + CW / 2;
+    words += `<g class="pp" style="${at(k, .2)}"><rect class="gh" x="${X(k)}" y="${y - 6}" width="${CW}" height="${RISE + 2}"/>${[date, a, b].map((l, i) => `<text class="nt m" x="${c}" y="${y + 16 + i * 18}">${l}</text>`).join('')}</g>`;
+  });
+  document.getElementById('ch-stair').innerHTML = svg(1200, 500, slabs + `<path class="edge draw" pathLength="1" d="${edge}"/>` + words +
+    `<text class="big" x="${X(0) + 18}" y="42">Toolmakers push for less control</text><text class="nt" x="${X(0) + 18}" y="68">Each dark arrow is a firm that wrote to BIS, with China's share of its revenue</text>` +
+    `<text class="big y" x="${R - 18}" y="${BASE - 33}">US chip controls widen</text><text class="nt w" x="${R - 18}" y="${BASE - 11}">Each rule builds on the ones before it</text>`);
+}
 
 // Scatter of carve-out counts on stance. pts are [x, y, fabrication, label]. fit is [a, b] of a Poisson curve.
 function scatter(id, pts, o) {
