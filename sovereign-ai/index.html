@@ -9,6 +9,7 @@ theme: lavender
 projects:
   - { num: "01", name: "The Perimeter", title: "Expand and Exempt: Compensation and the Politics of US Chip Export Controls", pdf: expand-and-exempt.pdf, slides: expand-and-exempt-slides/ }
   - { num: "02", name: "The Allies", title: "Whose National Interest?" }
+  - { num: "02.1", name: "The Allies", with: "Shiyang Wu", title: "Chokepoints and Coalitions: Explaining Partner Responses to US AI Export Controls" }
   - { num: "03", name: "The Global South", title: "Two National Offers or Two Corporate Coalitions?" }
   - { num: "04", name: "The Microfoundations", title: "A Dual-Sample Conjoint on Alignment and Constraint" }
 ---
@@ -17,6 +18,7 @@ projects:
   <dl>
     <dt>The Perimeter</dt><dd>Chip designers, equipment makers, and cloud developers each prefer a different scope for US semiconductor export controls. Drawing on firm comments to the Bureau of Industry and Security, lobbying disclosures, and CHIPS Act awards, I test whether scope tracks military risk or the revenue exposure of the commenting firms, and whether a subsidy softens a firm's objections in the next round.</dd>
     <dt>The Allies</dt><dd>The Netherlands and Japan put chipmaking tools under license within months of Washington's request, while Korea held out for years and won exemptions for its fabs in China. I trace the difference to the China revenue exposure and political weight of each country's leading producers, and ask whose interest each government's announced national position served.</dd>
+    <dt>Chokepoints and Coalitions</dt><dd>With Shiyang Wu. Globalized AI supply chains complicate US unilateral controls on China’s access to critical components, since export controls work only if other technology-producing states restrict in parallel, yet partners move at different speeds. The Netherlands and Japan adopted binding licenses within a year of the October 2022 US rules. South Korea held out, its chipmakers continuing to supply Chinese plants under US authorizations. What explains this variation? We argue alignment hinges on two factors: the concentration of commercial costs and the ambiguity between civilian and military uses. When supply chains are dominated by few producers, partners align faster and impose stricter controls as firms push for level global rules. Technologies with civilian and military applications may prompt initial debate, but strategic importance drives wider multilateral support. Using a dyadic dataset of US AI-related export control actions (2018-2025), a fine-tuned language model quantifying firm stances from 6,641 consultation comments, and case studies, we find higher industry concentration and greater dual-use ambiguity both produce swifter, tighter alignment, suggesting intertwined production networks pull non-allied countries into US-China rivalry regardless of their own interests.</dd>
     <dt>The Global South</dt><dd>The United States and China both finance data centers and submarine cables to draw developing states into their technology stacks. By linking DFC, AidData, and EU Global Gateway records to lobbying data, this project asks whether recipients are choosing between two national offers or between two corporate coalitions that have each captured a public financing instrument.</dd>
     <dt>The Microfoundations</dt><dd>A dual-sample conjoint takes the mechanism to the people who make these choices. Corporate supply chain and government affairs staff weigh investment scenarios under varying control rules, and foreign policy and trade officials report how much room they have when domestic firms are already locked into one ecosystem.</dd>
   </dl>
@@ -31,7 +33,7 @@ projects:
 {% if p.slides %}<details><summary>{% elsif p.pdf %}<a href="{{ p.pdf }}" target="_blank" rel="noopener">{% else %}<div>{% endif %}
   <span class="session-date"><b>{{ p.num }}</b>Project</span>
   <span class="session-body">
-    <span class="session-kind">{{ p.name }}</span>
+    <span class="session-kind">{{ p.name }}{% if p.with %} &middot; with {{ p.with }}{% endif %}</span>
     <span class="session-title">{{ p.title }}</span>
     {% unless p.pdf %}<span class="session-flag off">In preparation</span>{% endunless %}
   </span>
