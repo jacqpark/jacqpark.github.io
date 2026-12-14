@@ -79,6 +79,10 @@
     top priority that blocks generic drugs past patent expiration, uniquely mobilizes both instruments.
   status: RIO
   sort_order: 0
+- title: 'Chokepoints and Coalitions: Explaining Partner Responses to US AI Export Controls'
+  authors: Jihye Park, Shiyang Wu
+  category: in-progress
+  description: 'Globalized AI supply chains complicate US unilateral controls on China’s access to critical components, since export controls work only if other technology-producing states restrict in parallel, yet partners move at different speeds. The Netherlands and Japan adopted binding licenses within a year of the October 2022 US rules. South Korea held out, its chipmakers continuing to supply Chinese plants under US authorizations. What explains this variation? We argue alignment hinges on two factors: the concentration of commercial costs and the ambiguity between civilian and military uses. When supply chains are dominated by few producers, partners align faster and impose stricter controls as firms push for level global rules. Technologies with civilian and military applications may prompt initial debate, but strategic importance drives wider multilateral support. Using a dyadic dataset of US AI-related export control actions (2018-2025), a fine-tuned language model quantifying firm stances from 6,641 consultation comments, and case studies, we find higher industry concentration and greater dual-use ambiguity both produce swifter, tighter alignment, suggesting intertwined production networks pull non-allied countries into US-China rivalry regardless of their own interests.'
 - title: 'The US International Development Finance Corporation and Sponsor Firm Politics in Frontier Investment'
   authors: Jihye Park, Nicolas Bau, Simone Dietrich
   category: in-progress
