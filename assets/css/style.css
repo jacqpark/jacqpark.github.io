@@ -1125,7 +1125,8 @@ pre {
   transition: transform 0.15s steps(3), box-shadow 0.15s steps(3);
 }
 .session-opts a:hover { color: var(--c-white); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
-@media (max-width: 640px) { .session-opts { padding-left: 1rem; } }
+.session-abstract { margin: 0; padding: 0.1rem 1rem 0.9rem 6.5rem; font-size: 0.9rem; line-height: 1.6; }
+@media (max-width: 640px) { .session-opts, .session-abstract { padding-left: 1rem; } }
 
 /* --- Attic / Gallery --- */
 .gallery-intro {
