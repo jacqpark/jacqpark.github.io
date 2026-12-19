@@ -95,6 +95,20 @@
     More public-service-oriented DFIs, by contrast, rely on non-conventional instruments such as guarantees and equity, and are more responsive to geostrategic priorities. We test these expectations using
     project-level models of both the likelihood and scale of private participation, exploiting within-DFI variation with sector and year fixed effects. The findings illuminate the organizational and political
     constraints shaping mobilization strategies, and advance understanding of how public development finance institutions structure the boundary between public and market-facing infrastructure provision.'
+- title: Reproducible Scoring of Long Political Texts by Distilling Frontier LLMs into BERT
+  authors: Jihye Park
+  category: working-papers
+  github_pdf: papers/working-papers/02__reproducible-scoring-of-long-political-texts-distilling-frontier-BERT.pdf
+  year: 2026
+  status: Working paper
+  sort_order: 2
+  abstract: Many political texts exceed the token limits of encoder models such as BERT, so standard truncation discards policy positions stated late in a document. Frontier large language models can process
+    these documents in their entirety, yet their classifications vary across runs and become irreproducible once a proprietary version is retired. This paper combines both classes of models. A sample of
+    documents is scored issue by issue by a frontier model, and an open natural language inference encoder is fine-tuned to reproduce those labels. Each document is segmented into windows, the encoder evaluates
+    plain-language hypotheses for every issue on each window, and an aggregation rule combines the window probabilities into a five-point stance score. The approach is evaluated under five-fold cross-validation
+    on 495 public comments concerning US technology regulation. The fine-tuned encoder recovers 90 percent of the positions identified by the frontier model, matches their directional orientation on 81
+    percent, and reproduces exact scores on 59 percent. Learning the aggregation rule from training data substantially improves agreement, whereas alternative document-segmentation schemes do not improve
+    performance. Across three GPU architectures, the encoder returns identical scoring decisions at roughly one-quarter the marginal cost of the frontier model.
 - title: Firms Lobbying for Preferential Trade
   authors: Jihye Park, Randall Stone
   category: working-papers
