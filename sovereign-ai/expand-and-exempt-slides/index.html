@@ -972,7 +972,7 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
       <div class="card stat rv" style="--i:4"><b data-n="7">7</b><p>BIS revisions that followed a commented chip rule</p></div>
       <div class="card stat rv" style="--i:5"><b data-n="58">58</b><p>carve-outs, each coded from Federal Register text</p></div>
       <div class="card stat rv" style="--i:6"><b data-n="5712">5,712</b><p>pairs of firm and carve-out coded for relief</p></div>
-      <div class="card stat rv" style="--i:7"><b data-n="12996">12,996</b><p>LD-2 lobbying filings joined to CHIPS award dates</p></div>
+      <div class="card stat rv" style="--i:7"><b data-n="9612">9,612</b><p>LD-2 lobbying filings joined to CHIPS award dates</p></div>
     </div>
     <div class="pipe v">
       <div class="card rv" style="--i:8"><b>Letter</b><br>with attachments, scans read by OCR</div>
@@ -1220,7 +1220,7 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
     </div>
     <div class="money" id="money"></div>
     <div class="money-ax"><span>$0</span><span>Preliminary or final terms, by recipient</span><span>$33.5B</span></div>
-    <div class="legend"><span><i style="--c:var(--pink)"></i>Fabrication, 26 firms</span><span><i style="--c:var(--yellow)"></i>Deployment, $0.6B</span><span><i style="--c:var(--lav)"></i>University and other</span></div>
+    <div class="legend"><span><i style="--c:var(--pink)"></i>Fabrication, 27 firms</span><span><i style="--c:var(--yellow)"></i>Deployment, $0.6B</span><span><i style="--c:var(--lav)"></i>University and other</span></div>
     <p class="note fr">No designer received an award. Deployers among the recipients are HP, Infinera, Rocket Lab, Corning, BAE Systems and Bosch.</p>
   </div>
 </section>
@@ -1230,13 +1230,13 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
   <div class="inner">
     <div class="head tight">
       <span class="tag">Level 3 · H3a</span>
-      <h2>Lobbying rose before terms, but no measure predicts who got them</h2>
+      <h2>Firms that lobbied more were more likely to get terms</h2>
     </div>
     <div class="split" style="--split:1fr 1.25fr;gap:1.8em;align-items:start">
       <div>
-        <p class="cap">Hazard ratio of preliminary terms</p>
+        <p class="cap">Hazard of preliminary terms, per doubling of lobbying</p>
         <div id="ch-hz"></div>
-        <p class="src">Complementary log-log hazard, 68 firms, 26 events, calendar-quarter effects, size and stack-layer controls.</p>
+        <p class="src">Complementary log-log hazard, quarter and stack-layer effects. Top four rows, 68 firms, 26 events, 2021 lobbying spend held fixed. Last two rows use last year's filings and hold revenue fixed, the final one among 89 firms with announced US projects or terms.</p>
       </div>
       <div>
         <p class="cap">Lobbying filings, firms with terms against firms without</p>
@@ -1252,14 +1252,14 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
   <div class="inner">
     <div class="head tight">
       <span class="tag">Level 3 · H3b</span>
-      <h2>Once awards finalized, the paid firms lobbied less</h2>
+      <h2>Final awards show only a weak sign of quieter lobbying</h2>
     </div>
     <div class="split" style="--split:2.4fr 1fr">
       <div><div id="ch-e2"></div><div class="ckey" id="key-e2"></div></div>
       <div class="side">
         <p class="rv" style="--i:2">Finalized firms against firms with preliminary terms only. Before the award the two groups move together.</p>
-        <p class="fr wp">Two quarters after the award, filings fall by about <span class="hl">45 percent</span> (Sun and Abraham) and <span class="hl">40 percent</span> (Wooldridge).</p>
-        <p class="fr wp small muted">The decline sits with the largest filers, such as Micron, Intel and Samsung. Log-linear estimators show no clear decline.</p>
+        <p class="fr wp">Two quarters after the award, filings are about <span class="hl">35 percent</span> lower under the Wooldridge estimator. The other three estimators show no decline.</p>
+        <p class="fr wp small muted">That estimate leans on the largest filers. Samsung, Micron and Intel make 44 percent of the filings by finalized firms.</p>
       </div>
     </div>
     <p class="src">LD-2 filings on chips and export controls per firm-quarter. 26 firms, 16 finalized. Event −1 is the reference. 90 percent intervals.</p>
@@ -1542,7 +1542,19 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
   </div>
 </section>
 
-<!-- A5 · limits -->
+<!-- A5 · size and selection -->
+<section class="slide lav">
+  <div class="inner">
+    <div class="head tight">
+      <span class="tag">Appendix · H3a, size and selection</span>
+      <h2 style="font-size:1.8em">Firm size does not explain the lobbying result</h2>
+    </div>
+    <div id="ch-hzall" style="max-width:43em;margin:0 auto"></div>
+    <p class="src">Number of firms in parentheses. The two gray rows show no relationship. One leaves 36 firms, and the other adds only recipients that had not lobbied on chips. Announced projects come from the Semiconductor Industry Association tracker, through 2024. Thick bars 90 percent, thin bars 95 percent intervals.</p>
+  </div>
+</section>
+
+<!-- A6 · limits -->
 <section class="slide lav">
   <div class="inner" style="max-width:54em">
     <div class="head">
@@ -1554,8 +1566,8 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
       <li>On BIS dockets alone, the H1 gap disappears when commenters on the same docket are compared.</li>
       <li>H2b rests on telling permanent from milder narrowing, the distinction the scorer draws least well.</li>
       <li>Requests that name no layer are left out, a choice made after both versions were estimated. Counting them on all three layers narrows the H1 gap to 0.32.</li>
-      <li>The lobbying measure counts filings that mention chips, export controls or the CHIPS Act, so part of the post-award fall may be CHIPS lobbying ending.</li>
-      <li>H3b rests on 26 firms and two award quarters.</li>
+      <li>The lobbying measure counts filings that mention chips, export controls or the CHIPS Act, so part of the H3a result may be lobbying for the awards themselves.</li>
+      <li>H3b rests on 26 firms and two award quarters, and one of four estimators shows a decline.</li>
       <li>Carve-outs are counted as units regardless of the trade they cover, and twelve flow codes are close calls.</li>
       <li>The firm-level codes cover 33 firm-transitions and lean on the largest firms. The 116-firm sample gives up the order of comment and revision.</li>
     </ul>
@@ -1607,9 +1619,27 @@ coef('ch-xsm', [
   ['With fabrication', 0.157, 0.088], ['Off chip dockets', 0.242, 0.131]],
   { exp: 1, w: 480, left: 180, min: 0.8, max: 2, ref: 1, ticks: [1, 1.25, 1.5, 2], tf: mticks, fmt: v => '×' + v.toFixed(2), rh: 70, xl: 'Per point toward narrowing' });
 
+const dbl = (b, se) => [b * Math.LN2, se * Math.LN2];
 coef('ch-hz', [
-  ['Filings, last quarter', 0.318, 0.302, 1], ['Filings, last year', 0.389, 0.259, 1], ['Filings, cumulative', 0.362, 0.299, 1], ['Spend, last year', 0.093, 0.063, 1]],
-  { exp: 1, w: 560, left: 210, min: 0.5, max: 4, ref: 1, ticks: [0.5, 1, 2, 4], tf: mticks, fmt: mult, rh: 60 });
+  ['Filings, last quarter', ...dbl(0.611, 0.371)], ['Filings, last year', ...dbl(0.713, 0.348)], ['Filings, cumulative', ...dbl(0.769, 0.405)], ['Spend, last year', ...dbl(0.100, 0.068), 1],
+  ['Revenue held fixed', ...dbl(0.954, 0.404)], ['Announced projects', ...dbl(0.660, 0.235)]],
+  { exp: 1, w: 560, left: 210, min: 0.75, max: 4, ref: 1, ticks: [1, 2, 4], tf: mticks, fmt: mult, rh: 52 });
+
+// Every specification in Appendix Table tab:hazardchecks, filings over the last four quarters.
+coef('ch-hzall', [
+  ['Lobbying panel, 2021 lobbying spend (68)', ...dbl(0.713, 0.348)],
+  ['Same control, firms with revenue (62)', ...dbl(0.686, 0.342)],
+  ['Lobbying panel, revenue (62)', ...dbl(0.924, 0.401)],
+  ['Revenue, missing flagged (68)', ...dbl(0.954, 0.404)],
+  ['Revenue, missing flagged, other lobbying (68)', ...dbl(0.942, 0.409)],
+  ['Revenue, other lobbying (62)', ...dbl(0.911, 0.406)],
+  ['Revenue, other lobbying, China share (36)', ...dbl(0.539, 0.698), 1],
+  ['Recipients that never lobbied added (67)', ...dbl(0.347, 0.268), 1],
+  ['Announced projects added, missing flagged (120)', ...dbl(0.741, 0.234)],
+  ['Announced projects added, revenue (87)', ...dbl(0.719, 0.252)],
+  ['Announced projects only, missing flagged (89)', ...dbl(0.660, 0.235)],
+  ['Announced projects only, revenue (59)', ...dbl(0.603, 0.246)]],
+  { exp: 1, w: 1120, left: 500, min: 0.5, max: 4, ref: 1, ticks: [0.5, 1, 2, 4], tf: mticks, fmt: mult, rh: 51, xl: 'Hazard of preliminary terms per doubling of filings over four quarters' });
 
 // Slide 4. Each rule is a slab laid on the rules before it, running from its date to the right edge, under the toolmakers' reversed staircase.
 // A dark arrow is a firm among Applied, Lam and KLA that commented on that rule (positions.csv). Every named-layer score of these letters in layer_scores.csv is −1 or −2. KLA's April 2024 letter names no layer and has a hand code of −2.
@@ -1705,18 +1735,18 @@ function event(id, keyId, series, o) {
 }
 
 const E1 = [
-  ['Poisson, Sun and Abraham', 0, 0, [[-4,-0.0437,-0.3163,0.2289],[-3,0.1667,-0.0434,0.3769],[-2,0.1395,0.0247,0.2544],[0,-0.0909,-0.2546,0.0729],[1,-0.0662,-0.2976,0.1653],[2,-0.0564,-0.2895,0.1766],[3,-0.1380,-0.3957,0.1196],[4,-0.1964,-0.5335,0.1407]]],
-  ['Poisson, Wooldridge', 0, 0, [[0,0.0144,-0.2048,0.2336],[1,0.0712,-0.1971,0.3395],[2,0.0891,-0.1617,0.3398],[3,0.0123,-0.2366,0.2611],[4,0.0182,-0.2780,0.3144]]],
-  ['LP-DiD, log', 1, 1, [[-4,0.0642,-0.0892,0.2176],[-3,0.1316,-0.0070,0.2702],[-2,0.1297,0.0080,0.2515],[0,0.0062,-0.1060,0.1185],[1,0.0221,-0.1229,0.1671],[2,0.0143,-0.1611,0.1896],[3,0.0243,-0.1778,0.2265],[4,-0.1027,-0.3375,0.1320]]],
-  ['TWFE OLS, log', 1, 1, [[-4,0.0408,-0.1139,0.1956],[-3,0.1218,-0.0105,0.2540],[-2,0.1215,0.0485,0.1944],[0,-0.0071,-0.0990,0.0849],[1,0.0095,-0.1402,0.1591],[2,0.0111,-0.1698,0.1920],[3,0.0219,-0.1722,0.2159],[4,-0.1017,-0.3454,0.1420]]]];
-event('ch-e1', 'key-e1', E1, { t0: -4, t1: 4, y0: -0.6, y1: 0.45, yt: [-0.4, -0.2, 0, 0.2, 0.4], h: 360, xl: 'Quarters since preliminary terms', calls: [[-2, 0.36, '+13 to 15%']] });
+  ['Poisson, Sun and Abraham', 0, 0, [[-4,0.0926,-0.0760,0.2613],[-3,0.1114,-0.0406,0.2634],[-2,0.1187,0.0573,0.1801],[0,-0.0257,-0.1411,0.0896],[1,0.0108,-0.1557,0.1772],[2,0.0270,-0.1893,0.2433],[3,-0.0711,-0.2812,0.1390],[4,-0.2199,-0.5589,0.1191]]],
+  ['Poisson, Wooldridge', 0, 0, [[0,-0.0270,-0.1763,0.1222],[1,0.0299,-0.1761,0.2359],[2,0.0486,-0.1916,0.2888],[3,-0.0482,-0.2508,0.1545],[4,-0.1608,-0.4443,0.1227]]],
+  ['LP-DiD, log', 1, 1, [[-4,0.0980,-0.0042,0.2002],[-3,0.0999,0.0000,0.1998],[-2,0.1090,0.0094,0.2086],[0,0.0149,-0.0657,0.0955],[1,0.0238,-0.0875,0.1351],[2,0.0092,-0.1347,0.1532],[3,0.0037,-0.1423,0.1497],[4,-0.1522,-0.3516,0.0473]]],
+  ['TWFE OLS, log', 1, 1, [[-4,0.0919,-0.0092,0.1930],[-3,0.0985,0.0038,0.1931],[-2,0.1045,0.0674,0.1416],[0,0.0040,-0.0668,0.0747],[1,0.0131,-0.1001,0.1263],[2,0.0060,-0.1421,0.1542],[3,-0.0004,-0.1414,0.1406],[4,-0.1525,-0.3566,0.0515]]]];
+event('ch-e1', 'key-e1', E1, { t0: -4, t1: 4, y0: -0.6, y1: 0.45, yt: [-0.4, -0.2, 0, 0.2, 0.4], h: 360, xl: 'Quarters since preliminary terms', calls: [[-2, 0.36, '+11 to 13%']] });
 
 const E2 = [
-  ['Poisson, Sun and Abraham', 0, 0, [[-4,-0.1808,-0.6230,0.2614],[-3,0.0286,-0.4831,0.5403],[-2,-0.1328,-0.4460,0.1805],[0,-0.1897,-0.4898,0.1103],[1,-0.6105,-1.2560,0.0350],[2,-0.6017,-1.1693,-0.0341],[3,-0.5108,-1.1680,0.1463],[4,-0.6061,-1.5754,0.3632]]],
-  ['Poisson, Wooldridge', 0, 0, [[0,-0.0635,-0.4972,0.3702],[1,-0.5123,-1.0892,0.0646],[2,-0.5035,-0.9687,-0.0384],[3,-0.4126,-0.8641,0.0388],[4,-0.4091,-1.1894,0.3711]]],
-  ['LP-DiD, log', 1, 1, [[-4,-0.0768,-0.3070,0.1534],[-3,-0.0633,-0.3366,0.2099],[-2,-0.0740,-0.2220,0.0740],[0,-0.0047,-0.1839,0.1745],[1,-0.2733,-0.6189,0.0724],[2,-0.2307,-0.5605,0.0991],[3,-0.2143,-0.5684,0.1397],[4,-0.2051,-0.6799,0.2696]]],
-  ['TWFE OLS, log', 1, 1, [[-4,-0.1197,-0.3728,0.1335],[-3,-0.0135,-0.3158,0.2887],[-2,-0.0536,-0.2119,0.1048],[0,-0.0195,-0.1927,0.1537],[1,-0.2663,-0.6115,0.0790],[2,-0.2453,-0.5791,0.0885],[3,-0.2190,-0.5691,0.1312],[4,-0.2051,-0.6784,0.2681]]]];
-event('ch-e2', 'key-e2', E2, { t0: -4, t1: 4, y0: -1.6, y1: 0.6, yt: [-1.5, -1, -0.5, 0, 0.5], h: 420, frag: 1, xl: 'Quarters since the award finalized', calls: [[2, -1.45, '−45%']] });
+  ['Poisson, Sun and Abraham', 0, 0, [[-4,-0.2153,-0.6350,0.2044],[-3,0.0185,-0.3388,0.3758],[-2,-0.1280,-0.3163,0.0602],[0,-0.0553,-0.2732,0.1627],[1,-0.3073,-0.8195,0.2049],[2,-0.3821,-0.8402,0.0760],[3,-0.2157,-0.7851,0.3537],[4,-0.2681,-1.2010,0.6648]]],
+  ['Poisson, Wooldridge', 0, 0, [[0,-0.0067,-0.3085,0.2951],[1,-0.3540,-0.7847,0.0767],[2,-0.4288,-0.8201,-0.0375],[3,-0.2624,-0.6780,0.1532],[4,-0.1803,-0.9464,0.5858]]],
+  ['LP-DiD, log', 1, 1, [[-4,-0.1328,-0.3243,0.0586],[-3,-0.0928,-0.2949,0.1093],[-2,-0.0887,-0.1831,0.0057],[0,0.0168,-0.1140,0.1477],[1,-0.1639,-0.4585,0.1307],[2,-0.1285,-0.4009,0.1439],[3,-0.0862,-0.3779,0.2056],[4,-0.0280,-0.4434,0.3874]]],
+  ['TWFE OLS, log', 1, 1, [[-4,-0.1500,-0.3854,0.0853],[-3,-0.0564,-0.2762,0.1634],[-2,-0.0740,-0.1759,0.0279],[0,0.0102,-0.1185,0.1390],[1,-0.1598,-0.4523,0.1326],[2,-0.1433,-0.4195,0.1330],[3,-0.0853,-0.3688,0.1983],[4,-0.0280,-0.4422,0.3861]]]];
+event('ch-e2', 'key-e2', E2, { t0: -4, t1: 4, y0: -1.4, y1: 0.8, yt: [-1, -0.5, 0, 0.5], h: 420, frag: 1, xl: 'Quarters since the award finalized', calls: [[2, -1.2, '−35%']] });
 
 // Waffle of 58 carve-outs. China flow to fabrication on request, to fabrication otherwise, to other layers, then outside China, then administrative.
 document.getElementById('waffle').innerHTML = [['w-req', 8], ['w-mid', 10], ['w-chn', 6], ['w-out', 20], ['w-adm', 14]]
@@ -1725,7 +1755,7 @@ document.getElementById('waffle').innerHTML = [['w-req', 8], ['w-mid', 10], ['w-
 // CHIPS amounts in $ billion (CRS R49031 via chips_dates.csv), fabrication first, then deployment, then other.
 const MONEY = [['Intel', 7.8], ['TSMC', 6.6], ['Micron', 6.165], ['Samsung', 4.745], ['TI', 2.5], ['GF', 1.575], ['Wolfspeed', 0.75], ['SK hynix', 0.458],
   ['Amkor', 0.407], ['GlobalWafers', 0.4], ['Hemlock', 0.325], ['Absolics', 0.175], ['Microchip', 0.162], ['Polar', 0.123], ['Coherent', 0.112],
-  ['ADI', 0.105], ['Applied', 0.1], ['Entegris', 0.077], ['MACOM', 0.07], ['Sumika', 0.0521], ['X-Fab', 0.05], ['Edwards', 0.018],
+  ['ADI', 0.105], ['Applied', 0.1], ['Entegris', 0.077], ['MACOM', 0.07], ['Sumika', 0.0521], ['X-Fab', 0.05], ['Akash', 0.0182], ['Edwards', 0.018],
   ['SkyWater', 0.016], ['IntelliEPI', 0.0103], ['Rogue Valley', 0.0067], ['Powerex', 0.003]];
 const DOWN = [['Bosch', 0.225], ['Infinera', 0.186], ['HP', 0.053], ['BAE', 0.0355], ['Corning', 0.032], ['Rocket Lab', 0.0239]], OTHER = [['ASU', 0.1], ['Activate', 0.005]];
 const TOTAL = [...MONEY, ...DOWN, ...OTHER].reduce((a, [, v]) => a + v, 0);
