@@ -665,7 +665,7 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
 .chart .dot.m { fill: var(--mid); } .chart .dot.d { fill: var(--down); }
 .chart .dlab { font: 700 15px var(--mono); fill: var(--strong); }
 .chart .dn { font: 800 15px var(--mono); fill: var(--navy); text-anchor: middle; dominant-baseline: central; }
-.chart .band { fill: none; } .chart .band.alt { fill: var(--white); opacity: .3; }
+.chart .band { fill: var(--white); opacity: .3; } .chart .hole { fill: var(--white); }
 .chart .fit { fill: none; stroke: var(--c2); stroke-width: 4; }
 .ckey { display: flex; flex-wrap: wrap; gap: .4em 1.4em; justify-content: center; font: 700 .6em var(--mono); letter-spacing: .06em; text-transform: uppercase; margin-top: .4em; }
 .ckey i { display: inline-block; width: 1em; height: 1em; background: var(--c); margin-right: .45em; vertical-align: -.15em; border: .12em solid var(--edge); }
@@ -1158,7 +1158,8 @@ ul.pix li::before { content: ""; position: absolute; left: 0; top: .55em; width:
         <p class="rv" style="--i:7"><b>Momentive</b>, a fused quartz specialist, also asked for permanent narrowing and was relieved by one.</p>
       </div>
     </div>
-    <div class="ckey"><span>Request on</span><span><i style="--c:var(--mid)"></i>Fabrication</span><span><i style="--c:var(--up)"></i>Design</span><span><i style="--c:var(--down)"></i>Deployment</span><span class="muted">22 requests from 11 firms on the October 2022 rule</span></div>
+    <div class="ckey"><span>Request on</span><span><i style="--c:var(--mid)"></i>Fabrication</span><span><i style="--c:var(--up)"></i>Design</span><span><i style="--c:var(--down)"></i>Deployment</span></div>
+    <div class="ckey"><span><i style="--c:var(--navy)"></i>Permanent narrowing, −2</span><span><i class="h" style="--c:var(--navy)"></i>Milder relief, −1</span><span class="muted">22 requests from 11 firms on the October 2022 rule</span></div>
   </div>
 </section>
 
@@ -1687,24 +1688,26 @@ function scatter(id, pts, o) {
   document.getElementById(id).innerHTML = svg(W, H, s);
 }
 
-// One row per firm, sorted by its largest count, so every square sits on its own firm's line. The two panels are the two scores and share one scale.
+// One row per firm, sorted by its largest count, so every square sits on its own firm's line. A solid square is a request scored −2, a hollow one −1.
+// Counts stay per request. Summing a firm's squares would count carve-outs on two layers twice.
 // Entries are [score, layer, direct carve-outs on that layer], layers as in scatter(), from the T1 rows of out/layers_paper/main/h2_layers_firms.csv.
 const T1 = [['Applied', [-2, 2, 1], [-2, 1, 12]], ['Intel', [-2, 1, 4], [-2, 0, 6], [-1, 2, 4]], ['HPE', [-2, 0, 6], [-1, 1, 1], [-1, 2, 3]],
   ['DuPont', [-2, 2, 1], [-2, 1, 5]], ['Law-firm clients', [-2, 0, 5], [-1, 2, 2]], ['Teradyne', [-2, 1, 4]], ['Photronics', [-2, 2, 1], [-2, 1, 2]],
   ['Momentive', [-2, 2, 0], [-2, 1, 1]], ['Onto Innovation', [-2, 1, 1], [-1, 2, 1]], ['STMicro', [-2, 1, 1], [-1, 2, 0]], ['Seagate', [-1, 1, 0]]];
 {
-  const W = 760, L = 178, U = 30, P = 20, T = 36, rh = 34, B = T + T1.length * rh, X0 = { '-2': L + P, '-1': L + 12 * U + 3 * P + 24 };
-  const x = (sc, n) => X0[sc] + n * U, y = i => T + (i + .5) * rh;
+  const W = 760, L = 178, P = 24, T = 6, rh = 35, B = T + T1.length * rh, U = (W - L - 2 * P) / 12;
+  const x = n => L + P + n * U;
   let s = '';
-  for (const [sc, max, name] of [[-2, 12, '−2, permanent narrowing'], [-1, 4, '−1, milder relief']]) {
-    const a = x(sc, 0) - P, b = x(sc, max) + P;
-    s += `<text class="dlab" x="${(a + b) / 2}" y="${T - 14}" text-anchor="middle">${name}</text>`;
-    T1.forEach((_, i) => { s += `<rect class="band${i % 2 ? '' : ' alt'}" x="${a}" y="${T + i * rh}" width="${b - a}" height="${rh}"/>`; });
-    for (let t = 0; t <= max; t += 4) s += `<line class="gl" x1="${x(sc, t)}" x2="${x(sc, t)}" y1="${T}" y2="${B}"/><text class="tk" x="${x(sc, t)}" y="${B + 22}">${t}</text>`;
-  }
+  T1.forEach((_, i) => { if (i % 2 === 0) s += `<rect class="band" x="${L}" y="${T + i * rh}" width="${W - L}" height="${rh}"/>`; });
+  for (let t = 0; t <= 12; t += 2) s += `<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${B}"/><text class="tk" x="${x(t)}" y="${B + 22}">${t}</text>`;
   T1.forEach(([firm, ...asks], i) => {
-    s += `<text class="lab" x="${L - 14}" y="${y(i)}">${firm}</text>`;
-    for (const [sc, m, n] of asks) s += `<g class="dr" style="--i:${i * 4}"><rect class="dot ${['d', 'm', 'u'][m]}" x="${x(sc, n) - 13}" y="${y(i) - 13}" width="26" height="26"/><text class="dn" x="${x(sc, n)}" y="${y(i)}">${n}</text></g>`;
+    const y = T + (i + .5) * rh;
+    s += `<text class="lab" x="${L - 14}" y="${y}">${firm}</text>`;
+    asks.forEach((ask, k) => {
+      const [sc, m, n] = ask, tie = asks.filter(a => a[2] === n), cx = x(n) + (tie.indexOf(ask) - (tie.length - 1) / 2) * 31; // equal counts sit side by side
+      const hole = sc === -1 ? `<rect class="hole" x="${cx - 8.5}" y="${y - 8.5}" width="17" height="17"/>` : '';
+      s += `<g class="dr" style="--i:${i * 4}"><rect class="dot ${['d', 'm', 'u'][m]}" x="${cx - 14}" y="${y - 14}" width="28" height="28"/>${hole}<text class="dn" x="${cx}" y="${y}">${n}</text></g>`;
+    });
   });
   document.getElementById('ch-t1').innerHTML = svg(W, B + 50, s + `<text class="axl" x="${(L + W) / 2}" y="${B + 46}">Carve-outs directly relieving the firm on that layer</text>`);
 }
