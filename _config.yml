@@ -36,6 +36,11 @@ defaults:
       type: "pages"
     values:
       layout: "page"
+  # Unlisted. Reachable by URL, left out of the sitemap.
+  - scope:
+      path: "asianpolmeth2027"
+    values:
+      sitemap: false
 
 # Exclude from build
 exclude:
