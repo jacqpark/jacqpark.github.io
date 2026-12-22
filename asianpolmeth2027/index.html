@@ -230,7 +230,7 @@ svg .v { font-weight: 700; font-size: 30px; }
   <h2>The encoder finds nine in ten positions</h2>
   <div style="display:grid;grid-template-rows:1fr auto;gap:28px;min-height:0">
     <div class="g" style="grid-template-columns:repeat(3,1fr)" id="headline"></div>
-    <p class="mono soft">Percent of the frontier LLM's 587 positions. Held-out comments, five folds, learned rule. Lines show 95 percent bootstrap intervals. "Always −1" is handed the positions and guesses the most common score. Of the 662 positions the encoder reports, 80 percent are in the LLM's labels.</p>
+    <p class="mono soft">Percent of the frontier LLM's 587 positions. Held-out comments, five folds, learned rule. Intervals come from a bootstrap over comments. "Always −1" is handed the positions and guesses the most common score. Of the 662 positions the encoder reports, 80 percent are in the LLM's labels.</p>
   </div>
 </section>
 
@@ -366,10 +366,10 @@ $('headline').innerHTML = [
   ['found', 531, [88.1, 92.8], 98.2, null], ['same direction', 473, [76.9, 84.0], 96.8, 71.7], ['same score', 349, [55.5, 63.4], 92.6, 49.2],
 ].map(([name, n, ci, llm, base], i) => {
   const W = 506, x0 = 188, bw = W - x0 - 50, X = (v) => x0 + bw * v / 100;
-  const row = (y, lab, v, fill, extra = '') => txt(0, y, lab, { st: 'font-size:26px' }) + (v == null ? txt(x0, y, 'n/a', { st: 'font-size:26px' }) : `<rect x="${x0}" y="${y - 13}" width="${bw * v / 100}" height="26" fill="${fill}"/>${extra}` + txt(W, y, r(v), { a: 'end', st: 'font-weight:700' }));
-  const v = 100 * n / 587, whisk = `<path d="M${X(ci[0])} 22H${X(ci[1])}M${X(ci[0])} 13v18M${X(ci[1])} 13v18" stroke="${PAPER}" stroke-width="10" fill="none"/><path d="M${X(ci[0])} 22H${X(ci[1])}M${X(ci[0])} 13v18M${X(ci[1])} 13v18" stroke="${INK}" stroke-width="4" fill="none"><title>${ci[0]} to ${ci[1]}</title></path>`;
-  return `<div class="col end ${i ? '' : 'a'}" style="padding:40px 42px"><h3>${name[0].toUpperCase() + name.slice(1)}</h3><div class="huge">${r(v)}<span class="pc">%</span></div>` +
-    svg(W, 156, `Encoder ${r(v)} percent, one run of the frontier LLM ${r(llm)} percent${base ? `, always minus one ${r(base)} percent` : ''}`, row(22, 'Encoder', v, INK, whisk) + row(78, 'One LLM run', llm, i ? MUTED : '#6E6E69') + row(134, 'Always −1', base, i ? MUTED : '#6E6E69')) + '</div>';
+  const row = (y, lab, v, fill) => txt(0, y, lab, { st: 'font-size:26px' }) + (v == null ? txt(x0, y, 'n/a', { st: 'font-size:26px' }) : `<rect x="${x0}" y="${y - 13}" width="${bw * v / 100}" height="26" fill="${fill}"/>` + txt(W, y, r(v), { a: 'end', st: 'font-weight:700' }));
+  const v = 100 * n / 587;
+  return `<div class="col end ${i ? '' : 'a'}" style="padding:40px 42px"><h3>${name[0].toUpperCase() + name.slice(1)}</h3><div><div class="huge">${r(v)}<span class="pc">%</span></div><p class="mono" style="margin-top:26px">95% CI ${ci[0].toFixed(1)} to ${ci[1].toFixed(1)}</p></div>` +
+    svg(W, 156, `Encoder ${r(v)} percent, one run of the frontier LLM ${r(llm)} percent${base ? `, always minus one ${r(base)} percent` : ''}`, row(22, 'Encoder', v, INK) + row(78, 'One LLM run', llm, i ? MUTED : '#6E6E69') + row(134, 'Always −1', base, i ? MUTED : '#6E6E69')) + '</div>';
 }).join('');
 
 // out/paper/confusion.csv. Neon marks the same score, the heavy frame marks the same direction.
