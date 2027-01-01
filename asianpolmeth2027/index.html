@@ -12,32 +12,51 @@
   --soft: #55554F;                       /* muted, darkened until small text passes AA on bg and paper */
   --sans: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'JetBrains Mono', Menlo, monospace;
-  --b: 3px;
+  --b: 3px; --r: 14px;
+  --page: var(--bg); --line: var(--ink); --field: var(--paper); --strip: var(--ink);   /* browser chrome, flipped on the dark page */
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--ink); }
 body { font: 500 32px/1.3 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 #deck { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; }
-section { position: absolute; inset: 0; padding: 60px 72px 0; background: var(--bg); display: none; grid-template-rows: auto minmax(0, 1fr) 68px; row-gap: 40px; }
+section { position: absolute; inset: 0; padding: 178px 82px 36px 60px; background: var(--page); display: none; grid-template-rows: auto minmax(0, 1fr); row-gap: 30px; overflow: hidden; }
 section.on { display: grid; }
-section.dark { background: var(--ink); color: var(--paper); }
+.above { position: absolute; inset: 0; padding: 178px 82px 36px 60px; display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: 30px; }   /* the previous slide, scrolled past */
+section.dark { --page: var(--ink); --line: var(--paper); --field: #24241F; --strip: #3D3D38; color: var(--paper); }
 
-h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: -.03em; text-wrap: balance; }
-h1 { font-size: 208px; line-height: .88; }
+/* browser chrome. Each slide carries its own, so printing keeps it. */
+.strip { position: absolute; inset: 0 0 auto; height: 62px; background: var(--strip); display: flex; align-items: flex-end; padding-left: 28px; }
+.dots { align-self: center; flex: none; width: 82px; height: 18px; margin-right: 26px; background: radial-gradient(circle at 9px 9px, var(--accent) 8px, #0000 9px), radial-gradient(circle at 41px 9px, var(--paper) 8px, #0000 9px), radial-gradient(circle at 73px 9px, var(--muted) 8px, #0000 9px); }
+.tab { flex: none; overflow: hidden; white-space: nowrap; height: 50px; padding: 0 26px; font-size: 24px; line-height: 50px; color: #C9C8C0; text-decoration: none; border-radius: var(--r) var(--r) 0 0; }
+.tab + .tab:not(.at) { border-left: 2px solid #55554F; border-radius: 0; }
+.tab.at { background: var(--page); color: var(--line); font-weight: 700; }
+.plus { flex: none; align-self: center; width: 22px; height: 22px; margin: 8px 0 0 22px; background: linear-gradient(#C9C8C0, #C9C8C0) center / 100% 3px no-repeat, linear-gradient(#C9C8C0, #C9C8C0) center / 3px 100% no-repeat; }
+.tools { position: absolute; inset: 62px 0 auto; height: 82px; padding: 0 30px; display: flex; align-items: center; gap: 24px; background: var(--page); color: var(--line); border-bottom: var(--b) solid var(--line); }
+.tools a, .tools button { flex: none; width: 40px; height: 40px; padding: 4px; color: inherit; background: none; border: 0; cursor: pointer; }
+.tools a[aria-disabled] { color: var(--muted); }
+svg.ic { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.omni { flex: 1; height: 54px; padding: 0 20px; display: flex; align-items: center; gap: 16px; background: var(--field); border: var(--b) solid var(--line); border-radius: 27px; font: 500 28px/1 var(--mono); }
+.omni .hint { margin-left: -12px; color: var(--soft); font-family: var(--sans); }
+.count { flex: none; font: 500 26px/1 var(--mono); min-width: 104px; text-align: right; }
+.load { position: absolute; left: 0; bottom: -3px; width: 100%; height: 6px; background: var(--accent); transform-origin: 0 0; opacity: 0; }
+.scroll { position: absolute; top: 144px; right: 0; bottom: 0; width: 24px; background: color-mix(in srgb, var(--line) 12%, var(--page)); }
+.scroll i { position: absolute; left: 5px; right: 5px; background: var(--line); border-radius: 7px; }
+.type { display: inline-block; flex: none; min-height: 1.3em; box-sizing: content-box; white-space: pre; text-align: left; overflow: hidden; line-height: 1.3; width: calc(var(--n) * 1ch); border-right: 3px solid currentColor; }
+
+h1, h2 { font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: 150px; line-height: .98; }
 p { text-wrap: pretty; }
-h2 { font-size: 78px; line-height: .98; }
-h3 { font-size: 46px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
-.k { text-transform: none; }             /* keeps LLMs readable inside an uppercase title */
+h2 { font-size: 60px; line-height: 1.03; }
+h3 { font-size: 42px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; }
 mark { background: var(--accent); color: var(--ink); padding: 0 .12em; }
 .mono { font: 500 25px/1.4 var(--mono); letter-spacing: -.01em; }
 .soft { color: var(--soft); }
 .big { font-size: 150px; line-height: .9; font-weight: 700; letter-spacing: -.05em; }
-.huge { font-size: 236px; line-height: .82; font-weight: 700; letter-spacing: -.02em; }
+.huge { font-size: 226px; line-height: .82; font-weight: 700; letter-spacing: -.02em; }
 .pc { font-size: .5em; letter-spacing: 0; vertical-align: .62em; margin-left: .06em; }
-footer { border-top: var(--b) solid currentColor; padding-top: 14px; display: flex; justify-content: space-between; font: 500 21px/1.4 var(--mono); }
 
 /* ruled grid. The ink behind the gaps draws every line. */
-.g { display: grid; gap: var(--b); background: var(--ink); border: var(--b) solid var(--ink); min-height: 0; }
+.g { display: grid; gap: var(--b); background: var(--ink); border: var(--b) solid var(--ink); border-radius: var(--r); overflow: hidden; min-height: 0; }
 .g > * { background: var(--paper); padding: 30px 34px; min-width: 0; min-height: 0; }
 .g > .a { background: var(--accent); color: var(--ink); }
 .g.t > * { padding: 16px 34px; }           /* tight rows */
@@ -45,33 +64,103 @@ footer { border-top: var(--b) solid currentColor; padding-top: 14px; display: fl
 .g > .n { background: var(--bg); }
 .col { display: flex; flex-direction: column; gap: 18px; }
 .end { justify-content: space-between; }
-.two { display: grid; gap: 48px; min-height: 0; }
+.two { display: grid; gap: 36px; min-height: 0; }
 svg { display: block; overflow: visible; }
 svg text { font-family: var(--sans); font-weight: 500; font-size: 27px; fill: var(--ink); }
 svg .m { font-family: var(--mono); font-size: 23px; fill: var(--soft); }
 svg .v { font-weight: 700; font-size: 30px; }
 
-#case .g > * { padding: 22px 30px; }
-#case .col { gap: 12px; }
+/* a window inside the page. The title bar names the data file or the thing being compared. */
+.w { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border: var(--b) solid var(--ink); border-radius: var(--r); overflow: hidden; background: var(--ink); }
+.w > .t { display: flex; align-items: center; gap: 18px; padding: 7px 22px; background: var(--ink); color: var(--paper); font: 500 24px/1.35 var(--mono); }
+.w > .t::before { content: ''; flex: none; width: 56px; height: 14px; background: radial-gradient(circle at 7px 7px, var(--accent) 6px, #0000 7px), radial-gradient(circle at 28px 7px, var(--paper) 6px, #0000 7px), radial-gradient(circle at 49px 7px, var(--muted) 6px, #0000 7px); }
+.w > .t h3 { font-family: var(--sans); padding: 8px 0; }
+.w > .g { border: 0; border-radius: 0; }
+.w > .pad { padding: 20px 30px; background: var(--paper); }
+
+/* new tab page */
+#home { grid-template-rows: 1fr; align-content: center; text-align: center; }
+#home > div:first-child { align-self: center; display: grid; justify-items: center; gap: 64px; }
+.search { display: flex; align-items: center; gap: 28px; width: 1400px; height: 128px; padding: 0 16px 0 44px; background: var(--paper); border: 5px solid var(--ink); border-radius: 64px; font: 500 52px/1 var(--mono); }
+.search b { margin-left: auto; display: grid; place-items: center; width: 90px; height: 90px; border-radius: 50%; background: var(--accent); }
+.search svg.ic { width: 46px; height: 46px; }
+.links { display: flex; gap: 20px; }
+.links > * { padding: 16px 34px; background: var(--paper); border: var(--b) solid var(--ink); border-radius: var(--r); }
+.links > :first-child { background: var(--ink); color: var(--paper); font-weight: 700; }
+
+#why .g { grid-template-rows: 82px repeat(3, 1fr); }     /* same rows in the table and the pop-up, so they line up */
+#why .g > * { padding: 20px 26px; font-size: 30px; }
+#why h3 { font-size: 38px; }
+.side { position: relative; }
+.ad { position: absolute; inset: 0; width: 100%; padding: 30px 34px 40px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; text-align: left; font: 700 62px/1.04 var(--sans); letter-spacing: -.03em; color: var(--accent); background: var(--ink); border: 0; border-radius: var(--r); cursor: pointer; }
+.ad small { font: 500 24px/1 var(--mono); letter-spacing: 0; color: var(--paper); border: 2px solid var(--muted); border-radius: 6px; padding: 6px 12px; }
+.ad b { align-self: stretch; text-align: center; font-size: 42px; letter-spacing: -.02em; padding: 24px 0; background: var(--accent); color: var(--ink); border-radius: var(--r); }
+.pop { position: absolute; inset: 0 22px 0 -20px; z-index: 2; visibility: hidden; transform-origin: 50% 88%; box-shadow: 0 26px 50px rgb(10 10 10 / .38); }
+.open .pop { visibility: visible; }
+#why .pop h3 { font-size: 35px; white-space: nowrap; }
+#why .pop > .i { display: flex; align-items: center; justify-content: space-between; padding-right: 16px; }
+.x { width: 40px; height: 40px; padding: 4px; color: inherit; background: none; border: 0; cursor: pointer; }
+#case .g > * { padding: 18px 30px; }
+#case .col { gap: 6px; }
+#case p { font-size: 29px; line-height: 1.24; }
+.facets { display: grid; grid-template-rows: auto repeat(4, 1fr); gap: 14px; min-height: 0; }
+.facets > div { display: grid; grid-template-columns: 44px 1fr; column-gap: 20px; align-content: center; padding: 0 24px; background: var(--paper); border: var(--b) solid var(--ink); border-radius: var(--r); }
+.facets > div::before { content: ''; grid-row: span 2; width: 40px; height: 40px; margin-top: 4px; border: var(--b) solid var(--ink); border-radius: 8px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l5 5L19 7' fill='none' stroke='%230A0A0A' stroke-width='3.4'/%3E%3C/svg%3E"); }
 .g.tall > * { padding: 22px 30px; }
 .g.tall.snug > * { padding: 16px 30px; }
-#case p { font-size: 29px; }
 .g.notes > * { padding: 18px 30px; font-size: 30px; }
 #gpu > * { padding-block: 12px; }
+#hyp > * { display: flex; align-items: center; }
 
-/* pipeline */
+/* pipeline of small windows */
 .pipe { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 56px; }
-.pipe > div { border: var(--b) solid var(--ink); background: var(--paper); padding: 26px 24px; font-size: 33px; line-height: 1.14; font-weight: 700; letter-spacing: -.01em; height: 214px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+.pipe > div { border: var(--b) solid var(--ink); border-radius: var(--r); background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 30px no-repeat var(--paper); padding: 48px 24px 18px; font-size: 33px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em; height: 226px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+.pipe > div::before { content: ''; position: absolute; left: 16px; top: 8px; width: 50px; height: 12px; background: radial-gradient(circle at 6px 6px, var(--accent) 5px, #0000 6px), radial-gradient(circle at 24px 6px, var(--paper) 5px, #0000 6px), radial-gradient(circle at 42px 6px, var(--muted) 5px, #0000 6px); }
 .pipe > div:not(:last-child)::after { content: ''; position: absolute; left: calc(100% + 15px); top: 50%; width: 30px; height: 38px; margin-top: -19px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.pipe .llm { background: var(--accent); }
-.pipe .enc { background: var(--ink); color: var(--paper); }
+.pipe .llm { background-color: var(--accent); }
+.pipe .enc { background-color: var(--ink); color: var(--paper); background-image: linear-gradient(#3D3D38, #3D3D38); }
 .pipe small { font: 500 23px/1.3 var(--mono); letter-spacing: -.02em; }
+
+/* pointer, click ring and the slices of a window in genie motion. Scripted below, absent in print. */
+.ptr, .ring { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; }
+.ptr svg { width: 58px; height: 76px; transform-origin: 0 0; filter: drop-shadow(0 5px 6px rgb(10 10 10 / .4)); }
+.ring { width: 110px; height: 110px; margin: -55px 0 0 -55px; border: 8px solid var(--accent); border-radius: 50%; box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 3px var(--ink); opacity: 0; }
+.slices { position: absolute; z-index: 40; visibility: hidden; pointer-events: none; }
+.slices > div { position: absolute; left: 0; width: 100%; overflow: hidden; transform-origin: 0 0; }
+.slices .w { position: absolute; left: 0; }
+
+/* smile sticker, drawn by the script */
+.sticker { position: absolute; left: 1266px; top: 362px; width: 200px; height: 200px; z-index: 30; pointer-events: none; }
+.sticker canvas { position: absolute; left: -20px; top: -20px; width: 240px; height: 240px; }
+
+/* page load. The query types and the bar runs. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .type { animation: type calc(var(--n) * 14ms) both, blink 1.1s calc(var(--n) * 14ms) infinite; }
+  .load { animation: load .8s ease-out; }
+  .tab.new { animation: open .3s ease-out; }
+  .pipe > div { animation: pop .4s calc(var(--t) * 1ms) cubic-bezier(.3, 1.35, .5, 1) backwards; }            /* each step opens like a window */
+  .pipe > div::after { transform-origin: 0 50%; animation: arrow .2s calc(var(--t) * 1ms + .24s) ease-out backwards; }
+  .link { animation: draw .46s 1.76s linear backwards; }
+  .tip { animation: tip .01s 2.2s backwards; }
+  .draw { animation: draw calc(var(--d) * 2.6s) .6s linear backwards; }              /* --d is the share of the x axis */
+  .at { animation: at .3s calc(.6s + var(--d) * 2.6s) ease-out backwards; }
+}
+@keyframes type { from { width: 0; } }
+@keyframes blink { 50% { border-color: transparent; } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes arrow { from { transform: scaleX(0); } }
+@keyframes tip { from { visibility: hidden; } }
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes at { from { opacity: 0; } }
+@keyframes load { from { transform: scaleX(0); opacity: 1; } 80% { transform: none; opacity: 1; } to { opacity: 0; } }
+@keyframes open { from { max-width: 0; padding-inline: 0; } to { max-width: 420px; } }
 
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
   html, body { height: auto; overflow: visible; }
   #deck { position: static; transform: none !important; height: auto; }
   section { display: grid; position: relative; height: 1080px; break-after: page; }
+  .pop { visibility: visible; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 </style>
@@ -79,54 +168,48 @@ svg .v { font-weight: 700; font-size: 30px; }
 <body>
 <main id="deck">
 
-<section aria-label="Title">
-  <h1 style="align-self:start">Reproducible scoring of long political texts</h1>
-  <div style="align-self:end">
-    <p style="font-size:62px;font-weight:700;letter-spacing:-.02em;margin-bottom:44px"><mark>by distilling frontier LLMs into BERT</mark></p>
-    <div class="g" style="grid-template-columns:1fr 1fr 1.7fr;line-height:1.5">
-      <div class="i"><h3>Jihye Park</h3></div>
-      <div><p>University of Geneva</p></div>
-      <div><p>Asian Political Methodology Conference 2027</p></div>
-    </div>
-  </div>
-  <div></div>
-</section>
-
-<section>
-  <h2>Encoders can be archived. Full documents are tractable with frontier <span class="k">LLMs</span>.</h2>
-  <div class="g" style="grid-template-columns:.95fr 1.2fr 1.2fr;grid-template-rows:auto 1fr 1fr 1fr">
-    <div class="n"></div>
-    <div class="i"><h3>BERT-family encoder</h3></div>
-    <div class="i"><h3>Frontier LLM</h3></div>
-    <div class="n"><h3>Long-document capacity</h3></div>
-    <div><p>Standard BERT is limited to 512 tokens, with subsequent text truncated.</p></div>
-    <div class="a"><p>Filings of one hundred pages can be processed in a single pass.</p></div>
-    <div class="n"><h3>Deterministic scoring</h3></div>
-    <div class="a"><p>With locally stored weights, identical scores are produced for identical texts.</p></div>
-    <div><p>Outputs are stochastic across runs, and hosted models may be modified under the same identifier.</p></div>
-    <div class="n"><h3>Long-term replicability</h3></div>
-    <div class="a"><p>Model weights can be deposited directly in a replication archive.</p></div>
-    <div><p>Anthropic retired eight Claude models in 2026. Requests to retired models can no longer be executed.</p></div>
+<section id="home" aria-label="Title">
+  <div>
+    <h1>Reproducible scoring<br>of long political texts</h1>
+    <p class="search"><span class="type">by distilling frontier LLMs into BERT</span><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></b></p>
+    <div class="links"><p>Jihye Park</p><p>University of Geneva</p><p>Asian Political Methodology Conference 2027</p></div>
   </div>
 </section>
 
-<section>
-  <h2>Policy requests are often located beyond the first window</h2>
-  <div class="two" style="grid-template-columns:1080px 1fr">
-    <div class="col" style="gap:22px">
-      <div id="windows" role="img" aria-label="A grid of 87 squares representing the windows of the longest comment, with only the first window shaded in yellow."></div>
-      <p>The longest comment in the sample is 312,021 characters long, equivalent to 87 windows. Under single-window truncation, only the first window, shaded in yellow, is retained.</p>
-      <p class="mono soft">Each window is 3,600 characters. The median comment consists of three windows.</p>
+<section data-q="how to score long political texts">
+  <h2>Encoders truncate long texts. Frontier LLMs cannot be archived.</h2>
+  <div style="display:grid;grid-template-rows:1fr auto;gap:28px;min-height:0">
+    <div class="two" style="grid-template-columns:1fr 456px;gap:32px" id="why">
+      <div class="g" style="grid-template-columns:.78fr 1fr 1.12fr">
+        <div class="n"></div>
+        <div class="i"><h3>BERT-family encoder</h3></div>
+        <div class="i"><h3>Frontier LLM</h3></div>
+        <div class="n"><h3><span style="white-space:nowrap">Long-document</span> capacity</h3></div>
+        <div><p>Standard BERT is limited to 512 tokens, with subsequent text truncated.</p></div>
+        <div class="a"><p>Filings of one hundred pages can be processed in a single pass.</p></div>
+        <div class="n"><h3>Deterministic scoring</h3></div>
+        <div class="a"><p>With locally stored weights, identical scores are produced for identical texts.</p></div>
+        <div><p>Outputs are stochastic across runs, and hosted models may be modified under the same identifier.</p></div>
+        <div class="n"><h3>Long-term replicability</h3></div>
+        <div class="a"><p>Model weights can be deposited directly in a replication archive.</p></div>
+        <div><p>Anthropic retired eight Claude models in 2026. Requests to retired models can no longer be executed.</p></div>
+      </div>
+      <div class="side">
+        <button class="ad"><small>Ad</small><span>Tired of truncated texts and retired models?</span><b>Click here</b></button>
+        <div class="g pop" role="dialog" aria-label="LLM-distilled encoder">
+          <div class="i"><h3>LLM-distilled encoder</h3><button class="x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+          <div class="a"><p>Documents of any length are scored in windows, and the window scores are aggregated.</p></div>
+          <div class="a"><p>With locally stored weights, identical scores are produced for identical texts.</p></div>
+          <div class="a"><p>Model weights and the aggregation rule can be deposited directly in a replication archive.</p></div>
+        </div>
+      </div>
     </div>
-    <div class="g" style="grid-template-rows:1fr 1fr">
-      <div class="col end"><div class="big">69<span class="pc">%</span></div><p>of the 495 comments are longer than one window</p></div>
-      <div class="col end a"><div class="big">43<span class="pc">%</span></div><p>of the positions in those comments are not supported by a quotation in the first window</p></div>
-    </div>
+    <p class="mono soft">In comments longer than 3,600 characters, 43 percent of positions have no supporting quotation in the first 3,600.</p>
   </div>
 </section>
 
-<section>
-  <h2 style="font-size:74px">A sample is labeled once with an <span class="k">LLM</span>. All subsequent texts are scored with an encoder.</h2>
+<section data-q="how to distill an LLM into BERT">
+  <h2>A sample is labeled once with an LLM. All subsequent texts are scored with an encoder.</h2>
   <div>
     <p style="font-weight:700;margin-bottom:16px">One-time training</p>
     <div class="pipe">
@@ -137,7 +220,7 @@ svg .v { font-weight: 700; font-size: 30px; }
       <div class="enc">Fine-tuned encoder</div>
     </div>
     <svg width="1776" height="128" viewBox="0 0 1776 128" aria-hidden="true">
-      <path d="M1620.8 0V46H888V104" fill="none" stroke="#0A0A0A" stroke-width="5"/><path d="M869 98h38l-19 28z" fill="#0A0A0A"/>
+      <path class="link" pathLength="1" d="M1620.8 0V46H888V104" fill="none" stroke="#0A0A0A" stroke-width="5"/><path class="tip" d="M869 98h38l-19 28z" fill="#0A0A0A"/>
       <text x="0" y="112" style="font-size:32px;font-weight:700">Repeated scoring</text>
     </svg>
     <div class="pipe">
@@ -147,38 +230,42 @@ svg .v { font-weight: 700; font-size: 30px; }
       <div class="enc">Aggregation rule</div>
       <div class="enc">Issue-level score<small>−2 to +2</small></div>
     </div>
-    <p class="mono" style="margin-top:34px;display:flex;gap:48px"><span><mark style="border:3px solid #0A0A0A;margin-right:14px">&emsp;</mark>frontier LLM stage</span><span><mark style="background:#0A0A0A;border:3px solid #0A0A0A;margin-right:14px">&emsp;</mark>open encoder stage</span></p>
+    <p class="mono" style="margin-top:24px;display:flex;gap:48px"><span><mark style="border:3px solid #0A0A0A;margin-right:14px">&emsp;</mark>frontier LLM stage</span><span><mark style="background:#0A0A0A;border:3px solid #0A0A0A;margin-right:14px">&emsp;</mark>open encoder stage</span></p>
   </div>
 </section>
 
-<section>
+<section data-q="public comments on US technology regulations">
   <h2>Empirical application to 495 public comments on US technology regulations</h2>
-  <div style="display:grid;grid-template-rows:auto 1fr auto;gap:28px;min-height:0" id="case">
-    <div class="g" style="grid-template-columns:repeat(4,1fr)">
-      <div class="col i"><div class="big" style="font-size:96px">495</div><p>comments, of which 74 percent were submitted to the Bureau of Industry and Security</p></div>
-      <div class="col"><div class="big" style="font-size:96px">44</div><p>federal dockets, opened from 2018 to 2026</p></div>
-      <div class="col"><div class="big" style="font-size:96px">8,274</div><p>characters in the median comment</p></div>
-      <div class="col"><div class="big" style="font-size:96px">83</div><p>comments with positions on multiple issues</p></div>
+  <div class="two" style="grid-template-columns:540px 1fr" id="case">
+    <div class="facets">
+      <p><b>Layer</b></p>
+      <div><h3>Fabrication</h3><p>Equipment, materials, and fabrication facilities</p></div>
+      <div><h3>Design</h3><p>Semiconductors as designed and sold</p></div>
+      <div><h3>Deployment</h3><p>Data centers, AI models, and applications</p></div>
+      <div><h3>General</h3><p>Requests applicable to all layers</p></div>
     </div>
-    <div class="g" style="grid-template-columns:repeat(4,1fr)">
-      <div class="col"><h3>Fabrication</h3><p>Equipment, materials, and fabrication facilities</p></div>
-      <div class="col"><h3>Design</h3><p>Semiconductors as designed and sold</p></div>
-      <div class="col"><h3>Deployment</h3><p>Data centers, AI models, and applications</p></div>
-      <div class="col"><h3>General</h3><p>Requests applicable to all layers</p></div>
-    </div>
-    <div class="g scale" style="grid-template-columns:repeat(5,1fr)">
-      <div class="i"><h3>−2</h3><p>Permanent narrowing</p></div>
-      <div style="background:#63635E;color:#F5F4EF"><h3>−1</h3><p>Mild narrowing</p></div>
-      <div><h3>0</h3><p>Neutral or balanced</p></div>
-      <div style="background:#F3FFA6"><h3>+1</h3><p>Endorsement or mild expansion</p></div>
-      <div class="a"><h3>+2</h3><p>Expanded restrictions</p></div>
+    <div style="display:grid;grid-template-rows:1fr auto auto;gap:14px;min-height:0">
+      <div class="g" style="grid-template-columns:1.75fr 1fr;grid-template-rows:1fr 1fr">
+        <div class="col i"><div class="big" style="font-size:90px">495</div><p>comments, of which 74 percent were submitted to the Bureau of Industry and Security</p></div>
+        <div class="col"><div class="big" style="font-size:90px">44</div><p>federal dockets, opened from 2018 to 2026</p></div>
+        <div class="col"><div class="big" style="font-size:90px">8,274</div><p>characters in the median comment</p></div>
+        <div class="col"><div class="big" style="font-size:90px">83</div><p>comments with positions on multiple issues</p></div>
+      </div>
+      <p style="margin-top:10px"><b>Score</b></p>
+      <div class="g scale" style="grid-template-columns:1fr 1fr 1fr 1.2fr 1fr">
+        <div class="i"><h3>−2</h3><p>Permanent narrowing</p></div>
+        <div style="background:#63635E;color:#F5F4EF"><h3>−1</h3><p>Mild narrowing</p></div>
+        <div><h3>0</h3><p>Neutral or balanced</p></div>
+        <div style="background:#F3FFA6"><h3>+1</h3><p>Endorsement or mild expansion</p></div>
+        <div class="a"><h3>+2</h3><p>Expanded restrictions</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
+<section data-q="how were the comments labeled">
   <h2>587 labeled positions are obtained from five annotation passes</h2>
-  <div class="two" style="grid-template-columns:620px 1fr">
+  <div class="two" style="grid-template-columns:560px 1fr">
     <div class="g tall snug" style="grid-template-rows:repeat(4,auto)">
       <div><p>Each comment is processed in full five times using Claude Opus 5.5.</p></div>
       <div><p>Every extracted quotation is verified verbatim against the source text, and 6.6 percent are excluded.</p></div>
@@ -187,13 +274,13 @@ svg .v { font-weight: 700; font-size: 30px; }
     </div>
     <div class="col" style="gap:22px">
       <h3>Narrowing is favored in most positions, whereas deployment is more evenly divided.</h3>
-      <div id="layers"></div>
+      <div class="w gen"><div class="t">scores_by_layer.csv</div><div class="pad"><div id="layers"></div></div></div>
       <p class="mono soft">Percentage of positions on each layer, with position counts in parentheses.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section data-q="which hypotheses does the encoder test">
   <h2>Five hypotheses per issue are evaluated on every window</h2>
   <div style="display:grid;grid-template-rows:1fr auto;gap:36px;min-height:0">
     <div class="g t" style="grid-template-columns:150px 1fr 430px;grid-template-rows:auto repeat(5,1fr)" id="hyp">
@@ -212,36 +299,34 @@ svg .v { font-weight: 700; font-size: 30px; }
   </div>
 </section>
 
-<section>
-  <h2>Two rules for aggregating window-level probabilities into document scores</h2>
-  <div class="g" style="grid-template-columns:1fr 1fr">
-    <div class="col end" style="padding:40px 44px">
-      <h3 style="font-size:60px">Fixed rule</h3>
+<section data-q="from window probabilities to a document score">
+  <h2>Two rules for aggregating <span style="white-space:nowrap">window-level</span> probabilities into document scores</h2>
+  <div class="two" style="grid-template-columns:1fr 1fr">
+    <div class="w"><div class="t"><h3>Fixed rule</h3></div><div class="g"><div class="col end" style="padding:34px 40px">
       <div style="font:500 37px/1.6 var(--mono);letter-spacing:-.03em;border:3px solid;padding:26px 30px;background:var(--bg)">mean(D+) − mean(D−)<br>+ top3(M+) − top3(M−)</div>
       <p>Direction is averaged across the document, whereas magnitude is derived from the three highest-scoring windows because specific requests may be localized in brief passages.</p>
       <p>Only windows with A of at least 0.5 are included, and the resulting value is rounded to the five-point scale. This rule was specified in advance.</p>
-    </div>
-    <div class="col end a" style="padding:40px 44px">
-      <h3 style="font-size:60px">Learned rule</h3>
+    </div></div></div>
+    <div class="w clk"><div class="t"><h3>Learned rule</h3></div><div class="g"><div class="col end a" style="padding:34px 40px">
       <div id="features" role="img" aria-label="Twenty-one features consisting of four summary statistics for each of the five hypotheses plus the window count."></div>
       <p>Two lightweight regressions are estimated on these 21 features. One model is used for position detection and the other for score prediction.</p>
       <p>Both regressions are estimated in seconds on a standard laptop from the existing training labels.</p>
-    </div>
+    </div></div></div>
   </div>
 </section>
 
-<section>
+<section data-q="does the encoder agree with the LLM">
   <h2>Nine in ten positions are recovered with the encoder</h2>
   <div style="display:grid;grid-template-rows:1fr auto;gap:28px;min-height:0">
-    <div class="g" style="grid-template-columns:repeat(3,1fr)" id="headline"></div>
+    <div class="w gen"><div class="t">agreement.csv</div><div class="g" style="grid-template-columns:repeat(3,1fr)" id="headline"></div></div>
     <p class="mono soft">Percentage of the 587 frontier LLM positions on held-out comments across five folds under the learned rule. Confidence intervals are bootstrapped over comments. Under the "Constant −1" baseline, position presence is assumed known and the modal score is assigned. Of 662 encoder-predicted positions, 80 percent are present in the LLM labels.</p>
   </div>
 </section>
 
-<section>
+<section class="scroller" data-q="where does the encoder go wrong">
   <h2>Over half of exact-score discrepancies are correct in direction</h2>
-  <div class="two" style="grid-template-columns:1080px 1fr">
-    <div id="confusion"></div>
+  <div class="two" style="grid-template-columns:1150px 1fr">
+    <div class="w"><div class="t">confusion.csv</div><div class="pad"><div id="confusion"></div></div></div>
     <div class="g tall" style="grid-template-rows:repeat(4,1fr)">
       <div class="i"><h3>124 of 238 errors</h3><p>are correct in direction while differing in magnitude.</p></div>
       <div><h3>91 percent</h3><p>of recovered positions are within one scale point.</p></div>
@@ -251,10 +336,10 @@ svg .v { font-weight: 700; font-size: 30px; }
   </div>
 </section>
 
-<section>
+<section data-q="does aggregation or segmentation matter more">
   <h2>Aggregation design is more consequential than text segmentation</h2>
   <div style="display:grid;grid-template-rows:1fr auto auto;gap:26px;min-height:0">
-    <div id="design"></div>
+    <div class="w gen"><div class="t">agreement.csv</div><div class="pad"><div id="design"></div></div></div>
     <p class="mono soft">Percentage of the 587 frontier LLM positions, plotted from 40 to 100 with 95 percent bootstrap confidence intervals.</p>
     <div class="g notes" style="grid-template-columns:1fr 1fr">
       <div class="a"><p>With fixed windows, exact-score agreement is <b>10 percentage points</b> higher under the learned rule, and directional agreement is 7.5 points higher.</p></div>
@@ -263,10 +348,10 @@ svg .v { font-weight: 700; font-size: 30px; }
   </div>
 </section>
 
-<section>
+<section data-q="is the first window enough">
   <h2>Ten percentage points are lost on long comments under single-window truncation</h2>
   <div style="display:grid;grid-template-rows:1fr auto auto;gap:18px;min-height:0">
-    <div id="length"></div>
+    <div class="w gen"><div class="t">breakdown.csv</div><div class="pad" style="padding-block:14px"><div id="length"></div></div></div>
     <p class="mono soft">Percentage of positions within each length category under the learned rule, with position counts in parentheses. The longest category is small.</p>
     <div class="g notes" style="grid-template-columns:1fr 1fr">
       <div class="a"><p>For comments of 6 to 16 windows, exact-score agreement is reduced from <b>58 to 47 percent</b>.</p></div>
@@ -275,12 +360,12 @@ svg .v { font-weight: 700; font-size: 30px; }
   </div>
 </section>
 
-<section>
-  <h2>Identical scores are reproduced across three <span class="k">GPUs</span></h2>
+<section data-q="does a rerun return the same score">
+  <h2>Identical scores are reproduced across three GPUs</h2>
   <div style="display:grid;grid-template-rows:1fr auto;gap:36px;min-height:0">
-    <div class="g" style="grid-template-columns:1.35fr 1fr">
-      <div class="col end a" style="padding:30px 44px"><h3>Encoder across three GPUs</h3><div class="huge">396<span style="font-size:.42em;letter-spacing:-.03em"> of 396</span></div><p style="min-height:3.9em">classification decisions are identical across 99 comments and four layers, with exact agreement on every score.</p></div>
-      <div class="col end" style="padding:30px 44px"><h3>Frontier LLM, two runs</h3><div class="huge">92<span class="pc">%</span></div><p>of scores are identical across the same 99 comments, with 98 percent agreement on position presence.</p></div>
+    <div class="two" style="grid-template-columns:1.35fr 1fr">
+      <div class="w clk"><div class="t"><h3>Encoder across three GPUs</h3></div><div class="g"><div class="col end a" style="padding:34px 40px"><div class="huge">396<span style="font-size:.42em;letter-spacing:-.03em"> of 396</span></div><p style="min-height:3.9em">classification decisions are identical across 99 comments and four layers, with exact agreement on every score.</p></div></div></div>
+      <div class="w"><div class="t"><h3>Frontier LLM, two runs</h3></div><div class="g"><div class="col end" style="padding:34px 40px"><div class="huge">92<span class="pc">%</span></div><p>of scores are identical across the same 99 comments, with 98 percent agreement on position presence.</p></div></div></div>
     </div>
     <div class="g t" style="grid-template-columns:1.6fr 1fr 1fr 1fr" id="gpu">
       <div class="n"></div><div class="i"><b>H200</b></div><div class="i"><b>H100</b></div><div class="i"><b>L4</b></div>
@@ -290,10 +375,10 @@ svg .v { font-weight: 700; font-size: 30px; }
   </div>
 </section>
 
-<section>
-  <h2>Marginal scoring cost is one quarter of a single <span class="k">LLM</span> run</h2>
-  <div class="two" style="grid-template-columns:1180px 1fr">
-    <div class="col" style="gap:20px"><div id="cost"></div><p class="mono soft">Total expenditure by corpus size at December 2026 prices. Encoder costs are estimated for the L4, the highest-cost GPU per comment among the three evaluated.</p></div>
+<section data-q="what does scoring cost">
+  <h2>Marginal scoring cost is one quarter of a single LLM run</h2>
+  <div class="two" style="grid-template-columns:1246px 1fr">
+    <div class="col" style="gap:20px"><div class="w"><div class="t">break_even.csv</div><div class="pad"><div id="cost"></div></div></div><p class="mono soft">Total expenditure by corpus size at December 2026 prices. Encoder costs are estimated for the L4, the highest-cost GPU per comment among the three evaluated.</p></div>
     <div class="g tall snug" style="grid-template-rows:auto repeat(3,1fr) auto">
       <div class="i"><p>Per 1,000 comments</p></div>
       <div class="a"><h3>$4 to $5</h3><p>encoder</p></div>
@@ -304,17 +389,17 @@ svg .v { font-weight: 700; font-size: 30px; }
   </div>
 </section>
 
-<section>
+<section data-q="what are the limitations">
   <h2>Methodological limitations</h2>
-  <div class="g" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;font-size:36px">
-    <div class="col"><h3>Dependence on LLM reference labels</h3><p>Labeling errors from the LLM are propagated to the encoder. In a review of 30 comments with LLM labels visible, I retained 32 of 33 positions. Independent human coding remains necessary for validation.</p></div>
-    <div class="col"><h3>Imprecision in magnitude scores</h3><p>Exact scores are not recovered on four in ten positions, so directional analyses are more reliable. For downstream regressions, error correction via an expert-coded random subset is advised (Egami et al. 2023).</p></div>
-    <div class="col"><h3>Non-repeatability of initial labeling</h3><p>Although the LLM labels can be archived, the initial annotation pass cannot be repeated once the underlying commercial model is retired.</p></div>
-    <div class="col"><h3>Single LLM, encoder, and domain</h3><p>Zero-shot encoder predictions were not evaluated prior to fine-tuning, so the performance gain attributable to fine-tuning remains unmeasured.</p></div>
+  <div class="two drag" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;font-size:34px">
+    <div class="w"><div class="t"><h3>Dependence on LLM reference labels</h3></div><div class="pad"><p>Labeling errors from the LLM are propagated to the encoder. In a review of 30 comments with LLM labels visible, I retained 32 of 33 positions. Independent human coding remains necessary for validation.</p></div></div>
+    <div class="w"><div class="t"><h3>Imprecision in magnitude scores</h3></div><div class="pad"><p>Exact scores are not recovered on four in ten positions, so directional analyses are more reliable. For downstream regressions, error correction via an expert-coded random subset is advised (Egami et al. 2023).</p></div></div>
+    <div class="w"><div class="t"><h3>Non-repeatability of initial labeling</h3></div><div class="pad"><p>Although the LLM labels can be archived, the initial annotation pass cannot be repeated once the underlying commercial model is retired.</p></div></div>
+    <div class="w"><div class="t"><h3>Single LLM, encoder, and domain</h3></div><div class="pad"><p>Zero-shot encoder predictions were not evaluated prior to fine-tuning, so the performance gain attributable to fine-tuning remains unmeasured.</p></div></div>
   </div>
 </section>
 
-<section class="dark">
+<section class="dark" data-q="how to apply this to my own texts">
   <h2>Protocol for empirical application</h2>
   <div style="display:grid;grid-template-rows:1fr auto;gap:36px;min-height:0">
     <div class="g" style="grid-template-columns:repeat(5,1fr);background:var(--paper);border-color:var(--paper)" id="steps">
@@ -329,6 +414,7 @@ svg .v { font-weight: 700; font-size: 30px; }
       <p style="text-align:right;white-space:nowrap"><span style="font-size:62px;font-weight:700;letter-spacing:-.02em"><mark>Thank you</mark></span><br><a href="mailto:Jihye.Park@unige.ch" style="color:inherit">Jihye.Park@unige.ch</a></p>
     </div>
   </div>
+  <div class="sticker" aria-hidden="true"><canvas width="480" height="480"></canvas></div>
 </section>
 
 </main>
@@ -338,22 +424,18 @@ const $ = (id) => document.getElementById(id), INK = '#0A0A0A', NEON = '#E6FF3D'
 const r = Math.round, svg = (w, h, label, body) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
 const txt = (x, y, s, { c = '', a = 'start', st = '' } = {}) => `<text x="${x}" y="${y}" text-anchor="${a}" dominant-baseline="central" class="${c}" style="${st}">${s}</text>`;
 
-// 87 windows of the longest comment
-$('windows').innerHTML = svg(1080, 478, '', Array.from({ length: 87 }, (_, i) =>
-  `<rect x="${1.5 + (i % 15) * 72}" y="${1.5 + Math.floor(i / 15) * 80}" width="66" height="74" fill="${i ? PAPER : NEON}" stroke="${INK}" stroke-width="3"/>`).join(''));
-
 // out/paper/scores_by_layer.csv
 {
   const D = { Fabrication: [22, 18, 1, 6, 10], Design: [14, 57, 1, 4, 7], Deployment: [58, 133, 8, 35, 79], General: [38, 81, 5, 7, 3] };
   const F = [INK, '#63635E', '#CFCEC7', '#F3FFA6', NEON], K = ['−2', '−1', '0', '+1', '+2'], x0 = 250, W = 850;
   let b = K.map((k, i) => `<rect x="${x0 + 110 + i * 96}" y="4" width="30" height="30" fill="${F[i]}" stroke="${INK}" stroke-width="2.5"/>` + txt(x0 + 150 + i * 96, 20, k)).join('') + txt(x0, 20, 'narrow') + txt(x0 + 602, 20, 'widen');
   Object.entries(D).forEach(([n, v], i) => {
-    const t = v.reduce((p, c) => p + c), y = 72 + i * 112; let x = x0;
+    const t = v.reduce((p, c) => p + c), y = 70 + i * 106; let x = x0;
     b += txt(x0 - 22, y + 36, `${n} (${t})`, { a: 'end' });
     v.forEach((c, k) => { const w = W * c / t; b += `<rect x="${x}" y="${y}" width="${w}" height="72" fill="${F[k]}" stroke="${INK}" stroke-width="2.5"><title>${n}, score ${K[k]}, ${c} of ${t}</title></rect>`;
       if (w > 38) b += txt(x + w / 2, y + 37, r(100 * c / t), { a: 'middle', st: `font-weight:700;fill:${k < 2 ? PAPER : INK}` }); x += w; });
   });
-  $('layers').innerHTML = svg(1108, 490, 'Stacked bar chart of scores by layer. Positions on fabrication, design, and general issues are predominantly negative, whereas 36 percent of positions on deployment are positive.', b);
+  $('layers').innerHTML = svg(1108, 462, 'Stacked bar chart of scores by layer. Positions on fabrication, design, and general issues are predominantly negative, whereas 36 percent of positions on deployment are positive.', b);
 }
 
 // the 21 features
@@ -379,25 +461,25 @@ $('headline').innerHTML = [
 // out/paper/confusion.csv. Neon marks the same score, the heavy frame marks the same direction.
 {
   const M = [[84, 35, 0, 2, 2, 9], [52, 193, 0, 3, 8, 33], [1, 9, 0, 1, 2, 2], [3, 8, 0, 11, 25, 5], [5, 13, 1, 12, 61, 7]], K = ['−2', '−1', '0', '+1', '+2'];
-  const x0 = 210, y0 = 92, cw = 138, ch = 112, X = (j) => x0 + cw * j + (j === 5 ? 24 : 0);
+  const x0 = 210, y0 = 92, cw = 138, ch = 102, X = (j) => x0 + cw * j + (j === 5 ? 24 : 0);
   let b = txt(x0 + cw * 2.5, 16, 'Encoder', { a: 'middle', st: 'font-weight:700' }) + [...K, 'undetected'].map((k, j) => txt(X(j) + cw / 2, 62, k, { a: 'middle' })).join('') + txt(0, y0 + ch * 2.3, 'Frontier', { st: 'font-weight:700' }) + txt(0, y0 + ch * 2.3 + 34, 'LLM', { st: 'font-weight:700' });
   M.forEach((row, i) => { const t = row.reduce((p, c) => p + c); b += txt(x0 - 24, y0 + ch * (i + .5), K[i], { a: 'end' });
-    row.forEach((c, j) => { const p = c / t; b += `<rect x="${X(j) + 3}" y="${y0 + ch * i + 3}" width="${cw - 6}" height="${ch - 6}" fill="${i === j ? NEON : `rgba(10,10,10,${(.04 + p * .62).toFixed(3)})`}"><title>${c} of ${t}</title></rect>` + txt(X(j) + cw / 2, y0 + ch * (i + .5), r(100 * p), { a: 'middle', st: 'font-size:34px;font-weight:700' }); }); });
+    row.forEach((c, j) => { const p = c / t; b += `<rect x="${X(j) + 3}" y="${y0 + ch * i + 3}" width="${cw - 6}" height="${ch - 6}" fill="${i === j ? NEON : `rgba(10,10,10,${(.04 + p * .62).toFixed(3)})`}"><title>${c} of ${t}</title></rect>` + `<svg x="${X(j) + 3}" y="${y0 + ch * i + 3}" width="${cw - 6}" height="${ch - 6}" style="overflow:hidden"><g class="reel">${txt(cw / 2 - 3, ch / 2 - 3, r(100 * p), { a: 'middle', st: 'font-size:34px;font-weight:700' })}</g></svg>`; }); });
   for (const k of [0, 3]) b += `<rect x="${X(k)}" y="${y0 + ch * k}" width="${cw * 2}" height="${ch * 2}" fill="none" stroke="${INK}" stroke-width="6"/>`;
   const ly = y0 + ch * 5 + 44;
   b += `<rect x="${x0 + 3}" y="${ly - 15}" width="36" height="30" fill="${NEON}" stroke="${INK}" stroke-width="2"/>` + txt(x0 + 54, ly, 'exact score', { c: 'm' }) + `<rect x="${x0 + 243}" y="${ly - 15}" width="36" height="30" fill="none" stroke="${INK}" stroke-width="6"/>` + txt(x0 + 296, ly, 'same direction', { c: 'm' }) + txt(x0 + 530, ly, 'row percentages', { c: 'm' });
-  $('confusion').innerHTML = svg(1080, 720, 'Cross-tabulation of encoder and frontier LLM scores in row percentages. Exact agreement is 64 percent for −2, 67 percent for −1, 0 percent for 0, 21 percent for +1, and 62 percent for +2.', b);
+  $('confusion').innerHTML = svg(1080, 666, 'Cross-tabulation of encoder and frontier LLM scores in row percentages. Exact agreement is 64 percent for −2, 67 percent for −1, 0 percent for 0, 21 percent for +1, and 62 percent for +2.', b);
 }
 
 /** Two series of points in side-by-side panels. vals[panel][row] is [v] or [v, lo, hi]. */
 function dots(id, { label, rows, panels, A, B, min, ticks, h, lw }) {
-  const W = 1776, gap = 46, pw = (W - lw - gap * (panels.length - 1)) / panels.length, top = 116, bot = h - 44, rh = (bot - top) / rows.length;
+  const W = 1712, gap = 46, pw = (W - lw - gap * (panels.length - 1)) / panels.length, top = 82, bot = h - 42, rh = (bot - top) / rows.length;
   const P = (j) => lw + j * (pw + gap), X = (j, v) => P(j) + 16 + (pw - 80) * (v - min) / (100 - min);
   const mk = (s, x, y) => s === A ? `<circle cx="${x}" cy="${y}" r="14" fill="${NEON}" stroke="${INK}" stroke-width="4"/>` : `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" fill="${INK}"/>`;
-  let b = mk(A, lw + 16, 18) + txt(lw + 42, 19, A.name) + mk(B, lw + 320, 18) + txt(lw + 344, 19, B.name);
+  let b = mk(A, lw + 16, 15) + txt(lw + 42, 16, A.name) + mk(B, lw + 320, 15) + txt(lw + 344, 16, B.name);
   rows.forEach((t, i) => b += txt(0, top + rh * (i + .5), t, { st: 'font-size:30px' }));
   panels.forEach((p, j) => {
-    b += txt(P(j), 80, p, { st: 'font-size:32px;font-weight:700' }) + `<rect x="${P(j)}" y="${top}" width="${pw}" height="${bot - top}" fill="${PAPER}"/>`;
+    b += txt(P(j), 58, p, { st: 'font-size:32px;font-weight:700' }) + `<rect x="${P(j)}" y="${top}" width="${pw}" height="${bot - top}" fill="${PAPER}"/>`;
     ticks.forEach((t) => b += `<path d="M${X(j, t)} ${top}V${bot}" stroke="${GRID}" stroke-width="2"/>` + txt(X(j, t), bot + 26, t, { c: 'm', a: 'middle' }));
     b += `<path d="M${P(j)} ${top}H${P(j) + pw}M${P(j)} ${bot}H${P(j) + pw}" stroke="${INK}" stroke-width="3"/>`;
     rows.forEach((t, i) => [A, B].forEach((s, k) => { const [v, lo, hi] = s.vals[j][i], y = top + rh * (i + .5) + (k ? 1 : -1) * Math.min(24, rh * .23);
@@ -407,42 +489,256 @@ function dots(id, { label, rows, panels, A, B, min, ticks, h, lw }) {
   $(id).innerHTML = svg(W, h, label, b);
 }
 dots('design', { label: 'Agreement across three text segmentation schemes. Higher agreement is achieved with the learned aggregation rule under every scheme, with minimal differences across segmentation strategies once the rule is learned.',
-  rows: ['Fixed windows', 'Paragraph windows', 'Fixed, with header'], panels: ['Recovered', 'Same direction', 'Exact score'], min: 40, ticks: [40, 60, 80, 100], h: 460, lw: 320,
+  rows: ['Fixed windows', 'Paragraph windows', 'Fixed, with header'], panels: ['Recovered', 'Same direction', 'Exact score'], min: 40, ticks: [40, 60, 80, 100], h: 392, lw: 320,
   A: { name: 'Learned rule', vals: [[[90.46, 88.1, 92.8], [90.63, 88.0, 93.1], [90.46, 87.9, 92.8]], [[80.58, 76.9, 84.0], [81.26, 77.9, 84.4], [79.22, 75.6, 82.5]], [[59.45, 55.5, 63.4], [57.92, 53.7, 62.1], [60.14, 56.2, 64.0]]] },
   B: { name: 'Fixed rule', vals: [[[84.84, 82.0, 87.8], [87.56, 84.7, 90.3], [88.25, 85.6, 90.9]], [[73.08, 69.2, 76.7], [75.47, 72.0, 79.0], [74.96, 71.1, 78.7]], [[49.57, 45.4, 54.0], [50.09, 46.0, 54.4], [53.32, 49.3, 57.5]]] } });
 dots('length', { label: 'Agreement by comment length under full-window versus first-window scoring. The exact-score discrepancy is largest for comments of six or more windows.',
-  rows: ['One window (147)', '2 to 5 windows (261)', '6 to 16 windows (163)', '17 or more (16)'], panels: ['Exact score', 'Same direction'], min: 0, ticks: [0, 25, 50, 75, 100], h: 452, lw: 370,
+  rows: ['One window (147)', '2 to 5 windows (261)', '6 to 16 windows (163)', '17 or more (16)'], panels: ['Exact score', 'Same direction'], min: 0, ticks: [0, 25, 50, 75, 100], h: 380, lw: 370,
   A: { name: 'All windows', vals: [[[59.86], [61.69], [57.67], [37.5]], [[80.95], [83.91], [76.69], [62.5]]] },
   B: { name: 'First window only', vals: [[[58.5], [59.0], [47.24], [25]], [[80.95], [83.91], [71.78], [56.25]]] } });
 
 // out/paper/break_even.csv
 {
-  const W = 1180, H = 592, x0 = 96, x1 = 900, y0 = H - 60, y1 = 14, X = (n) => x0 + (x1 - x0) * n / 10000, Y = (d) => y0 - (y0 - y1) * d / 200;
-  const line = (a, m, n, c, w) => `<path d="M${X(0)} ${Y(a)}L${X(n)} ${Y(a + m * n)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+  const W = 1180, H = 590, x0 = 96, x1 = 900, y0 = H - 60, y1 = 14, X = (n) => x0 + (x1 - x0) * n / 10000, Y = (d) => y0 - (y0 - y1) * d / 200;
+  const line = (a, m, n, c, w) => `<path d="M${X(0)} ${Y(a)}L${X(n)} ${Y(a + m * n)}" stroke="${c}" stroke-width="${w}" fill="none" pathLength="1" class="draw" style="--d:${n / 10000}"/>`, at = (n, body) => `<g class="at" style="--d:${n / 10000}">${body}</g>`;
   let b = `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${y0 - y1}" fill="${PAPER}"/>`;
   for (const d of [0, 50, 100, 150, 200]) b += `<path d="M${x0} ${Y(d)}H${x1}" stroke="${d ? GRID : INK}" stroke-width="${d ? 2 : 3}"/>` + txt(x0 - 16, Y(d), '$' + d, { c: 'm', a: 'end' });
   for (const n of [0, 2500, 5000, 7500, 10000]) b += txt(X(n), y0 + 30, n.toLocaleString('en-US'), { c: 'm', a: 'middle' });
   const one = .0185859, five = .0929293, enc = .00484, up = 51.67, be = [[3759, 'Break-even with one run', 'approximately 3,800 comments', 60, 88], [587, 'Break-even with five runs', 'approximately 600 comments', 105, -232]];
   b += line(0, five, 200 / five, MUTED, 6) + line(0, one, 10000, INK, 6) + line(up, enc, 10000, INK, 16) + line(up, enc, 10000, NEON, 8);
-  for (const [n, s, t, dx, dy] of be) { const x = X(n), y = Y(up + enc * n); b += `<path d="M${x} ${y}L${x + dx - 10} ${y + dy}" stroke="${INK}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="11" fill="${INK}" stroke="${PAPER}" stroke-width="3"/>` + txt(x + dx, y + dy, s, { st: 'font-size:26px;font-weight:700' }) + txt(x + dx, y + dy + 32, t, { st: 'font-size:26px' }); }
-  b += txt(X(200 / five) + 18, 40, 'Frontier LLM, five runs', { st: 'font-weight:700' }) + txt(x1 + 20, Y(186) - 16, 'Frontier LLM,', { st: 'font-weight:700' }) + txt(x1 + 20, Y(186) + 18, 'one run, $186') + txt(x1 + 20, Y(100) - 16, 'Encoder,', { st: 'font-weight:700' }) + txt(x1 + 20, Y(100) + 18, 'total cost, $100');
+  for (const [n, s, t, dx, dy] of be) { const x = X(n), y = Y(up + enc * n); b += at(n, `<path d="M${x} ${y}L${x + dx - 10} ${y + dy}" stroke="${INK}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="11" fill="${INK}" stroke="${PAPER}" stroke-width="3"/>` + txt(x + dx, y + dy, s, { st: 'font-size:26px;font-weight:700' }) + txt(x + dx, y + dy + 32, t, { st: 'font-size:26px' })); }
+  b += at(200 / five, txt(X(200 / five) + 18, 40, 'Frontier LLM, five runs', { st: 'font-weight:700' })) + at(10000, txt(x1 + 20, Y(186) - 16, 'Frontier LLM,', { st: 'font-weight:700' }) + txt(x1 + 20, Y(186) + 18, 'one run, $186') + txt(x1 + 20, Y(100) - 16, 'Encoder,', { st: 'font-weight:700' }) + txt(x1 + 20, Y(100) + 18, 'total cost, $100'));
   $('cost').innerHTML = svg(W, H, 'Total expenditure by number of comments scored. At 10,000 comments, total cost is 100 dollars for the encoder and 186 dollars for a single frontier LLM run, with break-even near 3,800 comments.', b);
 }
 
 // navigation. Arrows, space, PgUp, PgDn, Home, End, or click. F toggles fullscreen. The slide number lives in the URL hash.
-const S = [...document.querySelectorAll('section')]; let at = 0;
-S.forEach((s, i) => { s.setAttribute('aria-roledescription', 'slide'); if (i) { s.setAttribute('aria-label', s.querySelector('h2').textContent); s.insertAdjacentHTML('beforeend', `<footer><span>Park, Reproducible scoring of long political texts</span><span>${i + 1} / ${S.length}</span></footer>`); } });
-const show = () => { at = Math.min(S.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1; S.forEach((s, i) => s.classList.toggle('on', i === at)); };
-const go = (n) => location.replace('#' + (Math.min(S.length - 1, Math.max(0, n)) + 1));
+const S = [...document.querySelectorAll('section')]; let at = -1;
+// browser chrome. A new tab opens when a part of the talk begins. The scrollbar tracks progress through the deck.
+const TABS = [[1, 'Reproducible scoring'], [3, 'Method'], [4, 'Data'], [6, 'Scoring'], [8, 'Results'], [12, 'Reruns and cost'], [14, 'Limits and protocol']];
+const ic = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, N = S.length;
+S.forEach((s, i) => {
+  const n = i + 1, open = TABS.filter(([f]) => f <= n), q = s.dataset.q, page = 936;
+  s.setAttribute('aria-roledescription', 'slide'); if (i) s.setAttribute('aria-label', s.querySelector('h2').textContent);
+  s.insertAdjacentHTML('beforeend', `<nav class="strip" aria-label="Parts of the talk"><i class="dots"></i>${open.map(([f, t], k) => `<a href="#${f}" class="tab${k === open.length - 1 ? ' at' + (f === n && i ? ' new' : '') : ''}">${t}</a>`).join('')}<i class="plus"></i></nav>
+    <div class="tools"><a href="#${Math.max(1, n - 1)}" aria-label="Back"${i ? '' : ' aria-disabled="true"'}>${ic('M20 12H4M11 5l-7 7 7 7')}</a><a href="#${Math.min(N, n + 1)}" aria-label="Forward"${n < N ? '' : ' aria-disabled="true"'}>${ic('M4 12h16M13 5l7 7-7 7')}</a><button class="reload" aria-label="Reload">${ic('M20 5v5h-5M19.5 10A8 8 0 1 0 20 14')}</button>
+    <div class="omni">${ic('M15.5 15.5 21 21M4 10.5a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0')}${q ? `<span class="type">${q}</span>` : '<span class="type"></span><span class="hint">Search literature and data</span>'}</div><span class="count">${n}/${N}</span><i class="load"></i></div>
+    <div class="scroll" aria-hidden="true"><i style="top:${5 + (page - 10) * i / N}px;height:${(page - 10) / N}px"></i></div>`);
+});
+// flowchart order. The lower row starts as the connector leaves the trained encoder, and they meet at hypothesis scoring.
+document.querySelectorAll('.pipe').forEach((p, r) => [...p.children].forEach((e, i) => e.style.setProperty('--t', 350 + r * 1350 + i * 260)));
+document.querySelectorAll('.type').forEach((e) => { const n = e.textContent.length; e.style.setProperty('--n', n); e.style.animationTimingFunction = `steps(${n || 1}), step-end`; });
+
+// scenes. Every move is a Web Animation that ends on the plain layout, so leaving a slide early is always safe.
+let live = [];
+const anim = (el, frames, o) => { const a = el.animate(frames, { fill: 'both', ...o }); live.push(a); return a; };
+const stop = () => { live.forEach((a) => a.cancel()); live = []; document.querySelectorAll('.ptr, .ring, .slices, .above, .spin').forEach((e) => e.remove()); };
+const box = (el) => { const d = $('deck').getBoundingClientRect(), k = d.width / 1920, q = el.getBoundingClientRect(); return { x: (q.x - d.x) / k, y: (q.y - d.y) / k, w: q.width / k, h: q.height / k }; };
+const add = (s, cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; s.append(e); return e; };
+const GLIDE = 'cubic-bezier(.45, 0, .2, 1)', clamp = (v) => Math.min(1, Math.max(0, v)), smooth = (v) => v * v * (3 - 2 * v);
+
+// path and clicks hold [ms, x, y]
+function pointer(s, path, clicks) {
+  const end = path.at(-1)[0], p = add(s, 'ptr', `<svg viewBox="-2 -2 29 38"><path d="M0 0v28l6.6-6.1 4.5 10.6 5.3-2.3-4.4-10.4h9.2z" fill="${INK}" stroke="${PAPER}" stroke-width="2.4" stroke-linejoin="round"/></svg>`);
+  anim(p, path.map(([t, x, y]) => ({ offset: t / end, transform: `translate(${x}px, ${y}px)`, easing: GLIDE })), { duration: end });
+  clicks.forEach(([t, x, y]) => {
+    anim(p.firstChild, [{ transform: 'none' }, { transform: 'scale(.76)' }, { transform: 'none' }], { duration: 240, delay: t - 60, fill: 'none' });
+    anim(add(s, 'ring'), [{ transform: `translate(${x}px, ${y}px) scale(.15)`, opacity: 1 }, { transform: `translate(${x}px, ${y}px) scale(1)`, opacity: 0 }], { duration: 520, delay: t, fill: 'none', easing: 'ease-out' });
+  });
+}
+
+// the window pours out of the bottom edge. It is cut into thin slices, each bent into the trapezoid the funnel has at its height.
+function genie(s, w) {
+  const { x, y, w: W, h: H } = box(w), T = 1080, cx = 960, mouth = 90, sh = 8, F = 54, duration = 900, delay = 300, n = Math.ceil(H / sh);
+  const g = add(s, 'slices'), copy = w.cloneNode(true); copy.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+  g.style.cssText = `left:${x}px;top:${y}px;width:${W}px;height:${H}px`; copy.style.cssText = `width:${W}px;height:${H}px`;
+  const steps = Array.from({ length: F + 1 }, (_, f) => { const m = 1 - smooth(f / F); return [smooth(clamp(m / .5)), smooth(clamp((m - .2) / .8)) * (T - y)]; });
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div'), c = copy.cloneNode(true); d.style.cssText = `top:${i * sh}px;height:${Math.min(sh + 1.5, H - i * sh)}px`; c.style.top = -i * sh + 'px'; d.append(c); g.append(d);
+    anim(d, steps.map(([bend, down]) => {
+      const edge = (v) => { const e = bend * smooth(clamp((v + down) / (T - y))); return [(cx - mouth / 2 - x) * e, W + (cx + mouth / 2 - x - W) * e]; };
+      const [l, q] = edge(i * sh), [l2, q2] = edge((i + 1) * sh), k = (q - l) / (q2 - l2);
+      return { transform: `translateY(${down}px) matrix3d(${(q - l) / W},0,0,0,${(l2 * k - l) / sh},${k},0,${(k - 1) / sh},0,0,1,0,${l},0,0,1)` };
+    }), { duration, delay });
+  }
+  anim(w, [{ visibility: 'hidden' }, { visibility: 'hidden' }], { duration, delay, fill: 'backwards' });
+  anim(g, [{ visibility: 'visible' }, { visibility: 'visible' }], { duration, delay, fill: 'none' }).onfinish = () => g.remove();
+}
+
+// the pointer clicks a background window, which comes to the front and lights up
+function click(s, w) {
+  const b = box(w), x = b.x + b.w * .82, y = b.y + 34, t = 1100;
+  pointer(s, [[0, x - 300, 1120], [350, x - 300, 1120], [t, x, y]], [[t, x, y]]);
+  anim(w, [{ transform: 'none' }, { transform: 'scale(.98)' }, { transform: 'none' }], { duration: 260, delay: t, fill: 'none' });
+  const until = (el, color) => anim(el, [{ background: color }, { background: color }], { duration: t + 80, fill: 'none' });   // then it snaps to its own color
+  until(w.querySelector('.t'), '#63635E'); w.querySelectorAll('.a').forEach((e) => until(e, PAPER));
+}
+
+// the pointer drags each window off a pile and drops it into its place
+function drag(s, g) {
+  const W = [...g.children], B = W.map(box), lap = 900, end = 400 + W.length * lap, path = [[0, 1500, 1120], [300, 1500, 1120]], grabs = [];
+  const flat = '0 0 0 0 rgb(10 10 10 / 0)', lifted = '0 30px 50px 0 rgb(10 10 10 / .4)';
+  W.forEach((w, i) => {
+    const b = B[i], px = 400 + i * 58, py = 290 + i * 58, gx = b.w * .9, gy = 34, t = 300 + i * lap + 340, drop = t + 480, from = `translate(${px - b.x}px, ${py - b.y}px)`;
+    path.push([t, px + gx, py + gy], [t + 80, px + gx, py + gy], [drop, b.x + gx, b.y + gy]); grabs.push([t, px + gx, py + gy]);
+    anim(w, [[0, from, 9 - i, flat], [t, from, 9 - i, flat], [t + 80, from, 20 + i, lifted], [drop, 'translate(0px, 0px)', 20 + i, lifted], [drop + 80, 'translate(0px, 0px)', 20 + i, flat], [end, 'translate(0px, 0px)', 20 + i, flat]]
+      .map(([ms, transform, zIndex, boxShadow]) => ({ offset: ms / end, transform, zIndex, boxShadow, easing: GLIDE })), { duration: end });
+  });
+  pointer(s, path, grabs);
+}
+
+// the page scrolls down from the previous slide to this one
+function scrollDown(s) {
+  const page = 936, o = { duration: 1100, delay: 250, easing: 'cubic-bezier(.65, 0, .25, 1)' }, content = (q) => [...q.children].filter((e) => !e.matches('.strip, .tools, .scroll')), here = content(s);
+  const up = document.createElement('div'); up.className = 'above'; up.append(...content(s.previousElementSibling).map((e) => e.cloneNode(true)));
+  up.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id')); up.querySelectorAll('.gen').forEach((e) => e.classList.remove('gen')); s.prepend(up);
+  anim(up, [{ transform: 'none' }, { transform: `translateY(-${page}px)` }], o).onfinish = () => up.remove();
+  here.forEach((e) => anim(e, [{ transform: `translateY(${page}px)` }, { transform: 'none' }], o));
+  anim(s.querySelector('.scroll i'), [{ transform: `translateY(-${(page - 10) / S.length}px)` }, { transform: 'none' }], o);
+}
+
+// slot machine. Every cell is a reel that rolls through filler numbers and stops on its own, column by column.
+function spin(reels) {
+  const roll = 8, loop = 640, cols = 6;
+  reels.forEach((g, i) => {
+    const last = g.firstChild, y = +last.getAttribute('y'), step = y * 2, v = +last.textContent, stopAt = 1250 + (i % cols) * 230 + Math.floor(i / cols) * 45;
+    for (let j = -1; j <= roll; j++) { if (!j) continue; const c = last.cloneNode(); c.classList.add('spin'); c.textContent = j === roll ? v : (v * 3 + 37 * (j + 2) + 11 * i) % 100; c.setAttribute('y', y + j * step); g.append(c); }
+    anim(g, [{ transform: `translateY(${-roll * step}px)` }, { transform: 'translateY(0)' }], { duration: loop, iterations: stopAt / loop, fill: 'none' });
+    anim(g, [{ transform: `translateY(${-4 * step}px)` }, { transform: 'translateY(0)' }], { duration: 640, delay: stopAt, fill: 'none', easing: 'cubic-bezier(.25, .85, .35, 1.14)' }).onfinish = () => g.querySelectorAll('.spin').forEach((e) => e.remove());
+  });
+}
+
+// The smile sticker, cut along its own ink outline, with the film of the Shiny stickers in iOS. The film is a mosaic of small
+// irregular flakes. Each one dims the picture under it a little and adds its own rainbow tint. As on a real
+// hologram, a flake shows one color until the viewing angle changes, then snaps to the next, and some flash when they catch the eye.
+// The sticker is a sheet that bends along one axis, s, from the upper left to the lower right corner. v runs across it.
+// Units: the face has a radius of about 100 and sits in the middle of a 240 unit canvas. paint(viewing angle in rainbows, ms since it was dropped).
+const paint = (() => {
+  const N = 480, Z = N / 240, Q = Math.SQRT1_2, AXIS = .628, HOLD = 16, FOLD = 55, STEP = 1.5, EDGE = 99, sin = Math.sin(AXIS), cos = Math.cos(AXIS);
+  const canvas = () => new OffscreenCanvas(N, N).getContext('2d', { willReadFrequently: true }), center = (c, x = 0) => c.setTransform(Z, 0, 0, Z, N / 2 + x, N / 2);
+  const ctx = document.querySelector('.sticker canvas').getContext('2d'), front = canvas(), back = canvas();
+  const RIM = [[98.0,0.0],[97.9,5.1],[97.4,10.2],[96.6,15.3],[95.5,20.3],[94.1,25.2],[92.4,30.0],[90.5,34.7],[88.3,39.3],[85.9,43.7],[83.2,48.0],[80.3,52.2],[77.3,56.1],[74.0,59.9],[70.6,63.5],[67.0,67.0],[63.2,70.2],[59.3,73.3],[55.3,76.1],[51.2,78.8],[46.9,81.2],[42.5,83.5],[38.1,85.6],[33.5,87.4],[28.9,89.0],[24.2,90.4],[19.5,91.6],[14.7,92.5],[9.8,93.2],[4.9,93.6],[0.0,93.8],[-4.9,93.8],[-9.8,93.4],[-14.7,92.8],[-19.6,92.0],[-24.4,90.9],[-29.1,89.5],[-33.8,87.9],[-38.3,86.1],[-42.8,83.9],[-47.1,81.6],[-51.3,79.0],[-55.4,76.2],[-59.3,73.2],[-63.0,70.0],[-66.6,66.6],[-70.0,63.0],[-73.2,59.3],[-76.2,55.4],[-79.1,51.4],[-81.7,47.2],[-84.1,42.9],[-86.3,38.4],[-88.3,33.9],[-90.1,29.3],[-91.7,24.6],[-93.0,19.8],[-94.1,14.9],[-94.9,10.0],[-95.5,5.0],[-95.9,0.0],[-96.0,-5.0],[-95.8,-10.1],[-95.4,-15.1],[-94.7,-20.1],[-93.7,-25.1],[-92.4,-30.0],[-90.9,-34.9],[-89.0,-39.6],[-86.9,-44.3],[-84.5,-48.8],[-81.9,-53.2],[-79.0,-57.4],[-75.8,-61.4],[-72.4,-65.2],[-68.8,-68.8],[-65.0,-72.2],[-61.0,-75.3],[-56.8,-78.1],[-52.4,-80.8],[-48.0,-83.1],[-43.4,-85.2],[-38.7,-87.0],[-34.0,-88.5],[-29.2,-89.8],[-24.3,-90.8],[-19.5,-91.6],[-14.6,-92.1],[-9.7,-92.4],[-4.8,-92.4],[-0.0,-92.3],[4.8,-91.9],[9.6,-91.3],[14.3,-90.5],[19.0,-89.5],[23.7,-88.4],[28.3,-87.0],[32.8,-85.5],[37.3,-83.8],[41.7,-81.9],[46.0,-79.8],[50.3,-77.5],[54.5,-75.0],[58.5,-72.3],[62.5,-69.4],[66.3,-66.3],[70.0,-63.0],[73.5,-59.6],[76.9,-55.9],[80.1,-52.0],[83.0,-47.9],[85.8,-43.7],[88.3,-39.3],[90.5,-34.7],[92.5,-30.1],[94.2,-25.2],[95.6,-20.3],[96.7,-15.3],[97.4,-10.2],[97.9,-5.1]].map(([x, y]) => [(x + y) * Q, (y - x) * Q]), line = (pts) => new Path2D('M' + pts.map((p) => p.join(' ')).join('L') + 'Z');
+  // the printed face
+  center(front); front.fillStyle = INK; front.fill(line(RIM)); front.rotate(-Math.PI / 4); front.lineCap = front.lineJoin = 'round';
+  const fill = (d, color) => { front.fillStyle = color; front.fill(new Path2D(d)); }, stroke = (d, w, color) => { front.lineWidth = w; front.strokeStyle = color; front.stroke(new Path2D(d)); };
+  fill("M84.9 0C84.5 10.9 82.1 24.2 77.2 34.7C72.3 45.2 64.4 55.3 55.7 62.7C47 70.2 35.7 75.8 24.8 79.2C13.9 82.5 1.6 83.9 -9.9 83C-21.4 82.1 -34 79.3 -44.4 73.9C-54.9 68.4 -65.7 60.1 -72.7 50.5C-79.6 40.8 -84.6 27.8 -86.1 16.1C-87.6 4.4 -85.4 -8.8 -81.7 -19.8C-78.1 -30.8 -71.5 -41.2 -64.3 -50C-57.1 -58.8 -48.3 -66.8 -38.6 -72.6C-28.8 -78.5 -17.1 -83.5 -5.6 -85.1C5.9 -86.6 19.4 -85.7 30.5 -81.8C41.6 -77.9 52.9 -70.3 61.1 -61.8C69.3 -53.4 75.8 -41.2 79.8 -30.9C83.8 -20.6 85.3 -10.9 84.9 0Z", '#FFD92E');
+  stroke("M-52.2 16.2C-49.9 19.9 -44.5 32.1 -38.3 38.3C-32.1 44.5 -23.2 50.7 -15.1 53.4C-7 56.1 2.5 56.5 10.4 54.5C18.4 52.6 26.5 47.9 32.5 41.8C38.5 35.6 44.1 21.5 46.4 17.4", 8.5, INK); stroke('M-61 20Q-53 10 -44 10M38 9Q48 8 55 17', 6, INK); stroke('M-69 0l10-11M-61 6l10-11M59 -6l9-10', 3.5, INK);
+  fill("M-17.7 -22C-17.5 -18.6 -18.1 -13.8 -19.4 -11C-20.6 -8.3 -23 -6.4 -24.9 -5.6C-26.9 -4.7 -29.1 -5 -31 -6C-32.8 -7.1 -34.8 -9.2 -36 -11.8C-37.2 -14.5 -37.9 -18.5 -38 -22C-38 -25.5 -37.5 -29.7 -36.3 -32.6C-35.2 -35.5 -33.1 -38.5 -31.2 -39.4C-29.3 -40.3 -26.8 -39.3 -25 -38C-23.2 -36.7 -21.7 -34.2 -20.5 -31.6C-19.2 -28.9 -17.9 -25.4 -17.7 -22ZM36.8 -25C36.7 -21.6 35.7 -17.9 34.5 -15.2C33.4 -12.6 31.6 -10.2 29.9 -9.2C28.1 -8.2 25.9 -8.4 24.2 -9.4C22.4 -10.4 20.5 -12.4 19.3 -15C18.1 -17.6 16.8 -21.6 16.8 -25C16.7 -28.4 17.9 -32.7 19.2 -35.2C20.4 -37.6 22.6 -38.8 24.3 -39.7C26.1 -40.6 28 -41.3 29.8 -40.6C31.7 -40 34.1 -38.3 35.2 -35.7C36.4 -33.1 36.9 -28.4 36.8 -25Z", INK); stroke('M-31 -31l2 7M24 -34l2 7', 5, '#FFF');
+  const img = front.getImageData(0, 0, N, N), out = img.data, under = Float32Array.from(out), glare = under.map((v, i, a) => .43 + .57 * a[i - i % 4] / 255);      // ink flashes less, so the face stays readable
+  // the flakes: every pixel belongs to the nearest of a jittered grid of points
+  const G = 36, cell = N / G, rnd = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const seed = Array.from({ length: G * G }, (_, i) => [(i % G + rnd(i)) * cell, (Math.floor(i / G) + rnd(i + 5000)) * cell]), own = new Uint16Array(N * N), inside = [];
+  for (let y = 0, i = 0; y < N; y++) for (let x = 0; x < N; x++, i++) {
+    if (!out[i * 4 + 3]) continue;
+    inside.push(i); let best = 1e9; const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    for (let v = Math.max(0, gy - 2); v <= Math.min(G - 1, gy + 2); v++) for (let u = Math.max(0, gx - 2); u <= Math.min(G - 1, gx + 2); u++) { const c = v * G + u, d = (seed[c][0] - x) ** 2 + (seed[c][1] - y) ** 2; if (d < best) { best = d; own[i] = c; } }
+  }
+  const HUES = [[134, 46, 47], [130, 84, 58], [116, 112, 62], [84, 126, 80], [66, 122, 102], [64, 98, 134], [100, 72, 134]], SHINES = [[255, 138, 176], [255, 176, 128], [255, 238, 150], [128, 250, 176], [122, 232, 255], [150, 180, 255], [222, 158, 255]], tint = new Float32Array(G * G * 3), flash = new Float32Array(G * G * 3), keep = new Float32Array(G * G);
+  const cx = Math.cos(Math.PI / 4 - AXIS) / N, cy = Math.sin(Math.PI / 4 - AXIS) / N;      // the diagonal, from upper left to lower right
+  return (gone, ms) => {
+
+    seed.forEach(([x, y], c) => {
+      const angle = .3 + gone + .8 * ((x - N / 2) * cx + (y - N / 2) * cy) + .16 * (rnd(c + 900) - .5), eye = angle * 1.4 + .2 * rnd(c + 3000), lit = rnd(c + 7000) < .6 && eye - Math.floor(eye) < .16;
+      const n = Math.floor((angle - Math.floor(angle)) * 7) % 7, v = .8 + .36 * rnd(c + 200);
+      keep[c] = lit ? .08 : .74;
+      for (let q = 0; q < 3; q++) { tint[c * 3 + q] = lit ? 0 : HUES[n][q] * v; flash[c * 3 + q] = lit ? SHINES[n][q] * (v + .04) : 0; }
+    });
+    for (const i of inside) { const c = own[i], j = i * 4; for (let q = 0; q < 3; q++) out[j + q] = under[j + q] * keep[c] + tint[c * 3 + q] + flash[c * 3 + q] * glare[j + q]; }
+    front.putImageData(img, 0, 0);
+
+    // the bend. Landing bows the sheet into a bowl, the pressed middle spreads out flat, and the corner curls up and stays.
+    const bow = smooth(clamp(ms / 190)), flat = smooth(clamp((ms - 200) / 640)), k = clamp((ms - 640) / 850) - 1, curl = 1 + 2.1 * k ** 3 + 1.1 * k ** 2, lift = 14 * (clamp((ms + 700) / 100) - clamp(ms / 170));
+    const angle = (dir, d) => bow * .0092 * Math.max(0, d - flat * (dir > 0 ? FOLD - HOLD : 200)) + (dir > 0 ? curl * 2.62 * smooth(clamp((d - FOLD + HOLD) / 27)) : 0);
+    const half = (dir) => {
+      const strips = []; let x = HOLD, z = 0;
+      for (let s = HOLD; s * dir < EDGE; s += STEP * dir) { const a = angle(dir, Math.abs(s - HOLD) + STEP / 2), x1 = x + dir * STEP * Math.cos(a), z1 = z + STEP * Math.sin(a); strips.push({ s, x, z, s1: s + STEP * dir, x1, z1, lean: a * dir }); x = x1; z = z1; }
+      return strips;
+    };
+    const left = half(-1), right = half(1), at = (s) => { const q = s < HOLD ? left : right, p = q[Math.min(q.length - 1, Math.floor(Math.abs(s - HOLD) / STEP))], m = (s - p.s) / (p.s1 - p.s); return [p.x + (p.x1 - p.x) * m, p.z + (p.z1 - p.z) * m]; };
+
+    // light from the upper left shades both sides of the sheet
+    const shade = (c, side, strips) => {
+      const bent = strips.filter((p) => p.lean); if (!bent.length) return;
+      const a = bent[0].s, w = bent.at(-1).s1 - a, g = c.createLinearGradient(a, 0, a + w, 0);
+      bent.forEach((p, i) => { if (i % 3 && i < bent.length - 1) return; const l = Math.max(0, side * Math.cos(p.lean - .5) / .878); g.addColorStop(clamp(((p.s + p.s1) / 2 - a) / w), l > 1 ? `rgb(255 255 255 / ${(l - 1) * 1.4})` : `rgb(10 10 10 / ${(1 - l) * (side > 0 ? .62 : .42)})`); });
+      c.save(); center(c); c.globalCompositeOperation = 'source-atop'; c.fillStyle = g; c.fillRect(a, -120, w, 240); c.restore();
+    };
+    center(back); back.clearRect(-120, -120, 240, 240); back.fillStyle = '#FFF'; back.fill(line(RIM)); shade(front, 1, left); shade(front, 1, right); shade(back, -1, right);
+
+    const cast = (pts, blur, alpha) => { ctx.save(); center(ctx, -2 * N); ctx.shadowOffsetX = 2 * N; ctx.shadowBlur = blur * Z; ctx.shadowColor = `rgb(10 10 10 / ${alpha})`; ctx.fill(line(pts)); ctx.restore(); };
+    const SEEN = .42, seen = (x, v, z) => [x * cos - v * sin, x * sin + v * cos - z * SEEN];      // looking down at a slant, so height moves a point up
+    const runs = (list) => list.reduce((r, p) => { const q = r.at(-1); if (q && !q.lean && !p.lean) r[r.length - 1] = { ...q, s1: p.s1, x1: p.x1, z1: p.z1 }; else r.push(p); return r; }, []);      // flat parts are drawn in one piece
+    const strip = (src) => (p) => {
+      const a0 = p.x - p.z * SEEN * sin, a1 = p.x1 - p.z1 * SEEN * sin, b0 = -p.z * SEEN * cos, b1 = -p.z1 * SEEN * cos, w = p.s1 - p.s, a = (a1 - a0) / w, b = (b1 - b0) / w, from = Math.min(p.s, p.s1) - (w > 0 ? .8 : 0);
+      if ((a > 0) !== (src === front)) return;
+      center(ctx); ctx.rotate(AXIS); ctx.transform(a, b, 0, 1 + p.z / 700, a0 - a * p.s, b0 - b * p.s);
+      const wide = Math.abs(w) + .8; ctx.drawImage(src.canvas, (from + 120) * Z, 0, wide * Z, N, from, -120, wide, 240);
+    };
+    ctx.reset();
+    cast(RIM.map(([s, v]) => { const [x, z] = at(s), h = z + lift, [X, Y] = seen(x, v, 0); return [X + h * .2, Y + 4 + h * .5]; }), 7 + lift * .5, .45);
+    [...runs(left), ...runs(right)].forEach(strip(front));
+    if (curl > .05) { ctx.globalCompositeOperation = 'source-atop'; cast(RIM.filter(([s]) => s > FOLD).map(([s, v]) => { const [x, z] = at(s); return seen(x - 2, v, z * .8); }), 7, .5 * clamp(curl)); ctx.globalCompositeOperation = 'source-over'; }
+    right.forEach(strip(back));
+  };
+})();
+paint(0, Infinity);      // as printed, and with reduced motion
+
+// the pointer picks the sticker up beside the thank-you note and drops it on the fourth card
+function stick(s, e) {
+  const b = box(e), x0 = 1232, y0 = 838, gx = 128, gy = 112, grab = 1000, land = 1700, end = 2700, held = 'scale(1.12)', from = `translate(${x0 - b.x}px, ${y0 - b.y}px)`, to = 'translate(0px, 0px)';
+  pointer(s, [[0, 1560, 1120], [400, 1560, 1120], [grab, x0 + gx, y0 + gy], [grab + 100, x0 + gx, y0 + gy], [land, b.x + gx, b.y + gy], [land + 350, b.x + gx, b.y + gy], [end, 1600, 1130]], [[grab, x0 + gx, y0 + gy], [land, b.x + gx, b.y + gy]]);
+  anim(e, [[0, from, 'scale(1)'], [grab, from, 'scale(1)'], [grab + 100, from, held], [land, to, held], [land + 170, to, 'scale(1)'], [end, to, 'scale(1)']]
+    .map(([ms, move, size]) => ({ offset: ms / end, transform: `${move} ${size}`, easing: GLIDE })), { duration: end });
+  const clock = anim(e.firstChild, { opacity: [1, 1] }, { duration: 1e4, iterations: Infinity });
+  const tick = () => {
+    const t = clock.currentTime;
+    if (t === null) return paint(0, Infinity);           // the slide was left
+    const tilt = t / 1540, held = tilt % 1;      // a quick tilt every 1.5 seconds, a fifth of a rainbow each, and almost still in between
+    paint((Math.floor(tilt) + .12 * held + .88 * smooth(clamp((held - .76) / .24))) / 5, t - land); requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+const moves = matchMedia('(prefers-reduced-motion: no-preference)');
+const play = () => { stop(); if (!moves.matches) return; const s = S[at]; s.querySelectorAll('.gen').forEach((w) => genie(s, w)); s.querySelectorAll('.clk').forEach((w) => click(s, w)); s.querySelectorAll('.drag').forEach((g) => drag(s, g)); s.querySelectorAll('.sticker').forEach((e) => stick(s, e)); if (s.matches('.scroller')) scrollDown(s); spin(s.querySelectorAll('.reel')); };
+
+// the pop-up on slide 2. A real click opens it at once. The next key sends the pointer to click the ad.
+const AD = S.findIndex((s) => s.querySelector('.ad')), isOpen = () => S[AD].classList.contains('open');
+function popup(open, byPointer) {
+  stop(); S[AD].classList.toggle('open', open); document.activeElement.blur();
+  if (!open || !moves.matches) return;
+  let delay = 0;
+  if (byPointer) { const b = box(S[AD].querySelector('.ad b')), x = b.x + b.w * .6, y = b.y + b.h * .5; delay = 720; pointer(S[AD], [[0, x - 420, 1120], [delay - 60, x, y], [delay + 420, x, y], [delay + 950, x + 60, 1130]], [[delay - 60, x, y]]); anim(S[AD].querySelector('.ad b'), [{ transform: 'none' }, { transform: 'scale(.94)' }, { transform: 'none' }], { duration: 220, delay: delay - 60, fill: 'none' }); }
+  anim(S[AD].querySelector('.pop'), [{ visibility: 'hidden', transform: 'scale(.08)' }, { visibility: 'visible', transform: 'scale(.08)', offset: .01 }, { visibility: 'visible', transform: 'scale(1.03)', offset: .7 }, { visibility: 'visible', transform: 'none' }], { duration: 340, delay, easing: 'ease-out' });
+}
+
+const show = () => {
+  const was = at, now = Math.min(S.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
+  if (now === was) return;
+  at = now; S.forEach((s, i) => s.classList.toggle('on', i === at));
+  if (at === AD) S[AD].classList.toggle('open', was > AD);       // closed on the way in, open when coming back
+  play();
+};
+const go = (n) => { location.replace('#' + (Math.min(S.length - 1, Math.max(0, n)) + 1)); show(); };   // show() now, so fast key presses are never dropped
+const next = () => at === AD && !isOpen() ? popup(true, true) : go(at + 1);
+const back = () => at === AD && isOpen() ? popup(false) : go(at - 1);
+const replay = () => { S[at].classList.remove('on', 'open'); void S[at].offsetWidth; S[at].classList.add('on'); document.activeElement.blur(); play(); };
 const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $('deck').style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
 addEventListener('hashchange', show); addEventListener('resize', fit);
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key.toLowerCase() === 'f' && !e.repeat) { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); return; }
-  const n = { ArrowRight: at + 1, ArrowDown: at + 1, PageDown: at + 1, ' ': at + (e.shiftKey ? -1 : 1), ArrowLeft: at - 1, ArrowUp: at - 1, PageUp: at - 1, Home: 0, End: S.length - 1 }[e.key];
-  if (n !== undefined) { e.preventDefault(); go(n); }
+  const f = { ArrowRight: next, ArrowDown: next, PageDown: next, ' ': e.shiftKey ? back : next, ArrowLeft: back, ArrowUp: back, PageUp: back, Home: () => go(0), End: () => go(S.length - 1) }[e.key];
+  if (f) { e.preventDefault(); f(); }
 });
-addEventListener('click', (e) => { if (!e.target.closest('a') && !String(getSelection())) go(at + (e.clientX < innerWidth * .3 ? -1 : 1)); });
+addEventListener('click', (e) => {
+  const on = (c) => e.target.closest(c);
+  const link = on('a[href^="#"]');
+  if (link) { e.preventDefault(); go(link.hash.slice(1) - 1); }     // tabs and toolbar arrows, as immediate as the keys
+  else if (on('.reload')) replay();
+  else if (on('.ad')) popup(true);
+  else if (on('.x')) popup(false);
+  else if (!on('a, .pop') && !String(getSelection())) (e.clientX < innerWidth * .3 ? back : next)();
+});
 fit(); show();
 </script>
 
