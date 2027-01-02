@@ -1,427 +1,60 @@
-// Astro Run: easter-egg runner game on the landing page.
-// Sprites are pixel grids traced from frontend-samples/game-astro-run-running-seq.png
-// (run strides from frames 1 and 7, knee-crossing pose drawn to match)
-// and game-astro-run-assets.png (jump, crash, rockets, comet).
-// Palette keys: o outline, c/C monitor, s screen, y eyes, e smile, p/m suit, d/n far-side suit, h/r rocket.
+// Little Prince on the Run: easter-egg runner game on the landing page.
+// assets/img/prince-run.png is frontend-samples/little-prince-on-the-run-sprite.png sampled down 9:1
+// to its native pixels, with two rose heads moved off the crowns to the gap above the stump. The crash
+// poses in the bottom row are the last column of little-prince-crash-sprite.png, sampled down 10.5:1.
 (function () {
-  var PAL = {
-    o: '#171643', c: '#EBE3D9', C: '#D3C7C4', s: '#21435C', e: '#7AE7E3', y: '#7AE7E3',
-    p: '#F3C0CE', m: '#B38DA3', d: '#D69CB2', n: '#94738A', h: '#E381A3', r: '#53487F'
-  };
-  var SPR = {
-    strideA: [
-      '.............oooooooooooooooooo...',
-      '.............oooooooooooooooooo...',
-      '.........o..oooocooooooooooocccoo.',
-      '.........ooooccccccccccccccccccoo.',
-      '.........ooooccccssssssssssssccoo.',
-      '.......oocCCCccccssssssssssssccoo.',
-      '.......oocCCCccccssssssssssssccoo.',
-      '.......oocCCCccccssssssssssssccoo.',
-      '.......oocCCCccccsssyysssyyssccoo.',
-      '.......oocCCCccccsssyysssyyssccoo.',
-      '.......oocCCCccccssssssssssssccoo.',
-      '.......oocCCCccccsssesssssessccoo.',
-      '.....oooocCCCccccsssseeeeesssccoo.',
-      '.....oommcCCCccccssssssssssssccoo.',
-      '.....oommcCCCCcccssssssssssssccoo.',
-      '.......mmoCCCCCccCCccccCCccCCccoo.',
-      '........ooCCCCCccccccccccccccccoo.',
-      '.......oooooCCCoooooooooooooooooo.',
-      '.......oooooppoooooooooooooooooo..',
-      '.....ooooooopppppppppppoooooooo...',
-      '.....oooppppppppppppppppooooooo...',
-      '..ooooppppppppppppmmmmpppooddddoo.',
-      '..ooopppppppppppppmmmmpppooddddoo.',
-      '..oooppppoooppppppmmmmpppooddddoo.',
-      '..oooppppoooppppppmmmmppoooddddoo.',
-      '..ooommmmoopppppppmmmmppoodddddoo.',
-      '..oooppppoopppppppppppppooddddooo.',
-      '..oooppppoopppppppppppppoooodoo...',
-      '..oooppppoopppppppppppppooooooo...',
-      '..ooooooooopppppppppppppooooooo...',
-      '....ooooooopppppppppppppoo........',
-      '.........oopppppppppppppooo.......',
-      '.........ooppppppppppppppoo.......',
-      '........oooppppppppppppppppoo.....',
-      '.......ooooddddddooppppppppoo.....',
-      '.....oonnddddddddooppppppppoo.....',
-      '.....oonnddddddddooopppppppoo.....',
-      '.....oonnddddddddooooppppppoo.....',
-      '.....oonnndddddoo..ooppppppoo.....',
-      '.....oonnnddddooo..oommmmmooo.....',
-      '.....oonnnoooooo...oommmmmmoo.....',
-      '.....oonnoooooo....oommmmmmoo.....',
-      '.....ooooo.........oommmmmmoo.....',
-      '.....ooooo.........oooooooooo.....',
-      '...................oooooooooo.....',
-      '..................................',
-      '..................................'
-    ],
-    cross: [
-      '.........o.oooooooooooooooooooooo.',
-      '........oooooooooooooooooooooooooo',
-      '.......ooooooooocooooooooooocccooo',
-      '.......ooooooccccccccccccccccccooo',
-      '......oooooooccccssssssssssssccooo',
-      '.....oooocCCCccccssssssssssssccooo',
-      '.....oooocCCCccccssssssssssssccooo',
-      '.....oooocCCCccccssssssssssssccooo',
-      '.....oooocCCCccccsssyysssyyssccooo',
-      '.....oooocCCCccccsssyysssyyssccooo',
-      '.....oooocCCCccccssssssssssssccooo',
-      '....ooooocCCCccccsssesssssessccooo',
-      '...oooooocCCCccccsssseeeeesssccooo',
-      '...oooommcCCCccccssssssssssssccooo',
-      '...oooommcCCCCcccssssssssssssccooo',
-      '....ooommoCCCCCccCCccccCCccCCccooo',
-      '.....oooooCCCCCccccccccccccccccooo',
-      '.....oooooooCCCooooooooooooooooooo',
-      '.....oooooooppoooooooooooooooooooo',
-      '......ooooopppppppppppppooooooooo.',
-      '.......oooopppppppppppoooooooooo..',
-      '.........oopppppppmmmoppppoo......',
-      '.........oopppppppmmmoppppoo......',
-      '.......oooopppppppmmmoppppoo......',
-      '......ooooopppppppmmmoppppooo.....',
-      '.....oodddopppppppmmmopppppooo....',
-      '....ooddddoppppppppppopppmpppoo...',
-      '....ooddddoppppppppppopppmpppoo...',
-      '.....oodddopppppppppppoppmpppoo...',
-      '......oooooppppppppppppooooooo....',
-      '.......oooopppppppppppppooooo.....',
-      '..........oopppppppppppoooo.......',
-      '..........oopppppppppppooooo......',
-      '..........ooooooooopppoddddoo.....',
-      '..........oopppppppoooddddddoo....',
-      '..........oopppppppoodddddddoo....',
-      '..........oopppppppoooddddddoo....',
-      '..........oopppppppooodddddoo.....',
-      '..........oopppppppooddddddoo.....',
-      '..........oopppppppoodddddoo......',
-      '..........ooppppppponnnnnnoo......',
-      '..........oommmmmmmmmnnnnnoo......',
-      '..........oommmmmmmmmonnnnoo......',
-      '..........oommmmmmmmmoooooo.......',
-      '..........oommmmmmmmmooooo........',
-      '...........ooooooooooo............',
-      '............ooooooooo.............'
-    ],
-    strideB: [
-      '.............ooooooooooooooooo....',
-      '.............oooooooooooooooooo...',
-      '............ooooooooooooooooocc...',
-      '.........oooooccccccccccccccccco..',
-      '.........ooooccccsssssssssssscco..',
-      '.......oocCCcccccsssssssssssscco..',
-      '.......oocCCCccccsssssssssssscco..',
-      '.......oocCCCccccsssssssssssscco..',
-      '.......oocCCCccccsssyysssyysscco..',
-      '.......oocCCCccccsssyysssyysscco..',
-      '.......oocCCCccccsssssssssssscco..',
-      '.......oocCCCccccsssesssssesscco..',
-      '......ooocCCCccccsssseeeeessscco..',
-      '......ommCCCCccccsssssssssssscco..',
-      '......ommcccCccccsssssssssssscco..',
-      '.......mmcccCccccCCCssssssssccco..',
-      '........ooCCccccccccccccccccccco..',
-      '.......ooooooooooooooooooooooooo..',
-      '.......oooooopoooooooooooooooooo..',
-      '.....oooopppppppccpppppoooooooo...',
-      '....oooppppppppppppppppooooooooo..',
-      '..oooodddppppppppmmmmmpppopppppoo.',
-      '..oooddddppppppppmmmmmpppopppppoo.',
-      '..oodddddppppppppmmmmmpppopppppoo.',
-      '..oodddddooopppppmmmmmpooppppppoo.',
-      '..oonnnnnooppppppmmmmmpoopppppooo.',
-      '..oodddddooppppppppppppooppppoooo.',
-      '..oodddddooppppppppppppoooppooo...',
-      '..oodddddooppppppppppppoooooooo...',
-      '..oooooooooppppppppppppoooooooo...',
-      '....ooooooopppppppppppooo.........',
-      '.........oopppppppppppoooo........',
-      '.........opppppppppppppppo........',
-      '.......oooppppppppoopppppooo......',
-      '.......oopppppppooooddddddoo......',
-      '......oopppppppoooodddddddoo......',
-      '......oppppppppoooooddddddoo......',
-      '....oooppppppppoooooddddddoo......',
-      '..oooompppppppoo...oddddddoo......',
-      '..ooommppppppoo....onnnnnnoo......',
-      '..ooommmpppppo.....onnnnnnoo......',
-      '..ooommmmmmoo......onnnnnnno......',
-      '..oooommmmmoo......onnnnnnno......',
-      '....ooommmmoo......ooooooooo......',
-      '.....ooommmoo......ooooooooo......',
-      '......ooooooo.....................',
-      '......ooooooo.....................'
-    ],
-    jump: [
-      '.............oooooooooooooooooooooo...',
-      '.............oooooooooooooooooooooo...',
-      '.........ooooooccccccccccccccccccoo...',
-      '.........ooooooccccccccccccccccccoo...',
-      '.........ooCCCCccssssssssssssssccoo...',
-      '.........ooCCCCccssssssssssssssccoo...',
-      '.........ooCCCCccssssssssssssssccoo...',
-      '.........ooCCCCccssssssssssssssccoo...',
-      '.........ooCCCCccssssssssssssssccoo...',
-      '.........ooCCCCccssssyysssyysssccoo...',
-      '.........ooCCCCccssssyysssyysssccoo...',
-      '.........ooCCCCccssssssssssssssccoo...',
-      '.........ooCCCCccssssssssssssssccoo...',
-      '.........ooCCCCccssssesssssesssccoo...',
-      '.........ooCCCCccssssseeeeessssccoo...',
-      '........oooCCCCccssssssssssssssccoo...',
-      '.......ooooCCCCccssssssssssssssccoo...',
-      '.......oommCCCCccccccccccccccccccoo...',
-      '.......oommCCCCccccccccccccccccccoo...',
-      '.......oommoooooooooooooooooooooooo...',
-      '.......oommooooooooooooooooooooooooo..',
-      '.......ooooopppppppppppppppooooooooooo',
-      '.....ooooppppppppppppppppppoooooopppoo',
-      '.....ooooppppppppppmmmmmmppoooooopppoo',
-      '.....ooppppppppppppmmmmmmppoopppppppoo',
-      '.....ooppppppppppppmmmmmmppoopppppppoo',
-      '.....ooppppooooppppmmmmmmppoopppppppoo',
-      '.....ooppppooooppppmmmmmmppooppppppooo',
-      '.....ooppppooooppppppppppppooooooooo..',
-      '.....ooppppooooppppppppppppooooooooo..',
-      '.....ooppppooooppppppppppppppppoo.....',
-      '.....ooooooooooppppppppppppppppoo.....',
-      '.....ooooooooooppppppppppppppppoo.....',
-      '.............ooppppppppppppppppoo.....',
-      '.............oopppppppoooooppppoo.....',
-      '.............oooppppppoooooppppoo.....',
-      '..............ooppppppooommppppoo.....',
-      '..............ooppppppooommppppoo.....',
-      '...........oooopppppppooommmmoooo.....',
-      '...........oooopppppppooommmmoooo.....',
-      '...........oommmmpppooooommmmoo.......',
-      '...........oommmmpppoo.oommmmoo.......',
-      '...........oommmmooo.....oooooo.......',
-      '...........oommmmooo.....oooooo.......',
-      '...........oommmmoo...................',
-      '...........oooooooo...................',
-      '...........oooooooo...................'
-    ],
-    crash: [
-      '.......................oooooooooo.......',
-      '................ooooooooooooooooo.......',
-      '............oooooooooooocccccccoo.......',
-      '............oooooccccccccccccccoo.......',
-      '...........ooCccccccccccsssssccmo.......',
-      '.......ooooooCccccsssssssssssscco.......',
-      '.......oooCCCCccssssssssssssssccoo......',
-      '.......oooCCCCccssssssssssssssccoo......',
-      '........ooCCCCccssssssssssssssccoo......',
-      '........ooCCCCccsssssssssessssccoo......',
-      '........ooCCCCccssssssesseeessccoo......',
-      '........ooCCCCccsssseeesssssssscoo......',
-      '........ooCCCCcccssesssssssssssccoo.....',
-      '........ooCCCCcccsssssseeesssssccoo.....',
-      '.........oCCCCcccssssseeeeessssccoo.....',
-      '.........ooCCCCccssssesssssssssccoo.....',
-      '.........ooCCCCccssssssssssssscccoo.....',
-      '.......ooooCCCCccssssssscccccccccoo.....',
-      '.......ooooCCCCccccccccccccccccccoo.....',
-      '.......ooooCCCCcccccccccccooooooooo.....',
-      '.......ooooCCCCccccooooooooooooooooooooo',
-      '.......oommooooooooooooooppppooooooooooo',
-      '.......oommooooooooppppppppppoooooppppoo',
-      '.......ooooooppppppppppmmmmppoopppppppoo',
-      '.......oooopppppppppmmmmmmmppoopppppppoo',
-      '......oooppppppppppppmmmmmmppoopppppppoo',
-      '.....ooppppppppmoppppmmmmmmppooppooooooo',
-      '.....ooppppppooooppppmmmmmmppooooooooooo',
-      '.....ooppppooooooppppmmmmppppoooooo.....',
-      '.....ooppppoommooopppppppppppoooooo.....',
-      '.....ooppppoommoooppppppppppppppppooo...',
-      '.....ooppppoommmooppppppppppppppppooo...',
-      '.....oooooooommmoopppppppppppppppppoo...',
-      '.....ooooooooooooopppppppppppppppppoo...',
-      '...........oooooooopppppppoooopppppoo...',
-      '.................oooppppppoooopppppoo...',
-      '.................oooppppppoooopppppoo...',
-      '.................oooppppppoooopppppoo...',
-      '................oompppppppoooommmmmmmoo.',
-      '................oommmmmmmmoooommmmmmmoo.',
-      '................oommmmmmmoo.oommmmmmmoo.',
-      '................oommmmmmmoo.oommmmmmmoo.',
-      '................oommmmmmmoo.ooooooooooo.',
-      '................ooooooooooo.ooooooooooo.',
-      '................ooooooooooo.............'
-    ],
-    rocketS: [
-      '.....oooo.....',
-      '.....ohho.....',
-      '....ohhhho....',
-      '...ohhhhhho...',
-      '...ohhhhhho...',
-      '..oorrrrrrro..',
-      '..oorrrrrrro..',
-      '..oorrhhrrro..',
-      '..oorrhhhrro..',
-      '..oorrhhrrro..',
-      '..oorrrrrrro..',
-      '..oorrrrrrro..',
-      '..oorrrrrrro..',
-      '..oorrrrrrro..',
-      'oooorrhhrrrooo',
-      'ohhrrrhhrrrhho',
-      'ohhhrrhhrrrhho',
-      'ohhooohhooohho',
-      'ohhooohho.ohho',
-      'ooooooooo.oooo'
-    ],
-    rocketM: [
-      '.......oooooo.......',
-      '.......oooooo.......',
-      '.......oohhoo.......',
-      '.......oohhoo.......',
-      '.....oohhhhhhoo.....',
-      '.....oohhhhhhoo.....',
-      '.....oohhhhhhoo.....',
-      '.....oohhhhhhoo.....',
-      '...oorrrrrrrrrroo...',
-      '...oorrrrrrrrrroo...',
-      '...oorrrrrrrrrroo...',
-      '...oorrrhhhhrrroo...',
-      '...oorrrhhhhrrroo...',
-      '...oorrrhhhhrrroo...',
-      '...oorrrhhhhrrroo...',
-      '...oorrrrrrrrrroo...',
-      '...oorrrrrrrrrroo...',
-      '...oorrrrrrrrrroo...',
-      '...oorrrrrrrrrroo...',
-      '...oorrrrrrrrrroo...',
-      'ooooorrrrhhrrrrooooo',
-      'ooooorrrrhhrrrrooooo',
-      'oohhhrrrrhhrrrrhhhoo',
-      'oohhhrrrrhhrrrrhhhoo',
-      'oohhhoooohhoooohhhoo',
-      'oohhhoooohhoooohhhoo',
-      'oooooo.oooooo.oooooo',
-      'oooooo.oooooo.oooooo'
-    ],
-    rocketL: [
-      '...........oooo..........',
-      '...........oooo..........',
-      '.........oohhhhoo........',
-      '.........oohhhhoo........',
-      '.......oohhhhhhhhoo......',
-      '.......oohhhhhhhhoo......',
-      '.....oohhhhhhhhhhhhoo....',
-      '.....oohhhhhhhhhhhhoo....',
-      '.....oohhhhhhhhhhhhoo....',
-      '.....oohhhhhhhhhhhhoo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrhhhhrrrroo....',
-      '.....oorrrrhhhhrrrroo....',
-      '.....oorrrrhhhhrrrroo....',
-      '.....oorrrrhhhhrrrroo....',
-      '.....oorrrrhhhhrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      '.....oorrrrrrrrrrrroo....',
-      'ooooooorrrrhhhhrrrroooooo',
-      'ooooooorrrrhhhhrrrroooooo',
-      'oohhhhhrrrrhhhhrrrrhhhhoo',
-      'oohhhhhrrrrhhhhrrrrhhhhoo',
-      'oohhhhhrrrrhhhhrrrrhhhhoo',
-      'oohhhhhrrrrhhhhrrrrhhhhoo',
-      'oohhhhooooohhhhoooohhhhoo',
-      'oohhhhooooohhhhoooohhhhoo',
-      'oohhhhooooohhhhoooohhhhoo',
-      'oohhhhooooohhhhoooohhhhoo',
-      'ooooooooooooooooooooooooo',
-      'ooooooooooooooooooooooooo'
-    ],
-    comet: [
-      '.............oooooooooooooooo....',
-      '.............oooooooooooooooo....',
-      '.............oohhhhhhhhhhhhho....',
-      '.............oohhhhhhhhhhhhhooooo',
-      '.............oohhhhhhhhhhhhhhhhoo',
-      '.............ooooohhhhhhhhhhhhhoo',
-      'oooooooooooo.oooooohhmeeeeeehhhoo',
-      'ohhhoohhhhho.....oohheeeeeeehhhoo',
-      'ohhhoohhhhho.....oohheeeeeeehhhoo',
-      'ohhhoohhhhho.....oohheeeeeeehhhoo',
-      'oooooohhhhho.oooooohheeeeeeehhhoo',
-      '.....ooooooo.oooooohheeeeeeehhhoo',
-      '.............oohhhhhhhmmmmhmooooo',
-      '.............oohhhhhhhhhhhhhooooo',
-      '.............oohhhhhhhhhhhhho....',
-      '.............oooooooooooooooo....',
-      '.............oooooooooooooooo....'
-    ]
-  };
+  // 256x246 sheet, one pixel per game cell. Prince and fox frames sit in 64 px columns.
+  var SHEET = new Image();
+  SHEET.src = new URL('../img/prince-run.png', document.currentScript.src).href;
 
-  // Pre-render every grid to a 1px-per-cell canvas. [0] eyes on, [1] eyes off.
-  var SP = {};
-  Object.keys(SPR).forEach(function (k) {
-    SP[k] = [false, true].map(function (blink) {
-      var g = SPR[k], c = document.createElement('canvas'), x = c.getContext('2d');
-      c.width = g[0].length;
-      c.height = g.length;
-      g.forEach(function (row, j) {
-        for (var i = 0; i < row.length; i++) {
-          if (row[i] === '.') continue;
-          x.fillStyle = PAL[blink && row[i] === 'y' ? 's' : row[i]];
-          x.fillRect(i, j, 1, 1);
-        }
-      });
-      return c;
-    });
-  });
+  var BIG = [194, 98, 8, 8], SMALL = [208, 99, 6, 6];  // rose heads that float above the crowns
+  // r: rect on the sheet. hit: [inset, height] steps the feet must clear. roses: [x, height, rect], placed by
+  // the top of the jump arc so the middle one is easy and the outer ones need timing.
+  var TREES = [
+    { r: [204, 144, 39, 18], hit: [[4, 5], [11, 14]], roses: [] },
+    { r: [146, 131, 31, 31], hit: [[4, 20], [10, 26]], roses: [[0, 58, SMALL], [12, 74, SMALL], [23, 64, BIG]] },
+    { r: [78, 120, 47, 42], hit: [[4, 28], [14, 37]], roses: [[4, 64, BIG], [21, 76, SMALL], [37, 66, SMALL]] },
+    { r: [4, 108, 60, 56], hit: [[5, 38], [14, 48]],
+      roses: [[2, 62, SMALL], [15, 72, BIG], [34, 78, SMALL], [48, 66, BIG]] }
+  ];
+  var GROUND_ROSES = [[8, 168, 16, 22], [41, 170, 16, 20], [69, 178, 22, 11], [102, 166, 20, 24],
+                      [140, 170, 11, 20], [166, 170, 22, 20], [230, 166, 20, 24]];
 
-  // --- Little Prince sitting on the footer rule opens the game. Sprite animation lives in style.css ---
   var egg = document.createElement('button');
   egg.type = 'button';
   egg.className = 'prince-egg';
-  egg.setAttribute('aria-label', 'Play Astro Run');
+  egg.setAttribute('aria-label', 'Play Little Prince on the Run');
   document.body.insertBefore(egg, document.querySelector('.site-footer'));  // in flow, so it never covers content
 
-  var eyesOff = false;                           // the runner's screen eyes flicker in game
-  (function flicker() {
-    eyesOff = !eyesOff;
-    setTimeout(flicker, eyesOff ? 60 + Math.random() * 90 : 150 + Math.random() * 1600);
-  })();
-
-  // --- Game ---
-  // World is measured in sprite cells. H is the visible height, the ground sits 28 cells up.
   var G = 1100, V0 = 420;                        // jump peaks ~80 cells, ~0.76 s in the air
   var SPEED0 = 210, SPEED_MAX = 420, ACCEL = 6;  // cells/s
-  var AX = 28, HIT_W = 19;                       // astronaut x and (forgiving) hitbox width
-  var ROCKETS = [SP.rocketS[0], SP.rocketM[0], SP.rocketL[0]];
-  // Stride, knees crossing, opposite stride, knees crossing. Far-side limbs are drawn darker (d, n).
-  var RUN = [SP.strideA, SP.cross, SP.strideB, SP.cross];
+  var AX = 44, BX = AX + 20, HIT_W = 22;         // prince frame x, then his (forgiving) hitbox
+  var ROSE = 20;                                 // points per rose
+  var CROWDED = 1200;                            // score at which the baobabs are densest
+  var FOX_AT = 5000;                             // cells run before the fox joins, ~19 s in
 
-  // One tap must clear the widest cluster (3 large rockets) even at the starting speed.
-  var L = SP.rocketL[0];
-  console.assert(
-    2 * Math.sqrt(V0 * V0 - 2 * G * (L.height - 6)) / G * SPEED0 > (3 * L.width - 10) + HIT_W + 30,
-    'Astro Run: jump too short for the widest rocket cluster');
+  // widest obstacle of height h that can be jumped at this speed, with 0.15 s of slack
+  function room(h, speed) { return (2 * Math.sqrt(V0 * V0 - 2 * G * h) / G - 0.15) * speed - HIT_W; }
+
+  TREES.forEach(function (t) {
+    t.hit.forEach(function (s) {
+      console.assert(room(s[1], SPEED0) >= t.r[2] - 2 * s[0], 'Prince run: jump too short for baobab', t.r);
+    });
+  });
 
   var ov = document.createElement('div');
   ov.className = 'astro-game';
   ov.hidden = true;
   ov.tabIndex = -1;
   ov.setAttribute('role', 'dialog');
-  ov.setAttribute('aria-label', 'Astro Run. Tap, click, or press space to jump.');
+  ov.setAttribute('aria-label', 'Little Prince on the Run. Tap, click, or press space to jump.');
   ov.innerHTML = '<canvas></canvas><button type="button" class="astro-close" aria-label="Close game">&times;</button>';
   document.body.appendChild(ov);
   var cv = ov.firstChild, ctx = cv.getContext('2d'), closeBtn = ov.lastChild;
 
   var coarse = matchMedia('(pointer: coarse)').matches;
   var H, GROUND, W, scale, st, raf, last, hi = 0;
-  try { hi = +localStorage.getItem('astroRunHi') || 0; } catch (e) {}
+  try { hi = +localStorage.getItem('princeRunHi') || 0; } catch (e) {}
 
   var stars = [];
   for (var i = 0; i < 70; i++) {
@@ -444,53 +77,80 @@
   }
 
   function reset() {
-    st = { y: 0, vy: 0, speed: SPEED0, dist: 0, obs: [], next: 150, over: false, overAt: 0 };
+    st = { y: 0, vy: 0, speed: SPEED0, dist: 0, picked: 0, trees: [], roses: [], hops: [],
+           fox: { y: 0, vy: 0 }, next: 150, over: false, overAt: 0 };
   }
 
-  function score() { return Math.floor(st.dist / 20); }
+  function score() { return Math.floor(st.dist / 20) + ROSE * st.picked; }
 
-  // Spawns a comet or a cluster of 1 to 3 rockets at the right edge. Returns its width.
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
   function spawn() {
-    var x = W + 10;
-    if (st.dist > 3000 && Math.random() < 0.3) {
-      // Flies over a standing astronaut's head but across the jump peak, so any jump runs into it.
-      st.obs.push({ img: SP.comet[0], x: x, y: GROUND - 87, hit: [15, 2, 17, 13] });
-      return SP.comet[0].width;
+    var crowd = Math.min(1, score() / CROWDED);    // 0 at the start, 1 when densest
+    var n = 1 + Math.floor(Math.random() * (1 + 2 * crowd)), x = W + 10, w = 0, h = 0;
+    while (n--) {
+      var t = pick(TREES);
+      h = Math.max(h, t.hit[1][1]);
+      if (w && w + t.r[2] > room(h, st.speed)) break;
+      st.trees.push({ t: t, x: x + w });
+      if (Math.random() < 0.6) t.roses.forEach(function (o) {
+        st.roses.push({ r: o[2], x: x + w + o[0], y: o[1], got: 0 });
+      });
+      w += t.r[2];
     }
-    var n = 1 + Math.floor(Math.random() * 3), w = 0;
-    for (var k = 0; k < n; k++) {
-      var im = ROCKETS[Math.floor(Math.random() * 3)];
-      st.obs.push({ img: im, x: x + w, y: GROUND - im.height, hit: [3, 4, im.width - 6, im.height - 4] });
-      w += im.width - 2;
-    }
-    return w;
+    st.hops.push(x + w / 2);
+    var gap = st.speed * (1.7 - 0.7 * crowd + Math.random() * (0.9 - 0.4 * crowd));
+    if (Math.random() < 0.5) st.roses.push({ r: pick(GROUND_ROSES), x: x + w + gap * (0.25 + Math.random() / 2), y: 0, got: 0 });
+    return w + gap;
   }
 
   function hits(o) {
-    var ax = AX + 11, ab = GROUND - st.y - 2, at = ab - 41;
-    var bx = o.x + o.hit[0], by = o.y + o.hit[1];
-    return ax < bx + o.hit[2] && ax + HIT_W > bx && at < by + o.hit[3] && ab > by;
+    return o.t.hit.some(function (s) {
+      return BX < o.x + o.t.r[2] - s[0] && BX + HIT_W > o.x + s[0] && st.y < s[1];
+    });
   }
+
+  function touches(o) {                            // whole body, more generous than the baobab hitbox
+    return BX - 6 < o.x + o.r[2] && BX + HIT_W + 6 > o.x && st.y < o.y + o.r[3] && st.y + 57 > o.y;
+  }
+
+  function fly(b, dt) {                            // exact kinematics, same arc at any frame rate
+    if (b.y <= 0 && b.vy <= 0) return;
+    b.y += b.vy * dt - G * dt * dt / 2;
+    b.vy -= G * dt;
+    if (b.y <= 0) b.y = b.vy = 0;
+  }
+
+  function foxX() { return Math.min(-3, (st.dist - FOX_AT) / 5 - 64); }  // trots in from the left edge
 
   function update(dt) {
     st.speed = Math.min(SPEED_MAX, st.speed + ACCEL * dt);
     var dx = st.speed * dt;
     st.dist += dx;
-    if (st.y > 0 || st.vy > 0) {                   // exact kinematics, same arc at any frame rate
-      st.y += st.vy * dt - G * dt * dt / 2;
-      st.vy -= G * dt;
-      if (st.y <= 0) st.y = st.vy = 0;
+    fly(st, dt);
+    fly(st.fox, dt);
+    st.trees.forEach(function (o) { o.x -= dx; });
+    st.trees = st.trees.filter(function (o) { return o.x + o.t.r[2] > 0; });
+    st.roses.forEach(function (o) {
+      o.x -= dx;
+      if (o.got) o.got += dt;
+      else if (touches(o)) { o.got = dt; st.picked++; }
+    });
+    st.roses = st.roses.filter(function (o) { return o.x + o.r[2] > 0 && o.got < 0.6; });
+    st.hops = st.hops.map(function (x) { return x - dx; });
+    if (st.fox.y === 0 && st.hops[0] - (foxX() + 32) <= st.speed * V0 / G) {  // peak over the middle
+      st.hops.shift();
+      st.fox.vy = V0;
     }
-    st.obs.forEach(function (o) { o.x -= dx; });
-    st.obs = st.obs.filter(function (o) { return o.x + o.img.width > 0; });
-    // Gaps are at least 1.1 s, longer than a jump, so a landing never drops into a comet.
-    if ((st.next -= dx) <= 0) st.next = spawn() + st.speed * (1.1 + Math.random() * 0.9);
-    if (st.obs.some(hits)) {
+    if ((st.next -= dx) <= 0) st.next = spawn();
+    if (st.trees.some(hits)) {
       st.over = true;
+      st.vy = Math.min(0, st.vy);                  // a mid-air crash drops straight down
+      st.fox.vy = Math.min(0, st.fox.vy);
       st.overAt = performance.now();
       if (score() > hi) {
         hi = score();
-        try { localStorage.setItem('astroRunHi', hi); } catch (e) {}
+        try { localStorage.setItem('princeRunHi', hi); } catch (e) {}
       }
     }
   }
@@ -511,6 +171,10 @@
     ctx.fillText(s, x, y);
   }
 
+  function sprite(r, x, y) {                       // y: height of the sprite's bottom above the ground
+    ctx.drawImage(SHEET, r[0], r[1], r[2], r[3], Math.round(x), Math.round(GROUND - y - r[3]), r[2], r[3]);
+  }
+
   function draw() {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.imageSmoothingEnabled = false;
@@ -528,13 +192,17 @@
     ctx.globalAlpha = 1;
     ctx.fillRect(0, GROUND, W, 1);
 
-    st.obs.forEach(function (o) { ctx.drawImage(o.img, Math.round(o.x), o.y); });
-    var f = st.over ? SP.crash : st.y > 0 ? SP.jump
-      : RUN[Math.floor(st.dist / 30) % 4];  // ~7 poses/s at start, ~14 at top speed
-    var im = f[+eyesOff];
-    ctx.drawImage(im, AX, Math.round(GROUND - st.y - im.height));
-
     var mono = '"Space Mono", monospace';
+    var step = Math.floor(st.dist / 30) % 4;       // ~7 poses/s at start, ~14 at top speed
+    st.trees.forEach(function (o) { sprite(o.t.r, o.x, 0); });
+    st.roses.forEach(function (o) { if (!o.got) sprite(o.r, o.x, o.y); });
+    sprite(st.over ? [64, 192, 64, 30] : [64 * (st.fox.y > 0 ? 1 : step), 65, 64, 31], foxX(), st.fox.y);
+    sprite(st.over ? [0, 192, 64, 52] : [64 * (st.y > 0 ? (st.vy > 0 ? 3 : 0) : step), 0, 64, 61], AX, st.y);
+    ctx.textAlign = 'center';
+    st.roses.forEach(function (o) {
+      if (o.got && !st.over) text('+' + ROSE, o.x + o.r[2] / 2, GROUND - o.y - o.r[3] - 30 * o.got, '700 9px ' + mono, '#F4D03F');
+    });
+
     ctx.textAlign = 'right';
     text('HI ' + pad(hi), W - 62, 20, '700 9px ' + mono, 'rgba(226, 213, 242, 0.62)');
     text(pad(score()), W - 12, 20, '700 9px ' + mono, '#5EDCF4');
@@ -543,8 +211,8 @@
       text('GAME OVER', W / 2, H * 0.36, '700 18px Tektur, monospace', '#F0A6CA');
       text((coarse ? 'TAP' : 'CLICK') + ' TO PLAY AGAIN', W / 2, H * 0.36 + 18, '8px ' + mono, '#E2D5F2');
     } else if (st.dist < 900) {
-      text((coarse ? 'TAP' : 'CLICK') + ' TO JUMP THE ROCKETS', W / 2, H * 0.36, '8px ' + mono, '#E2D5F2');
-      text('STAY LOW FOR COMETS', W / 2, H * 0.36 + 14, '8px ' + mono, '#E2D5F2');
+      text((coarse ? 'TAP' : 'CLICK') + ' TO JUMP THE BAOBABS', W / 2, H * 0.36, '8px ' + mono, '#E2D5F2');
+      text('CATCH THE ROSES', W / 2, H * 0.36 + 14, '8px ' + mono, '#E2D5F2');
     }
   }
 
@@ -552,6 +220,7 @@
     var dt = last == null ? 0 : Math.min(0.05, (t - last) / 1000);
     last = t;
     if (!st.over) update(dt);
+    else { fly(st, dt); fly(st.fox, dt); }
     draw();
     raf = requestAnimationFrame(loop);
   }
